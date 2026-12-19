@@ -480,7 +480,7 @@ export class Game {
           if (this.touch) {
             this.touch.setAutoAim(!this.touch.autoAimEnabled);
             updateAutoAimUI();
-            this.postTelemetry(this.touch.autoAimEnabled ? '[SISTEM] Auto-Aim diaktifkan.' : '[SISTEM] Auto-Aim dinonaktifkan.');
+            this.postTelemetry(this.touch.autoAimEnabled ? 'Bidik otomatis: NYALA' : 'Bidik otomatis: MATI');
           }
         };
       }
@@ -609,7 +609,7 @@ export class Game {
       if (window.sound && window.sound.playClick) window.sound.playClick();
       this.setDeviceMode('mobile', true);
       this.hideDeviceModeModal();
-      this.postTelemetry('[SISTEM] Mode Smartphone Aktif: Kontrol sentuh & layout landscape dioptimalkan.');
+      this.postTelemetry('Mode HP aktif: kontrol sentuh siap.');
     };
 
     const handleSelectDesktop = (e) => {
@@ -617,7 +617,7 @@ export class Game {
       if (window.sound && window.sound.playClick) window.sound.playClick();
       this.setDeviceMode('desktop', true);
       this.hideDeviceModeModal();
-      this.postTelemetry('[SISTEM] Mode Desktop Aktif: Keyboard WASD & Mouse dioptimalkan.');
+      this.postTelemetry('Mode PC aktif: pakai WASD & mouse.');
     };
 
     const handleCloseDeviceModal = (e) => {
@@ -977,7 +977,7 @@ export class Game {
         if (e.key === 'h' || e.key === 'H') {
           document.body.classList.toggle('minimal-ui');
           const isMinimal = document.body.classList.contains('minimal-ui');
-          this.postTelemetry(isMinimal ? '[SISTEM] Mode UI Minimal diaktifkan.' : '[SISTEM] Mode UI Penuh diaktifkan.');
+          this.postTelemetry(isMinimal ? 'Tampilan disembunyikan.' : 'Tampilan ditampilkan.');
         } else if ((e.key === 'b' || e.key === 'B' || e.key === 'Tab' || e.key === 'u' || e.key === 'U') && this.pendingUpgrades > 0) {
           e.preventDefault();
           this.openUpgradeModal();
@@ -1316,7 +1316,7 @@ export class Game {
       const cell = IMMUNE_CELLS[cellKey] || IMMUNE_CELLS.macrophage;
 
       if (telemetryStatus) {
-        telemetryStatus.innerText = `MIKROSKOPI 3D AKTIF // ${cell.name.toUpperCase()} (DIAMETER: ${cell.radius}µm)`;
+        telemetryStatus.innerText = `TAMPILAN 3D · ${cell.name.toUpperCase()}`;
       }
 
       dossierContainer.innerHTML = `
@@ -1326,7 +1326,7 @@ export class Game {
             <span class="cell-dossier-badge" style="color: ${cell.color}; border-color: ${cell.color}44; background: ${cell.color}15;">${cell.badge}</span>
           </div>
           <div style="font-size: 11px; color: ${cell.color}; font-weight: 700; font-family: var(--font-display); display: flex; align-items: center; gap: 6px;">
-            <span>STATUS: SIAP DISTRIBUSI</span> <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 6.5L21 18v3h-3L6.5 9.5"/><path d="M11 5l-6 6"/><path d="M8 8L4 4"/><path d="M5 3L3 5"/></svg>
+            <span>SIAP BERTARUNG</span> <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 6.5L21 18v3h-3L6.5 9.5"/><path d="M11 5l-6 6"/><path d="M8 8L4 4"/><path d="M5 3L3 5"/></svg>
           </div>
         </div>
 
@@ -1537,12 +1537,12 @@ export class Game {
     }
 
     const threatMap = {
-      lungs: { label: 'BIO-HAZARD KELAS IV [AEROSOL]', color: '#00d2ff', bg: 'rgba(0, 210, 255, 0.12)' },
-      bloodstream: { label: 'STATUS KRITIS [RISIKO SEPSIS SISTEMIK]', color: '#e63946', bg: 'rgba(230, 57, 70, 0.15)' },
-      gut: { label: 'BIO-HAZARD KELAS III [TOKSIN ENTERIK]', color: '#2a9d8f', bg: 'rgba(42, 157, 143, 0.12)' },
-      skin: { label: 'TRAUMA TERBUKA [KOLONISASI BIOFILM]', color: '#e76f51', bg: 'rgba(231, 111, 81, 0.12)' },
-      brain: { label: 'ANCAMAN NEUROLOGIS [INFEKSI SISTEM SARAF]', color: '#b388ff', bg: 'rgba(179, 136, 255, 0.15)' },
-      stomach: { label: 'ANCAMAN ASAM TINGGI [KOLONISASI LAMBUNG]', color: '#ffeb3b', bg: 'rgba(255, 235, 59, 0.15)' }
+      lungs: { label: 'MENULAR LEWAT NAPAS', color: '#00d2ff', bg: 'rgba(0, 210, 255, 0.12)' },
+      bloodstream: { label: 'BAHAYA: INFEKSI DARAH', color: '#e63946', bg: 'rgba(230, 57, 70, 0.15)' },
+      gut: { label: 'RACUN KUMAN DI USUS', color: '#2a9d8f', bg: 'rgba(42, 157, 143, 0.12)' },
+      skin: { label: 'LUKA TERBUKA', color: '#e76f51', bg: 'rgba(231, 111, 81, 0.12)' },
+      brain: { label: 'INFEKSI OTAK & SARAF', color: '#b388ff', bg: 'rgba(179, 136, 255, 0.15)' },
+      stomach: { label: 'KUMAN DI LAMBUNG', color: '#ffeb3b', bg: 'rgba(255, 235, 59, 0.15)' }
     };
 
     const pathogenNameMap = {
@@ -1598,20 +1598,20 @@ export class Game {
 
         <div class="dossier-scroll-cue">
           <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
-          <span>GULIR KE BAWAH UNTUK LIHAT LINGKUNGAN MIKRO &amp; INTEL PATOGEN</span>
+          <span>GULIR KE BAWAH UNTUK INFO LENGKAP</span>
         </div>
 
         <p class="dossier-lore">${organ.lore}</p>
 
         <div class="dossier-grid">
           <div class="dossier-subbox hazard-box">
-            <span class="subbox-label"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> LINGKUNGAN MIKRO & HAZARD</span>
+            <span class="subbox-label"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> KONDISI DI SINI</span>
             <span class="subbox-val-title">${organ.hazard.name}</span>
             <p class="subbox-desc">${organ.hazard.description}</p>
           </div>
           <div class="dossier-subbox threat-box">
-            <span class="subbox-label"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="6"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg> INTELIJEN PATOGEN & BOSS</span>
-            <span class="subbox-val-title" style="color: #ff5577;">BOSS: ${bossTitle}</span>
+            <span class="subbox-label"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="6"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg> KUMAN YANG MUNCUL</span>
+            <span class="subbox-val-title" style="color: #d8336a;">BOS: ${bossTitle}</span>
             <div class="pathogen-roster-tags">
               ${enemyTagsHtml}
             </div>
@@ -1619,7 +1619,7 @@ export class Game {
         </div>
 
         <div class="dossier-funfact">
-          <strong><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> KOLOM SAINS & EDUKASI:</strong> ${organ.funFact}
+          <strong><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> TAHUKAH KAMU?</strong> ${organ.funFact}
         </div>
       `;
 
@@ -1862,7 +1862,7 @@ export class Game {
       elThreat.className = 'pod-threat-badge';
       if (item.categoryKey === 'cells') {
         elThreat.classList.add('threat-ally');
-        elThreat.textContent = 'SENTINEL DEFENDER';
+        elThreat.textContent = 'PEMBELA TUBUH';
       } else if (item.categoryKey === 'nutrients') {
         elThreat.classList.add('threat-nutrient');
         elThreat.textContent = 'BIO-CATALYST / NUTRIENT';
@@ -1960,8 +1960,8 @@ export class Game {
     const organ = ORGAN_STAGES[this.selectedOrganKey] || ORGAN_STAGES.lungs;
     const cell = IMMUNE_CELLS[this.selectedCellKey] || IMMUNE_CELLS.macrophage;
 
-    if (this.briefingTitle) this.briefingTitle.innerText = `MISI STERILISASI: ${organ.name.toUpperCase()}`;
-    if (this.briefingSubtitle) this.briefingSubtitle.innerText = `Netralisir ancaman ${organ.subtitle || 'patogen'} & pertahankan homeostasis inang.`;
+    if (this.briefingTitle) this.briefingTitle.innerText = `MISI: BERSIHKAN ${organ.name.toUpperCase()}`;
+    if (this.briefingSubtitle) this.briefingSubtitle.innerText = `Basmi kuman yang menyerang ${organ.subtitle || 'organ ini'} dan jaga tubuh tetap sehat.`;
     if (this.briefingCellIcon) this.briefingCellIcon.innerHTML = cell.icon || '';
     if (this.briefingCellName) this.briefingCellName.innerText = cell.name;
     if (this.briefingOrganIcon) this.briefingOrganIcon.innerHTML = organ.icon || '';
@@ -2078,11 +2078,11 @@ export class Game {
       this.entranceDirective.title = directive;
     }
     if (this.entranceThreatLevel) {
-      let threat = 'BIO-HAZARD KELAS IV';
-      if (this.selectedOrganKey === 'bloodstream') threat = 'LEVEL SEPSIS AKUT (KRITIS)';
-      else if (this.selectedOrganKey === 'lungs') threat = 'AEROSOL TRANSMISSION (TINGGI)';
-      else if (this.selectedOrganKey === 'skin') threat = 'TRAUMA EPIDERMAL TERBUKA';
-      else if (this.selectedOrganKey === 'gut') threat = 'KOLONISASI ENTERIK TOKSIK';
+      let threat = 'BAHAYA TINGGI';
+      if (this.selectedOrganKey === 'bloodstream') threat = 'INFEKSI DARAH (KRITIS)';
+      else if (this.selectedOrganKey === 'lungs') threat = 'MENULAR LEWAT NAPAS';
+      else if (this.selectedOrganKey === 'skin') threat = 'LUKA TERBUKA';
+      else if (this.selectedOrganKey === 'gut') threat = 'RACUN KUMAN DI USUS';
       this.entranceThreatLevel.innerText = threat;
     }
 
@@ -2113,7 +2113,7 @@ export class Game {
     this.cinematicImpactTriggered = false;
     this.state = 'PLAYING';
 
-    this.postTelemetry(`[DEPLOY] ${cellDef.name} memasuki mikrosirkulasi ${this.organDef.name}.`);
+    this.postTelemetry(`${cellDef.name} masuk ke ${this.organDef.name}.`);
   }
 
   finishCinematic() {
@@ -2139,7 +2139,7 @@ export class Game {
 
     this.uiHUD.classList.remove('hidden');
     if (this.touch) this.touch.updateControlsVisibility();
-    this.postTelemetry(`[TEMPUR] Sel imun mendarat di jaringan. Mulai eliminasi patogen!`);
+    this.postTelemetry(`Ayo mulai basmi kuman!`);
   }
 
   prepareWave(waveIdx) {
@@ -2179,7 +2179,7 @@ export class Game {
       this.showCommanderMessage(`Gelombang ${waveIdx + 1} mendekat! Lindungi integritas jaringan!`, 2000);
     }
 
-    this.postTelemetry(`[WAVE ${waveIdx + 1}] ${waveData.title}!`);
+    this.postTelemetry(`Gelombang ${waveIdx + 1}: ${waveData.title}!`);
   }
 
   spawnSingleEnemy(typeKey, clusterCount = 1, fixedAngle = null, fixedDist = null) {
@@ -2530,7 +2530,7 @@ export class Game {
       document.getElementById('deb-time').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
       document.getElementById('deb-fun-fact').innerText = this.organDef.funFact;
       if (this.debOrganName) {
-        this.debOrganName.innerText = `Organ ${this.organDef.name} Berhasil Disterilkan Sepenuhnya!`;
+        this.debOrganName.innerText = `${this.organDef.name} berhasil dibersihkan dari kuman!`;
       }
 
       // Calculate Clinical Grade
@@ -2944,7 +2944,7 @@ export class Game {
           if (this.hudVictoryCountdownText) this.hudVictoryCountdownText.innerText = 'STERILISASI JARINGAN 100% SUKSES!';
         } else if (remainingEnemiesInWave <= 5) {
           if (this.hudVictoryCountdownText) {
-            this.hudVictoryCountdownText.innerText = `${remainingEnemiesInWave} PATOGEN TERSISA MENUJU KEMENANGAN!`;
+            this.hudVictoryCountdownText.innerText = `${remainingEnemiesInWave} KUMAN LAGI MENUJU KEMENANGAN!`;
           }
           // Sound trigger & Telemetry when entering proximity or counter changes
           if (this.lastCountdownCount !== remainingEnemiesInWave) {

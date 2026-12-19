@@ -6,9 +6,10 @@
   <title>Viral Slayer: The Microscopic Immune Defense</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&family=Teko:wght@700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261126_3">
-  <link rel="stylesheet" href="css/main_menu.css?v=20261126_3">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&family=Teko:wght@700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261219_1">
+  <link rel="stylesheet" href="css/main_menu.css?v=20261219_1">
+  <link rel="stylesheet" href="css/friendly-theme.css?v=20261219_1">
   <script src="js/libs/three.min.js"></script>
   <script src="js/libs/GLTFLoader.js"></script>
   <script src="js/libs/OrbitControls.js"></script>
@@ -60,10 +61,10 @@
         <div class="modal-header device-mode-header">
           <div class="device-mode-header-tag">
             <span class="device-mode-tag-icon">🎮</span>
-            <span>PLATFORM KONTROL // PILIH PERANGKAT</span>
+            <span>PILIH PERANGKAT</span>
           </div>
           <h2>PILIH MODE PERMAINAN</h2>
-          <p>Pilih mode kontrol dan tampilan yang paling optimal untuk perangkat Anda saat ini.</p>
+          <p>Kamu main pakai apa? Pilih supaya kontrolnya pas.</p>
         </div>
 
         <div class="device-mode-grid">
@@ -86,15 +87,15 @@
               </li>
               <li>
                 <span class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg></span>
-                <span>Auto-Aim Cerdas Patogen Terdekat</span>
+                <span>Bidik otomatis ke kuman terdekat</span>
               </li>
               <li>
                 <span class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg></span>
-                <span>UI Ringkas &amp; Terkalibrasi Layar Miring</span>
+                <span>Tampilan ringkas untuk layar miring</span>
               </li>
               <li>
                 <span class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg></span>
-                <span>Layar Penuh Otomatis (Full Immersion)</span>
+                <span>Otomatis layar penuh</span>
               </li>
             </ul>
             <button type="button" id="btn-select-mobile-mode" class="btn-mode-action btn-mode-mobile">
@@ -127,11 +128,11 @@
               </li>
               <li>
                 <span class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg></span>
-                <span>Layout Holografik Widescreen HD</span>
+                <span>Tampilan lebar untuk layar besar</span>
               </li>
               <li>
                 <span class="feature-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" width="11" height="11"><polyline points="20 6 9 17 4 12"/></svg></span>
-                <span>Hotbar Skill 1, 2, 3 Cooldown Visual</span>
+                <span>Tombol skill dengan waktu tunggu terlihat</span>
               </li>
             </ul>
             <button type="button" id="btn-select-desktop-mode" class="btn-mode-action btn-mode-desktop">
@@ -145,7 +146,7 @@
           <label class="device-mode-remember" for="chk-remember-device-mode">
             <input type="checkbox" id="chk-remember-device-mode" checked>
             <span class="custom-checkbox-box"></span>
-            <span>Ingat pilihan saya (Dapat diganti kapan saja via tombol Topbar atau Pengaturan)</span>
+            <span>Ingat pilihan saya (bisa diganti kapan saja di Pengaturan)</span>
           </label>
           <button type="button" id="btn-close-device-mode" class="btn-close-mode-pill">Tutup</button>
         </div>
@@ -167,7 +168,7 @@
           <!-- Top Telemetry Protocol Tag -->
           <div class="entrance-protocol-tag">
             <span class="pulse-beacon"></span>
-            <span id="entrance-protocol-text">PROTOKOL PENYEBARAN SITOKIN // FASE 01: PENETRASI JARINGAN</span>
+            <span id="entrance-protocol-text">MISI DIMULAI!</span>
           </div>
 
           <!-- Main Organ Headline with Icon -->
@@ -175,7 +176,7 @@
             <span class="entrance-organ-icon" id="entrance-organ-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 4v7"/><path d="M7 11c-1.5 0-3 1.5-3 3 0 1.5.5 3.5 1.5 5.5.5 1 1.5 1.5 2.5 1.5s2-.5 2.5-1.5c.5-.5 1-1.5 1.5-2.5"/><path d="M17 11c1.5 0 3 1.5 3 3 0 1.5-.5 3.5-1.5 5.5-.5 1-1.5 1.5-2.5 1.5s-2-.5-2.5-1.5c-.5-.5-1-1.5-1.5-2.5"/></svg></span>
             <div class="entrance-title-texts">
               <h1 class="entrance-organ-title" id="entrance-organ-title">PARU-PARU (PULMO)</h1>
-              <span class="entrance-organ-subtitle" id="entrance-organ-subtitle">ZONA INFEKSI ALVEOLAR & SALURAN MUKOSILIAR</span>
+              <span class="entrance-organ-subtitle" id="entrance-organ-subtitle">Kuman menyerang saluran napas</span>
             </div>
           </div>
 
@@ -183,15 +184,15 @@
           <div class="entrance-meta-grid">
             <div class="entrance-meta-pill danger">
               <span class="meta-label">STATUS ANCAMAN</span>
-              <span class="meta-value" id="entrance-threat-level">BIO-HAZARD TINGKAT TINGGI</span>
+              <span class="meta-value" id="entrance-threat-level">BAHAYA TINGGI</span>
             </div>
             <div class="entrance-meta-pill unit">
-              <span class="meta-label">UNIT TEMPUR</span>
+              <span class="meta-label">SEL KAMU</span>
               <span class="meta-value" id="entrance-cell-unit">MAKROFAG ALVEOLAR</span>
             </div>
             <div class="entrance-meta-pill directive">
-              <span class="meta-label">DIREKTIF MISI</span>
-              <span class="meta-value" id="entrance-mission-directive">Eliminasi patogen & jaga integritas organ</span>
+              <span class="meta-label">TUGAS</span>
+              <span class="meta-value" id="entrance-mission-directive">Basmi kuman & jaga organ tetap sehat</span>
             </div>
           </div>
 
@@ -230,7 +231,7 @@
         <!-- Cytokine EXP Bar -->
         <div class="cytokine-exp-container">
           <div class="exp-bar-fill" id="hud-exp-bar" style="width: 0%;"></div>
-          <span class="exp-text">Diferensiasi Sitokin: <span id="hud-exp-percent">0%</span></span>
+          <span class="exp-text">Naik Level: <span id="hud-exp-percent">0%</span></span>
         </div>
       </div>
 
@@ -242,17 +243,17 @@
         </div>
         <div class="bar-container organ-integrity-wrap">
           <div class="bar-fill organ-integrity-fill" id="hud-organ-bar" style="width: 100%;"></div>
-          <span class="bar-label">Integritas Jaringan: <span id="hud-organ-text">100%</span></span>
+          <span class="bar-label">Kesehatan Organ: <span id="hud-organ-text">100%</span></span>
         </div>
         <div class="wave-info-badge">
           <span class="wave-label">GELOMBANG <span id="hud-wave-num">1</span>/3</span>
-          <span class="pathogen-count">Patogen Aktif: <span id="hud-enemy-count">0</span></span>
+          <span class="pathogen-count">Kuman Tersisa: <span id="hud-enemy-count">0</span></span>
         </div>
 
         <!-- Progres Sterilisasi & Tanda Mau Menang -->
         <div class="mission-clearance-wrap" id="hud-clearance-wrap">
           <div class="clearance-meta-row">
-            <span class="clearance-label">PROGRES STERILISASI:</span>
+            <span class="clearance-label">ORGAN BERSIH:</span>
             <span class="clearance-percent" id="hud-clearance-percent">0%</span>
           </div>
           <div class="clearance-bar-track">
@@ -261,17 +262,17 @@
           <!-- Impending Victory Live Alert Badge (Tanda Mau Menang) -->
           <div class="impending-victory-badge hidden" id="hud-victory-countdown">
             <span class="pulse-beacon-gold"></span>
-            <span id="hud-victory-countdown-text"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> 5 PATOGEN LAGI MENUJU REMISI TOTAL!</span>
+            <span id="hud-victory-countdown-text"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> 5 KUMAN LAGI MENUJU KEMENANGAN!</span>
           </div>
         </div>
 
         <!-- Tactical Biological Identifier Legend -->
         <div class="hud-bio-sensor" id="hud-bio-sensor">
           <span class="bio-sensor-pill virus" title="VIRUS: Partikel aseluler cepat, menembak duri spike, inti RNA berdenyut, tanpa dinding sel">
-            <span class="bio-sensor-dot virus-dot"></span> <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 22c3.5-1.5 6.5-6.5 9-11 2.5-4.5 5.5-9 9-10.5"/><path d="M4 2c3.5 1.5 6.5 6.5 9 11 2.5 4.5 5.5 9 9 10.5"/><path d="M7.5 12.5l9-9"/><path d="M10.5 15.5l7-7"/><path d="M4.5 6.5l4-4"/><path d="M6 9.5l6-6"/><path d="M18 14.5l-6 6"/><path d="M15 17.5l-4 4"/><path d="M19.5 11.5l-9 9"/></svg> VIRUS: Cepat & Duri
+            <span class="bio-sensor-dot virus-dot"></span> <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 22c3.5-1.5 6.5-6.5 9-11 2.5-4.5 5.5-9 9-10.5"/><path d="M4 2c3.5 1.5 6.5 6.5 9 11 2.5 4.5 5.5 9 9 10.5"/><path d="M7.5 12.5l9-9"/><path d="M10.5 15.5l7-7"/><path d="M4.5 6.5l4-4"/><path d="M6 9.5l6-6"/><path d="M18 14.5l-6 6"/><path d="M15 17.5l-4 4"/><path d="M19.5 11.5l-9 9"/></svg> VIRUS: cepat & berduri
           </span>
           <span class="bio-sensor-pill bacteria" title="BAKTERI: Organisme seluler (Gram±), dinding peptidoglikan keras, koloni rantai/anggur/flagela">
-            <span class="bio-sensor-dot bacteria-dot"></span> <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20z"/><path d="M12 6v1"/><path d="M12 17v1"/><path d="M6 12h1"/><path d="M17 12h1"/><path d="M7.75 7.75l.75.75"/><path d="M15.5 15.5l.75.75"/><path d="M7.75 16.25l.75-.75"/><path d="M15.5 8.5l.75-.75"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> BAKTERI: Dinding Sel <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="bio-sensor-dot bacteria-dot"></span> <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20z"/><path d="M12 6v1"/><path d="M12 17v1"/><path d="M6 12h1"/><path d="M17 12h1"/><path d="M7.75 7.75l.75.75"/><path d="M15.5 15.5l.75.75"/><path d="M7.75 16.25l.75-.75"/><path d="M15.5 8.5l.75-.75"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg> BAKTERI: bercangkang tebal <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </span>
         </div>
       </div>
@@ -282,18 +283,18 @@
           <div class="stat-pill">
             <span class="stat-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20z"/><path d="M12 6v1"/><path d="M12 17v1"/><path d="M6 12h1"/><path d="M17 12h1"/><path d="M7.75 7.75l.75.75"/><path d="M15.5 15.5l.75.75"/><path d="M7.75 16.25l.75-.75"/><path d="M15.5 8.5l.75-.75"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
             <span class="stat-val" id="hud-cfu-cleared">0</span>
-            <span class="stat-lbl">CFU Dibasmi</span>
+            <span class="stat-lbl">Kuman Dibasmi</span>
           </div>
           <div class="stat-pill">
             <span class="stat-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 22c3.5-1.5 6.5-6.5 9-11 2.5-4.5 5.5-9 9-10.5"/><path d="M4 2c3.5 1.5 6.5 6.5 9 11 2.5 4.5 5.5 9 9 10.5"/><path d="M7.5 12.5l9-9"/><path d="M10.5 15.5l7-7"/><path d="M4.5 6.5l4-4"/><path d="M6 9.5l6-6"/><path d="M18 14.5l-6 6"/><path d="M15 17.5l-4 4"/><path d="M19.5 11.5l-9 9"/></svg></span>
             <span class="stat-val" id="hud-antigen-titer">0</span>
-            <span class="stat-lbl">Titer Memori</span>
+            <span class="stat-lbl">Poin Memori Imun</span>
           </div>
         </div>
 
         <!-- Real-Time Immunology Telemetry Log -->
         <div class="telemetry-box" id="telemetry-box">
-          <div class="telemetry-line">[SISTEM] Sel imun dikerahkan ke lokasi invasi.</div>
+          <div class="telemetry-line">Sel imun sudah sampai di lokasi serangan kuman.</div>
         </div>
       </div>
 
@@ -306,9 +307,9 @@
           </svg>
         </div>
         <div class="mutation-badge-text">
-          <div class="mutation-badge-title">MUTASI SITOKIN SIAP!</div>
+          <div class="mutation-badge-title">UPGRADE SIAP DIPILIH!</div>
           <div class="mutation-badge-sub">
-            <span class="mutation-badge-count" id="mutation-pending-count">1</span>x Mutasi Siap &bull; Tekan <kbd>B</kbd> / <kbd>TAB</kbd>
+            <span class="mutation-badge-count" id="mutation-pending-count">1</span>upgrade tersedia &bull; Tekan <kbd>B</kbd> / <kbd>TAB</kbd>
           </div>
         </div>
       </button>
@@ -320,7 +321,7 @@
           <div class="skill-icon" id="skill-basic-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg></div>
           <div class="skill-meta">
             <span class="skill-key">L-CLICK</span>
-            <span class="skill-title" id="skill-basic-name">Serangan Utama</span>
+            <span class="skill-title" id="skill-basic-name">Serang</span>
           </div>
         </div>
 
@@ -330,7 +331,7 @@
           <div class="skill-icon" id="skill-tactical-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
           <div class="skill-meta">
             <span class="skill-key">SPACE / R-CLICK</span>
-            <span class="skill-title" id="skill-tactical-name">Skill Taktis</span>
+            <span class="skill-title" id="skill-tactical-name">Skill Khusus</span>
           </div>
         </div>
 
@@ -340,7 +341,7 @@
           <div class="skill-icon" id="skill-ultimate-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div class="skill-meta">
             <span class="skill-key">Q / E</span>
-            <span class="skill-title" id="skill-ultimate-name">Respons Sitokin</span>
+            <span class="skill-title" id="skill-ultimate-name">Jurus Pamungkas</span>
           </div>
         </div>
       </div>
@@ -351,15 +352,15 @@
       <!-- Mid-Screen Biohazard Swarm Surge Banner -->
       <div id="hud-swarm-banner" class="hud-swarm-banner hidden">
         <span class="pulse-beacon-red"></span>
-        <span id="hud-swarm-banner-text" class="swarm-banner-text"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> PERINGATAN BIOHAZARD: SERBUAN PATOGEN MASIF! <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+        <span id="hud-swarm-banner-text" class="swarm-banner-text"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> AWAS! KUMAN DATANG BERAMAI-RAMAI! <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
       </div>
 
       <!-- In-Game Celebratory Victory Banner Animation (Animasi Pas Menang) -->
       <div id="hud-victory-banner" class="hud-victory-banner hidden">
         <div class="victory-banner-box">
-          <div class="victory-banner-badge"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10"/><path d="M17 4v8a5 5 0 0 1-10 0V4"/><path d="M4 4h3v8H4z"/><path d="M17 4h3v8h-3z"/></svg> STERILISASI JARINGAN TOTAL TERCAPAI <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10"/><path d="M17 4v8a5 5 0 0 1-10 0V4"/><path d="M4 4h3v8H4z"/><path d="M17 4h3v8h-3z"/></svg></div>
-          <h1 class="victory-banner-title">REMISI KLINIS 100% SUKSES!</h1>
-          <p class="victory-banner-sub">Organ tubuh telah berhasil diamankan dari kolonisasi patogen. Membuka laporan evaluasi & reward...</p>
+          <div class="victory-banner-badge"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10"/><path d="M17 4v8a5 5 0 0 1-10 0V4"/><path d="M4 4h3v8H4z"/><path d="M17 4h3v8h-3z"/></svg> ORGAN SUDAH BERSIH! <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10"/><path d="M17 4v8a5 5 0 0 1-10 0V4"/><path d="M4 4h3v8H4z"/><path d="M17 4h3v8h-3z"/></svg></div>
+          <h1 class="victory-banner-title">KAMU MENANG! 🎉</h1>
+          <p class="victory-banner-sub">Semua kuman berhasil dibasmi. Membuka hasil & hadiahmu...</p>
         </div>
       </div>
 
@@ -367,7 +368,7 @@
       <div id="hud-onboarding-card" class="hud-onboarding-card">
         <div class="onboarding-head">
           <div class="pulse-beacon-cyan"></div>
-          <span>PROTOKOL ADAPTASI TEMPUR</span>
+          <span>CARA BERMAIN</span>
         </div>
         <div class="onboarding-items">
           <div class="onboarding-step" id="step-move">
@@ -380,15 +381,15 @@
           </div>
           <div class="onboarding-step" id="step-pickup">
             <span class="step-check"><svg class="inline-icon ic-unchecked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/></svg><svg class="inline-icon ic-checked" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span class="step-text">Ambil Kapsul Nutrisi / Vitamin</span>
+            <span class="step-text">Ambil vitamin yang jatuh</span>
           </div>
           <div class="onboarding-step" id="step-skill">
             <span class="step-check"><svg class="inline-icon ic-unchecked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/></svg><svg class="inline-icon ic-checked" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span class="step-text">Picu Skill Taktis <kbd>SPASI</kbd> / <kbd>Q</kbd></span>
+            <span class="step-text">Pakai skill khusus <kbd>SPASI</kbd> / <kbd>Q</kbd></span>
           </div>
           <div class="onboarding-step" id="step-hide-ui">
             <span class="step-check"><svg class="inline-icon ic-checked" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2.5" width="14" height="14"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
-            <span class="step-text">Sembunyikan UI HUD <kbd>H</kbd></span>
+            <span class="step-text">Sembunyikan tampilan <kbd>H</kbd></span>
           </div>
         </div>
       </div>
@@ -403,8 +404,8 @@
           </svg>
         </div>
         <div class="comms-content">
-          <div class="comms-title">SISTEM SARAF PUSAT (COMMANDER)</div>
-          <div class="comms-text" id="comms-text-content">Memulai transmisi...</div>
+          <div class="comms-title">PESAN DARI KOMANDAN OTAK</div>
+          <div class="comms-text" id="comms-text-content">Menghubungkan...</div>
         </div>
       </div>
 
@@ -412,7 +413,7 @@
       <div id="hud-combo-banner" class="hud-combo-banner hidden">
         <div class="combo-glow-layer"></div>
         <div class="combo-title" id="hud-combo-title">DOUBLE FAGOSITOSIS!</div>
-        <div class="combo-sub" id="hud-combo-sub">2 PATOGEN DILISISKAN</div>
+        <div class="combo-sub" id="hud-combo-sub">2 KUMAN SEKALIGUS!</div>
       </div>
 
       <!-- Organ Emergency Event Banner -->
@@ -421,8 +422,8 @@
           <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         </div>
         <div class="emergency-info">
-          <div class="emergency-title" id="hud-emergency-title">EVENT FISIOLOGIS AKTIF</div>
-          <div class="emergency-desc" id="hud-emergency-desc">Respon darurat organ telah dipicu!</div>
+          <div class="emergency-title" id="hud-emergency-title">KEJADIAN DI DALAM TUBUH</div>
+          <div class="emergency-desc" id="hud-emergency-desc">Tubuh sedang bereaksi!</div>
         </div>
       </div>
     </div>
@@ -480,13 +481,13 @@
       <!-- Real-time Sci-Fi Pathology HUD -->
       <div id="cine-hud-layer" class="cine-hud-layer">
         <div class="cine-hud-corner top-left">
-          <div class="cine-hud-tag"><span class="pulse-beacon-cyan"></span> HEMODINAMIKA IN-VIVO // BIO-TELEMETRI</div>
-          <div id="cine-hud-telemetry" class="cine-hud-val">MEMINDAI ALIRAN ARTERI...</div>
+          <div class="cine-hud-tag"><span class="pulse-beacon-cyan"></span> ALIRAN DARAH</div>
+          <div id="cine-hud-telemetry" class="cine-hud-val">Memeriksa aliran darah...</div>
         </div>
 
         <div class="cine-hud-corner top-right">
           <div class="cine-vitals-row">
-            <span class="cine-vitals-label">SATURASI O2</span>
+            <span class="cine-vitals-label">KADAR OKSIGEN</span>
             <span id="cine-hud-o2" class="cine-vitals-val">98.5%</span>
           </div>
           <div class="cine-vitals-bar-wrap">
@@ -501,18 +502,18 @@
           <div class="bracket-edge bl"></div>
           <div class="bracket-edge br"></div>
           <div class="target-radar-ring"></div>
-          <div id="cine-target-label" class="target-threat-label"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> MUTASI ANCAMAN TINGKAT V // APEX PATHOGEN</div>
+          <div id="cine-target-label" class="target-threat-label"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> BOS KUMAN MUNCUL!</div>
         </div>
 
         <!-- Tactical Biohazard Emergency Alert (No Clunky Pertahanan Seluler) -->
         <div id="cine-title-slam" class="cine-title-slam hidden">
-          <div class="cine-slam-badge"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M12 10V6"/><path d="M15.5 16l-3.5-2"/><path d="M8.5 16l3.5-2"/></svg> DARURAT BIOHAZARD // TINGKAT KRITIS</div>
+          <div class="cine-slam-badge"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22c5.52 0 10-4.48 10-10S17.52 2 12 2 2 6.48 2 12s4.48 10 10 10z"/><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/><path d="M12 10V6"/><path d="M15.5 16l-3.5-2"/><path d="M8.5 16l3.5-2"/></svg> KEADAAN DARURAT!</div>
           <h1 class="cine-slam-headline">
-            <span class="slam-prefix">ZONA INFEKSI TERDETEKSI</span>
-            <span class="slam-highlight">RESPON IMUN DIAKTIFKAN</span>
+            <span class="slam-prefix">KUMAN TERDETEKSI</span>
+            <span class="slam-highlight">SISTEM IMUN BERSIAP</span>
           </h1>
           <div class="cine-slam-divider"></div>
-          <div class="cine-slam-sub">MENYIAPKAN PANGKALAN DEPLOYMENT...</div>
+          <div class="cine-slam-sub">Bersiap...</div>
         </div>
       </div>
 
@@ -528,9 +529,9 @@
           <span class="beacon-core"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg></span>
         </div>
         <div class="prompt-text-group">
-          <span class="prompt-tag"><svg class="inline-icon" viewBox="0 0 24 24" fill="currentColor" width="10" height="10" style="vertical-align: middle; margin-right: 4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>SINEMATIK 3D MIKROSKOPIK // HEMODINAMIKA BIO-AUDIO</span>
-          <h2 class="prompt-head">SENTUH / KLIK UNTUK MENYELAM</h2>
-          <p class="prompt-desc">Penyelaman pembuluh darah 3D, desiran aliran darah & monitor ICU in-vivo [<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg> GUNAKAN HEADPHONE UNTUK BASS MENDALAM]</p>
+          <span class="prompt-tag"><svg class="inline-icon" viewBox="0 0 24 24" fill="currentColor" width="10" height="10" style="vertical-align: middle; margin-right: 4px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>PERJALANAN KE DALAM TUBUH</span>
+          <h2 class="prompt-head">SENTUH / KLIK UNTUK MASUK</h2>
+          <p class="prompt-desc">Ikuti perjalanan menyusuri pembuluh darah. Pakai headphone biar lebih seru!</p>
         </div>
       </div>
 
@@ -652,12 +653,12 @@
                 <div class="panel-header-left">
                   <span class="red-beacon-dot"></span>
                   <div>
-                    <h3 class="panel-title-red">STATUS INANG // INFLAMASI AKUT TERDETEKSI</h3>
-                    <span class="panel-subtitle">PEMANTAUAN FISIOLOGIS REAL-TIME</span>
+                    <h3 class="panel-title-red">KONDISI TUBUH: SEDANG MELAWAN INFEKSI</h3>
+                    <span class="panel-subtitle">Pantau kondisi tubuh secara langsung</span>
                   </div>
                 </div>
                 <div class="bio-radar-badge">
-                  <span>BIO-RADAR AKTIF</span>
+                  <span>PEMANTAU AKTIF</span>
                   <span class="radar-live-dot"></span>
                 </div>
               </div>
@@ -670,7 +671,7 @@
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ff3d78" stroke-width="2">
                       <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
                     </svg>
-                    <span class="vital-label">SUHU INTI</span>
+                    <span class="vital-label">SUHU TUBUH</span>
                   </div>
                   <div class="vital-value pink-val">38.8°C</div>
                   <div class="vital-subtext">Demam Ringan</div>
@@ -682,10 +683,10 @@
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00f0ff" stroke-width="2">
                       <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
                     </svg>
-                    <span class="vital-label">LEUKOSIT TOTAL</span>
+                    <span class="vital-label">SEL DARAH PUTIH</span>
                   </div>
                   <div class="vital-value cyan-val">14.800/μL</div>
-                  <div class="vital-subtext">Leukositosis Aktif</div>
+                  <div class="vital-subtext">Lebih banyak dari biasa</div>
                 </div>
 
                 <!-- Vital 3: Respons Imun -->
@@ -694,10 +695,10 @@
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#38bdf8" stroke-width="2">
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                     </svg>
-                    <span class="vital-label">RESPONS IMUN</span>
+                    <span class="vital-label">SISTEM IMUN</span>
                   </div>
-                  <div class="vital-value blue-val">FASE AKUT</div>
-                  <div class="vital-subtext">Sitokin Pro-Inflamasi</div>
+                  <div class="vital-value blue-val">SIAGA</div>
+                  <div class="vital-subtext">Tubuh sedang meradang</div>
                 </div>
               </div>
 
@@ -707,7 +708,7 @@
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#ff3d78" stroke-width="2">
                     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                   </svg>
-                  <span>STATUS ANCAMAN PATOGEN &amp; ORGAN TUBUH</span>
+                  <span>ORGAN YANG DISERANG</span>
                 </div>
 
                 <div class="threat-cards-grid">
@@ -715,7 +716,7 @@
                   <div class="organ-threat-card pulmo" id="card-threat-pulmo" title="Inspeksi Organ Pulmo (Paru-Paru)">
                     <div class="organ-threat-left">
                       <div class="organ-icon-wrap pulmo-ic">🫁</div>
-                      <span class="organ-name">Pulmo <small>[Aerosol]</small></span>
+                      <span class="organ-name">Pulmo <small>[Lewat napas]</small></span>
                     </div>
                     <span class="threat-chevron">&gt;</span>
                   </div>
@@ -724,7 +725,7 @@
                   <div class="organ-threat-card usus" id="card-threat-usus" title="Inspeksi Organ Saluran Cerna (Usus)">
                     <div class="organ-threat-left">
                       <div class="organ-icon-wrap usus-ic">🥫</div>
-                      <span class="organ-name">Usus <small>[Toksin]</small></span>
+                      <span class="organ-name">Usus <small>[Racun kuman]</small></span>
                     </div>
                     <span class="threat-chevron">&gt;</span>
                   </div>
@@ -733,7 +734,7 @@
                   <div class="organ-threat-card vaskular" id="card-threat-vaskular" title="Inspeksi Sistem Vaskular (Pembuluh Darah)">
                     <div class="organ-threat-left">
                       <div class="organ-icon-wrap vaskular-ic">🩸</div>
-                      <span class="organ-name">Vaskular <small>[Sepsis]</small></span>
+                      <span class="organ-name">Vaskular <small>[Infeksi darah]</small></span>
                     </div>
                     <span class="threat-chevron">&gt;</span>
                   </div>
@@ -742,7 +743,7 @@
                   <div class="organ-threat-card dermis" id="card-threat-dermis" title="Inspeksi Lapisan Dermis (Kulit Luar)">
                     <div class="organ-threat-left">
                       <div class="organ-icon-wrap dermis-ic">🛡️</div>
-                      <span class="organ-name">Dermis <small>[Luka]</small></span>
+                      <span class="organ-name">Dermis <small>[Luka terbuka]</small></span>
                     </div>
                     <span class="threat-chevron">&gt;</span>
                   </div>
@@ -762,9 +763,9 @@
                       <line x1="2" y1="12" x2="22" y2="12"/>
                     </svg>
                   </div>
-                  <h3 class="panel-title-cyan">BIOSKOP EDUKASI // ANIMASI MIKROBA &amp; SEL IMUN</h3>
+                  <h3 class="panel-title-cyan">NONTON VIDEO BELAJAR</h3>
                 </div>
-                <span class="badge-multi-voice">MULTI-VOICE</span>
+                <span class="badge-multi-voice">ADA SUARANYA</span>
               </div>
 
               <!-- Animated Character Preview Banner -->
@@ -820,7 +821,7 @@
           <!-- Top Telemetry Status Line -->
           <div class="dock-status-line">
             <span class="green-beacon-dot"></span>
-            <span>HOST: HOMO SAPIENS &nbsp;//&nbsp; 10¹² LIMFOSIT AKTIF &nbsp;//&nbsp; STATUS: SIAP TEMPUR</span>
+            <span>SISTEM IMUN SIAP BERTARUNG!</span>
           </div>
 
           <!-- Bottom Control Bar: Hero Info + 3 Action Slots -->
@@ -861,7 +862,7 @@
                 </div>
                 <div class="skill-info">
                   <span class="skill-key">L-CLICK</span>
-                  <span class="skill-name">Pseudopodia Strike &amp; Phagocytosis</span>
+                  <span class="skill-name">Telan Kuman (Fagositosis)</span>
                 </div>
               </div>
 
@@ -876,7 +877,7 @@
                 </div>
                 <div class="skill-info">
                   <span class="skill-key">SPACE / Q-CLICK</span>
-                  <span class="skill-name">Antigen Presentation (MHC-II)</span>
+                  <span class="skill-name">Kenali Ciri Kuman (Antigen)</span>
                 </div>
               </div>
 
@@ -890,7 +891,7 @@
                 </div>
                 <div class="skill-info">
                   <span class="skill-key">Q / E</span>
-                  <span class="skill-name">Nitric Oxide &amp; Lysosomal Burst</span>
+                  <span class="skill-name">Ledakan Enzim Pembasmi</span>
                 </div>
               </div>
             </div>
@@ -907,13 +908,13 @@
         <div class="gamemode-modal-header">
           <div class="gamemode-badge-top">MISI PERTAHANAN IMUN</div>
           <h2>PILIH MODE PERMAINAN</h2>
-          <p>Tentukan cara Anda mengarungi sistem kekebalan tubuh manusia</p>
+          <p>Mau main yang mana?</p>
         </div>
 
         <div class="gamemode-cards-grid">
           <!-- Mode 1: Aksi Survival (Original Viral Slayer) -->
           <div class="gamemode-card-item card-action" id="card-mode-action">
-            <div class="gm-tag action">REAL-TIME ACTION</div>
+            <div class="gm-tag action">AKSI</div>
             <div class="gm-icon-box">
               <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ff3d78" stroke-width="2">
                 <circle cx="12" cy="12" r="9"/>
@@ -921,7 +922,7 @@
               </svg>
             </div>
             <h3>MODE PERTEMPURAN</h3>
-            <span class="gm-sub">Aksi Tembak & Survival Seluler</span>
+            <span class="gm-sub">Tembak-tembakan melawan kuman</span>
             <p>Kendalikan Makrofag, Sel T, Sel B, atau Neutrofil secara langsung. Hadapi gelombang patogen virus & bakteri di 4 organ tubuh!</p>
             <button type="button" id="btn-launch-action-mode" class="btn-primary glow-btn gm-launch-btn">
               <span>MAINKAN AKSI</span>
@@ -931,7 +932,7 @@
 
           <!-- Mode 2: Monopoli Imun (Board Game) -->
           <div class="gamemode-card-item card-monopoly" id="card-mode-monopoly">
-            <div class="gm-tag monopoly">KISI-KISI DOSEN</div>
+            <div class="gm-tag monopoly">KUIS & PAPAN</div>
             <div class="gm-icon-box">
               <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#00f2fe" stroke-width="2">
                 <rect x="3" y="3" width="18" height="18" rx="3"/>
@@ -943,7 +944,7 @@
               </svg>
             </div>
             <h3>MONOPOLI IMUN</h3>
-            <span class="gm-sub">Board Game & Edukasi Imunpedia</span>
+            <span class="gm-sub">Main papan sambil jawab kuis</span>
             <p>Lempar dadu di sirkulasi darah, bangun pos pertahanan, dan kuasai 21 soal kuis ujian yang bersumber 100% dari Ensiklopedia Imun!</p>
             <button type="button" id="btn-launch-monopoly-mode" class="btn-primary glow-btn gm-launch-btn btn-monopoly-launch">
               <span>MAIN MONOPOLI</span>
@@ -965,13 +966,13 @@
           <div class="bio-chamber-header-left">
             <div class="scanner-status-tag">
               <span class="pulse-beacon"></span>
-              <span>BIO-CONTAINMENT POD // REKAYASA SELULAR 3D</span>
+              <span>LANGKAH 1 DARI 3</span>
             </div>
             <h2>PILIH SEL IMUN PEMBELA</h2>
-            <p>Pilih sel imun untuk menginspeksi struktur membran 3D, organel biologis, dan kemampuan tempur.</p>
+            <p>Pilih jagoanmu! Tiap sel imun punya cara bertarung sendiri.</p>
           </div>
           <div class="bio-chamber-header-right">
-            <div class="bio-chamber-id-tag">KONTENSI BIOLOGIS: STERIL // LEVEL 4</div>
+            <div class="bio-chamber-id-tag">4 SEL TERSEDIA</div>
             <button id="btn-close-char-select" class="btn-icon-close" title="Kembali ke Menu Utama"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
           </div>
         </div>
@@ -986,7 +987,7 @@
             <!-- Top Telemetry Pill -->
             <div class="cell-telemetry-top">
               <span class="telemetry-live-dot"></span>
-              <span id="cell-telemetry-status">MIKROSKOPI 3D AKTIF // 12,500X MAGNIFIKASI</span>
+              <span id="cell-telemetry-status">TAMPILAN 3D</span>
             </div>
 
             <!-- 3D WebGL Canvas Container -->
@@ -997,7 +998,7 @@
             <!-- Bottom Interaction Hint -->
             <div class="cell-3d-hint">
               <span class="hint-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg></span>
-              <span>Putar 360° dengan mouse / sentuh untuk melihat struktur membran & organel</span>
+              <span>Geser untuk memutar sel</span>
             </div>
           </div>
 
@@ -1029,14 +1030,14 @@
           <div class="scanner-header-left">
             <div class="scanner-status-tag">
               <span class="pulse-beacon"></span>
-              <span>TOPOGRAFI ANATOMI INANG // PEMINDAI BIOMETRIK 3D</span>
+              <span>LANGKAH 2 DARI 3</span>
             </div>
             <h2>PILIH AREA ORGAN TUBUH</h2>
-            <p>Klik titik organ pada tubuh manusia atau pilih chip di bawah untuk menganalisis invasi & mengerahkan unit pertahanan.</p>
+            <p>Mau bertarung di bagian tubuh mana? Klik titik di tubuh atau pilih tombol di bawah.</p>
           </div>
           <div class="scanner-header-right" style="display: flex; align-items: center; gap: 10px;">
             <button id="btn-prev-subject" class="btn-outline" style="padding: 5px 10px; font-size: 14px;"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="15 18 9 12 15 6"/></svg></button>
-            <span class="scanner-host-id" id="subject-name-display">SUBJECT: HOMO SAPIENS #01 (DEWASA)</span>
+            <span class="scanner-host-id" id="subject-name-display">TUBUH MANUSIA</span>
             <button id="btn-next-subject" class="btn-outline" style="padding: 5px 10px; font-size: 14px;"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="9 18 15 12 9 6"/></svg></button>
             <button id="btn-close-organ-select" class="btn-icon-close" title="Kembali ke Pilih Sel"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
           </div>
@@ -1097,7 +1098,7 @@
             <div class="scanner-body-hint">
               <span class="hint-pulse-dot"></span>
               <span id="holo-angle-display">SUDUT: 0° (DEPAN)</span>
-              <span class="drag-hint-pill"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg> DRAG 3D BEBAS</span>
+              <span class="drag-hint-pill"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg> GESER UNTUK MEMUTAR</span>
             </div>
           </div>
 
@@ -1109,7 +1110,7 @@
 
         <!-- Quick Selector Organ Chips Row -->
         <div class="organ-quick-chips-wrap">
-          <span class="quick-chips-title">SELEKSI CEPAT TARGET ORGAN:</span>
+          <span class="quick-chips-title">PILIH ORGAN:</span>
           <div class="organ-quick-chips" id="organ-quick-chips">
             <!-- Chips injected via JS -->
           </div>
@@ -1118,7 +1119,7 @@
         <!-- Footer Modal Actions -->
         <div class="modal-actions scanner-modal-actions">
           <button id="btn-back-to-char" class="btn-outline"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align: middle; margin-right: 6px;"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>KEMBALI KE PILIH SEL</button>
-          <button id="btn-deploy-mission" class="btn-primary glow-btn btn-deploy-large">KERAHKAN SEL IMUN KE ARENA! <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 6.5L21 18v3h-3L6.5 9.5"/><path d="M11 5l-6 6"/><path d="M8 8L4 4"/><path d="M5 3L3 5"/></svg></button>
+          <button id="btn-deploy-mission" class="btn-primary glow-btn btn-deploy-large">LANJUT KE MISI! <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 6.5L21 18v3h-3L6.5 9.5"/><path d="M11 5l-6 6"/><path d="M8 8L4 4"/><path d="M5 3L3 5"/></svg></button>
         </div>
       </div>
     </div>
@@ -1129,10 +1130,10 @@
         <div class="modal-header briefing-header">
           <div class="briefing-tag">
             <span class="pulse-beacon"></span>
-            <span>TAKLIMAT OPERASI BIOLOGIS // PROTOKOL PERTAHANAN INANG</span>
+            <span>LANGKAH 3 DARI 3 · PENJELASAN MISI</span>
           </div>
-          <h2 id="briefing-title">MISI STERILISASI: PARU-PARU (PULMO)</h2>
-          <p id="briefing-subtitle">Pahami sasaran tempur, kondisi kemenangan, dan protokol pertahanan selular sebelum diterjunkan.</p>
+          <h2 id="briefing-title">MISI: BERSIHKAN PARU-PARU (PULMO)</h2>
+          <p id="briefing-subtitle">Baca dulu tugasmu sebelum mulai.</p>
           <button id="btn-close-briefing" class="btn-icon-close" title="Batal & Kembali ke Pemilihan Organ"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
         </div>
 
@@ -1142,7 +1143,7 @@
             <div class="briefing-unit-badge">
               <div class="unit-icon-box" id="briefing-cell-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="26" height="26"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
               <div class="unit-meta">
-                <span class="unit-role">UNIT TEMPUR AKTIF</span>
+                <span class="unit-role">SEL KAMU</span>
                 <span class="unit-name" id="briefing-cell-name">Makrofag Alveolar</span>
               </div>
             </div>
@@ -1152,7 +1153,7 @@
             <div class="briefing-organ-badge">
               <div class="organ-icon-box" id="briefing-organ-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="26" height="26"><path d="M12 4v7"/><path d="M7 11c-1.5 0-3 1.5-3 3 0 1.5.5 3.5 1.5 5.5.5 1 1.5 1.5 2.5 1.5s2-.5 2.5-1.5c.5-.5 1-1.5 1.5-2.5"/><path d="M17 11c1.5 0 3 1.5 3 3 0 1.5-.5 3.5-1.5 5.5-.5 1-1.5 1.5-2.5 1.5s-2-.5-2.5-1.5c-.5-.5-1-1.5-1.5-2.5"/></svg></div>
               <div class="organ-meta">
-                <span class="organ-role">SEKTOR ANATOMIS TARGET</span>
+                <span class="organ-role">LOKASI</span>
                 <span class="organ-name" id="briefing-organ-name">Paru-Paru (Pulmo)</span>
               </div>
             </div>
@@ -1164,17 +1165,17 @@
             <div class="briefing-col">
               <div class="briefing-col-head">
                 <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                <span>OBJEKTIF UTAMA MISI</span>
+                <span>TUGASMU</span>
               </div>
               <ul class="briefing-list">
                 <li>
-                  <strong>Tahan 3 Gelombang Invasi:</strong> Habisi patogen yang menyerbu secara bertahap dalam 3 fase pertempuran.
+                  <strong>Bertahan 3 gelombang:</strong> Kuman datang 3 kali, makin lama makin banyak.
                 </li>
                 <li>
-                  <strong>Eliminasi Superbug Boss:</strong> Di gelombang terakhir, patogen mutan raksasa akan muncul memimpin invasi.
+                  <strong>Kalahkan Bos Kuman:</strong> Di gelombang terakhir muncul kuman raksasa.
                 </li>
                 <li>
-                  <strong>Jaga Kebersihan Jaringan:</strong> Bersihkan populasi kuman hingga mencapai Remisi Total 100%.
+                  <strong>Bersihkan organ:</strong> Basmi kuman sampai organ 100% bersih.
                 </li>
               </ul>
             </div>
@@ -1183,15 +1184,15 @@
             <div class="briefing-col">
               <div class="briefing-col-head alert">
                 <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                <span>KONDISI MENANG &amp; KALAH</span>
+                <span>MENANG & KALAH</span>
               </div>
               <div class="rule-box win-rule">
-                <div class="rule-title"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="#2fe7c8" stroke-width="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg> SYARAT MENANG (VICTORY):</div>
-                <p>Bersihkan 3 Gelombang patogen dan kalahkan <strong>Superbug Boss</strong> hingga jaringan pulih total.</p>
+                <div class="rule-title"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="#2fe7c8" stroke-width="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg> KAMU MENANG KALAU:</div>
+                <p>Bersihkan 3 Gelombang patogen dan kalahkan <strong>Superbug Boss</strong> sampai organ bersih.</p>
               </div>
               <div class="rule-box lose-rule">
-                <div class="rule-title"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="#ff3d78" stroke-width="2.5" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> SYARAT KALAH (DEFEAT):</div>
-                <p>HP Sel Imun Anda habis (<strong>0 HP</strong>) <em>ATAU</em> Integritas Organ hancur turun ke <strong>0%</strong> akibat serangan kuman!</p>
+                <div class="rule-title"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="#ff3d78" stroke-width="2.5" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> KAMU KALAH KALAU:</div>
+                <p>Darah (HP) selmu habis (<strong>0 HP</strong>) <em>ATAU</em> Kesehatan organ turun sampai <strong>0%</strong> akibat serangan kuman!</p>
               </div>
             </div>
 
@@ -1199,17 +1200,17 @@
             <div class="briefing-col">
               <div class="briefing-col-head highlight">
                 <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                <span>KENDALI KILAT &amp; KIAT</span>
+                <span>TOMBOL & TIPS</span>
               </div>
               <div class="controls-roster">
                 <div class="ctrl-item"><div class="kbds"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div> <span>Gerakkan Sel Imun</span></div>
                 <div class="ctrl-item"><div class="kbds"><kbd>L-CLICK</kbd></div> <span>Bidik &amp; Tembak Kuman</span></div>
-                <div class="ctrl-item"><div class="kbds"><kbd>SPASI</kbd> / <kbd>R-CLICK</kbd></div> <span>Skill Taktis</span></div>
-                <div class="ctrl-item"><div class="kbds"><kbd>Q</kbd> / <kbd>E</kbd></div> <span>Respons Sitokin (Ultimate)</span></div>
+                <div class="ctrl-item"><div class="kbds"><kbd>SPASI</kbd> / <kbd>R-CLICK</kbd></div> <span>Skill Khusus</span></div>
+                <div class="ctrl-item"><div class="kbds"><kbd>Q</kbd> / <kbd>E</kbd></div> <span>Jurus Pamungkas</span></div>
               </div>
               <div class="briefing-tip">
                 <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2" width="14" height="14"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                <span><strong>Kiat Medis:</strong> Dekati tetesan Vitamin &amp; Kapsul ATP yang dijatuhkan musuh untuk regenerasi HP dan memicu Mutasi Sitokin!</span>
+                <span><strong>Tips:</strong> Ambil vitamin & kapsul energi yang dijatuhkan kuman untuk memulihkan darah dan membuka upgrade!</span>
               </div>
             </div>
           </div>
@@ -1222,7 +1223,7 @@
             <span>Jangan tampilkan lagi (langsung luncurkan)</span>
           </label>
           <button id="btn-start-from-briefing" class="btn-primary glow-btn btn-deploy-large">
-            <span>LUNCURKAN SEL KE MEDAN TEMPUR!</span>
+            <span>MULAI BERTARUNG!</span>
             <kbd class="btn-shortcut-hint">SPASI / ENTER</kbd>
             <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           </button>
@@ -1236,9 +1237,9 @@
         <div class="modal-header upgrade-header">
           <div class="header-split">
             <div class="header-split-text">
-              <div class="upgrade-tag" id="upgrade-modal-tag">DIFERENSIASI IMUN TERCAPAI!</div>
-              <h2>PILIH SINYAL SITOKIN / MUTASI</h2>
-              <p>Pilih salah satu adaptasi imunologik untuk memperkuat sel dalam pertempuran ini:</p>
+              <div class="upgrade-tag" id="upgrade-modal-tag">NAIK LEVEL!</div>
+              <h2>PILIH UPGRADE</h2>
+              <p>Pilih satu kekuatan baru untuk selmu:</p>
             </div>
             <button id="btn-close-upgrade" class="btn-icon-close" title="Tunda & Kembali Bertarung (ESC)"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
           </div>
@@ -1260,9 +1261,9 @@
         <div class="debrief-header victory">
           <div class="header-split">
             <div class="header-split-text">
-              <span class="debrief-badge victory-glory-badge"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> EVALUASI MEDIS // REMISI KLINIS TOTAL <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-              <h2>LAPORAN STERILISASI & PENGHARGAAN</h2>
-              <p class="debrief-organ-cleared" id="deb-organ-name">Organ Tubuh Berhasil Disterilkan Sepenuhnya</p>
+              <span class="debrief-badge victory-glory-badge"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> MISI BERHASIL <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+              <h2>HASIL & HADIAH</h2>
+              <p class="debrief-organ-cleared" id="deb-organ-name">Organ berhasil dibersihkan dari kuman!</p>
             </div>
             <button id="btn-close-victory" class="btn-icon-close" title="Tutup & Kembali ke Menu"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
           </div>
@@ -1276,7 +1277,7 @@
               <!-- Grade Stamp -->
               <div class="honor-grade-box" id="deb-grade-box">
                 <div class="grade-letter" id="deb-grade-letter">S+</div>
-                <div class="grade-title" id="deb-grade-title">APEX CYTOKINE COMMANDER</div>
+                <div class="grade-title" id="deb-grade-title">JAGOAN IMUN</div>
               </div>
 
               <!-- Medical Medal of Honor -->
@@ -1285,9 +1286,9 @@
                   <svg class="inline-icon svg-medal-gold" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2" width="38" height="38"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
                 </div>
                 <div class="medal-info">
-                  <span class="medal-tag">MEDALI KEHORMATAN IMUNOLOGI</span>
-                  <h4 class="medal-name" id="deb-medal-name">Bintang Kehormatan Sterilisasi Jaringan</h4>
-                  <p class="medal-desc" id="deb-medal-desc">Dianugerahkan atas keberhasilan eliminasi total invasi patogen tanpa komplikasi sepsis.</p>
+                  <span class="medal-tag">MEDALI</span>
+                  <h4 class="medal-name" id="deb-medal-name">Bintang Pembasmi Kuman</h4>
+                  <p class="medal-desc" id="deb-medal-desc">Diberikan karena kamu membasmi semua kuman tanpa membuat tubuh sakit parah.</p>
                 </div>
               </div>
             </div>
@@ -1296,19 +1297,19 @@
             <div class="debrief-stats-grid">
               <div class="debrief-stat-box">
                 <span class="debrief-val" id="deb-cfu">0</span>
-                <span class="debrief-lbl">Total Patogen Dimusnahkan (CFU)</span>
+                <span class="debrief-lbl">Kuman dibasmi</span>
               </div>
               <div class="debrief-stat-box">
                 <span class="debrief-val highlight-green" id="deb-tissue">0%</span>
-                <span class="debrief-lbl">Integritas Jaringan Terselamatkan</span>
+                <span class="debrief-lbl">Kesehatan organ tersisa</span>
               </div>
               <div class="debrief-stat-box">
                 <span class="debrief-val highlight-cyan" id="deb-titer">+0</span>
-                <span class="debrief-lbl">Titer Antibodi & Memori Imun</span>
+                <span class="debrief-lbl">Poin memori imun</span>
               </div>
               <div class="debrief-stat-box">
                 <span class="debrief-val" id="deb-time">0:00</span>
-                <span class="debrief-lbl">Durasi Klirens Patogen</span>
+                <span class="debrief-lbl">Waktu bermain</span>
               </div>
             </div>
           </div>
@@ -1317,7 +1318,7 @@
             <!-- Clinical Victory Reward Loot Stash -->
             <div class="victory-rewards-container">
               <div class="rewards-section-title">
-                <span><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> REWARD & HADIAH KELULUSAN MISI:</span>
+                <span><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg> HADIAH:</span>
                 <span class="reward-claimable-tag">SIAP DIKLAIM</span>
               </div>
               <div class="rewards-grid">
@@ -1325,28 +1326,28 @@
                   <div class="reward-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 22c3.5-1.5 6.5-6.5 9-11 2.5-4.5 5.5-9 9-10.5"/><path d="M4 2c3.5 1.5 6.5 6.5 9 11 2.5 4.5 5.5 9 9 10.5"/><path d="M7.5 12.5l9-9"/><path d="M10.5 15.5l7-7"/><path d="M4.5 6.5l4-4"/><path d="M6 9.5l6-6"/><path d="M18 14.5l-6 6"/><path d="M15 17.5l-4 4"/><path d="M19.5 11.5l-9 9"/></svg></div>
                   <div class="reward-details">
                     <span class="reward-qty" id="deb-reward-titer">+1,500 Titer Memori</span>
-                    <span class="reward-sub">Kapasitas Antibodi Permanen</span>
+                    <span class="reward-sub">Membuat tubuh lebih kebal</span>
                   </div>
                 </div>
                 <div class="reward-item-card">
                   <div class="reward-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
                   <div class="reward-details">
-                    <span class="reward-qty">Sertifikat Remisi Organ</span>
-                    <span class="reward-sub">Terakreditasi Laboratorium Inang</span>
+                    <span class="reward-qty">Sertifikat Organ Sehat</span>
+                    <span class="reward-sub">Bukti kamu berhasil</span>
                   </div>
                 </div>
                 <div class="reward-item-card highlight">
                   <div class="reward-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg></div>
                   <div class="reward-details">
                     <span class="reward-qty" id="deb-reward-unlock">Akses Organ Terbuka!</span>
-                    <span class="reward-sub">Blueprint Sel & Stage Baru</span>
+                    <span class="reward-sub">Level baru bisa dimainkan</span>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="medical-fun-fact-box">
-              <div class="fact-title"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> FAKTA MEDIS & IMUNOLOGI:</div>
+              <div class="fact-title"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg> TAHUKAH KAMU?</div>
               <div class="fact-content" id="deb-fun-fact"></div>
             </div>
           </div>
@@ -1355,7 +1356,7 @@
         <div class="modal-actions victory-actions">
           <button id="btn-victory-retry" class="btn-outline">MAIN ULANG ORGAN INI <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
           <button id="btn-victory-home" class="btn-primary glow-btn btn-claim-rewards">
-            <span><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> KLAIM SEMUA REWARD & KE MENU
+            <span><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> AMBIL HADIAH & KE MENU
           </button>
         </div>
       </div>
@@ -1367,23 +1368,23 @@
         <div class="debrief-header failure">
           <div class="header-split">
             <div class="header-split-text">
-              <span class="debrief-badge alert-badge">SEPSIS & KEGAGALAN ORGAN</span>
-              <h2>RESPONS IMUN KEWALAHAN</h2>
-              <p id="gameover-cause">Patogen berkembang biak melampaui kapasitas fungsional sel imun.</p>
+              <span class="debrief-badge alert-badge">MISI GAGAL</span>
+              <h2>SISTEM IMUN KEWALAHAN</h2>
+              <p id="gameover-cause">Kumannya berkembang biak terlalu cepat. Coba lagi ya!</p>
             </div>
             <button id="btn-close-gameover" class="btn-icon-close" title="Tutup & Kembali ke Menu"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
           </div>
         </div>
 
         <div class="medical-fun-fact-box">
-          <div class="fact-title"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> REFLEKSI PATOGENESIS:</div>
+          <div class="fact-title"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> KENAPA BISA KALAH?</div>
           <div class="fact-content" id="gameover-fact">
             Ketika respons imun terlambat atau patogen melepaskan toksin pekat, nekrosis jaringan dan badai sitokin destruktif dapat memicu kegagalan organ fatal.
           </div>
         </div>
 
         <div class="modal-actions">
-          <button id="btn-retry" class="btn-primary glow-btn">COBA LAGI STRATEGI INI <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+          <button id="btn-retry" class="btn-primary glow-btn">COBA LAGI <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
           <button id="btn-gameover-home" class="btn-outline">KEMBALI KE MENU</button>
         </div>
       </div>
@@ -1396,7 +1397,7 @@
         <!-- Top Terminal Header -->
         <div class="bio-terminal-header">
           <div class="terminal-title-group">
-            <div class="terminal-badge"><span class="pulse-beacon-cyan"></span> IN-VIVO BIO-SPECIMEN TERMINAL // V2.5</div>
+            <div class="terminal-badge"><span class="pulse-beacon-cyan"></span> BELAJAR SEL & KUMAN</div>
             <h2 class="terminal-title">ENSIKLOPEDIA IMUNOLOGI & MIKROBIOLOGI</h2>
           </div>
 
@@ -1438,13 +1439,13 @@
               <!-- Live Chamber Telemetry Badges -->
               <div class="pod-top-status">
                 <span class="pod-spec-code" id="terminal-spec-code">SPEC-IMM-01</span>
-                <span class="pod-threat-badge" id="terminal-threat-badge">SENTINEL DEFENDER</span>
+                <span class="pod-threat-badge" id="terminal-threat-badge">PEMBELA TUBUH</span>
               </div>
 
               <div class="pod-bottom-scale">
                 <span class="scale-ruler"></span>
                 <span class="scale-label" id="terminal-scale-label">SKALA OPTIK: 10 µm</span>
-                <span class="live-scan-badge"><span class="pulse-beacon-emerald"></span> OBSERVASI AKTIF</span>
+                <span class="live-scan-badge"><span class="pulse-beacon-emerald"></span> TAMPILAN 3D</span>
               </div>
             </div>
 
@@ -1525,7 +1526,7 @@
         <!-- BOTTOM: Interactive Specimen Dock Carousel -->
         <div class="bio-terminal-dock">
           <div class="dock-header-bar">
-            <span class="dock-tag">SPESIMEN PADA DATABASE</span>
+            <span class="dock-tag">DAFTAR ISI</span>
             <span class="dock-counter" id="terminal-counter-label">SPESIMEN 1 / 13</span>
           </div>
           <div class="dock-cards-scroller" id="terminal-dock-scroller">
@@ -1542,9 +1543,9 @@
         <div class="modal-header">
           <div class="header-split">
             <div class="header-split-text">
-              <span class="modal-subtitle-tag">DOKUMEN TAKTIK &amp; PANDUAN</span>
+              <span class="modal-subtitle-tag">PANDUAN</span>
               <h2>PANDUAN BERMAIN &amp; KONTROL</h2>
-              <p>Pelajari kendali sel imun dan mekanisme pertahanan biologis tubuh.</p>
+              <p>Cara main dan sedikit ilmu tentang sistem imun.</p>
             </div>
             <button id="btn-close-howtoplay" class="btn-icon-close" title="Tutup Panduan"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
           </div>
@@ -1553,19 +1554,19 @@
           <div class="guide-col">
             <h3><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="6" width="20" height="12" rx="6"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="15" y1="11" x2="15.01" y2="11"/><line x1="18" y1="13" x2="18.01" y2="13"/></svg> Kontrol Permainan</h3>
             <ul class="guide-list">
-              <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Panah: Menggerakkan sel imun dalam cairan organ.</li>
-              <li><kbd>Mouse Aim</kbd>: Mengarahkan pseudopodia atau proyektil antibodi.</li>
-              <li><kbd>Klik Kiri</kbd>: Serangan dasar (Fagositosis / Tembakan Granula / Pelepasan Antibodi).</li>
-              <li><kbd>Spasi</kbd> / <kbd>Klik Kanan</kbd>: Skill Taktis (Contoh: NETosis Neutrofil, Antigen Presentation Makrofag).</li>
-              <li><kbd>Q</kbd> atau <kbd>E</kbd>: Respons Sitokin Darurat (Menghabiskan ATP).</li>
+              <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Panah: Gerakkan sel imun.</li>
+              <li><kbd>Mouse Aim</kbd>: Arahkan serangan.</li>
+              <li><kbd>Klik Kiri</kbd>: Serangan biasa.</li>
+              <li><kbd>Spasi</kbd> / <kbd>Klik Kanan</kbd>: Skill khusus (beda-beda tiap sel).</li>
+              <li><kbd>Q</kbd> atau <kbd>E</kbd>: Jurus pamungkas (memakai energi/ATP).</li>
             </ul>
           </div>
           <div class="guide-col">
             <h3><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0-14 0"/><circle cx="9" cy="9" r="2"/></svg> Konsep Biologi dalam Game</h3>
             <ul class="guide-list">
-              <li><strong>Opsonisasi:</strong> Serang musuh berulang untuk menandainya dengan molekul komplemen/antibodi agar damage berlipat ganda!</li>
-              <li><strong>Integritas Jaringan:</strong> Jangan biarkan patogen menumpuk di organ, atau organ akan mengalami nekrosis/gagal fungsi.</li>
-              <li><strong>Koleksi Nutrisi:</strong> Ambil Vitamin C, Zinc, dan ATP yang melayang untuk mempercepat cooldown dan regenerasi membran.</li>
+              <li><strong>Opsonisasi:</strong> Serang kuman yang sama berkali-kali untuk menandainya, lalu seranganmu jadi lebih sakit!</li>
+              <li><strong>Kesehatan Organ:</strong> Jangan biarkan kuman menumpuk, nanti organnya rusak.</li>
+              <li><strong>Koleksi Nutrisi:</strong> Ambil Vitamin C, Zinc, dan kapsul energi (ATP) untuk memulihkan diri dan mempercepat skill.</li>
             </ul>
           </div>
         </div>
@@ -1581,7 +1582,7 @@
         <div class="modal-header">
           <div class="header-split">
             <div>
-              <span class="teaser-live-tag"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg> ANIMASI SAINS EDUKASI MIKROSKOPIK</span>
+              <span class="teaser-live-tag"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg> VIDEO BELAJAR</span>
               <h2 id="edu-main-title">PERTEMPURAN SISTEM IMUN VS BAKTERI & VIRUS</h2>
             </div>
             <button id="btn-close-teaser" class="btn-icon-close" title="Tutup Bioskop Edukasi"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
@@ -1656,7 +1657,7 @@
 
             <div class="edu-right-btns">
               <button type="button" id="btn-play-from-teaser" class="btn-primary glow-btn">
-                <span><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 6.5L21 18v3h-3L6.5 9.5"/><path d="M11 5l-6 6"/><path d="M8 8L4 4"/><path d="M5 3L3 5"/></svg></span> Terjunkan Sel Imun ke Pertempuran!
+                <span><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 6.5L21 18v3h-3L6.5 9.5"/><path d="M11 5l-6 6"/><path d="M8 8L4 4"/><path d="M5 3L3 5"/></svg></span> Ayo Main Sekarang!
               </button>
             </div>
           </div>
@@ -1670,16 +1671,16 @@
         <div class="modal-header">
           <div class="header-split">
             <div class="header-split-text">
-              <span class="modal-subtitle-tag">SISTEM &amp; PREFERENSI</span>
+              <span class="modal-subtitle-tag">PENGATURAN</span>
               <h2>PENGATURAN SUARA &amp; TAMPILAN</h2>
-              <p>Sesuaikan efek audio bio-akustik dan kinerja visual grafis.</p>
+              <p>Atur suara dan tampilan sesukamu.</p>
             </div>
             <button id="btn-close-settings" class="btn-icon-close" title="Tutup Pengaturan"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
           </div>
         </div>
         <div style="display: flex; flex-direction: column; gap: 16px; margin: 20px 0;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Efek Suara Bio-Akustik (SFX)</span>
+            <span>Efek Suara</span>
             <button id="btn-toggle-sound-settings" class="btn-secondary" style="padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> <span>AKTIF</span></button>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -1689,7 +1690,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
               <span style="display: block; font-weight: 600;">Bidikan Otomatis (Auto-Aim)</span>
-              <small style="color: var(--text-muted); font-size: 11px;">Bantu membidik patogen terdekat saat menembak</small>
+              <small style="color: var(--text-muted); font-size: 11px;">Bantu membidik kuman terdekat</small>
             </div>
             <button type="button" id="btn-toggle-autoaim-settings" class="btn-secondary" style="padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;">
               <span id="autoaim-status-text">AKTIF</span>
@@ -1698,7 +1699,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
               <span style="display: block; font-weight: 600;">Mode Tampilan &amp; Kontrol</span>
-              <small style="color: var(--text-muted); font-size: 11px;">Pilih optimalisasi Smartphone atau Desktop</small>
+              <small style="color: var(--text-muted); font-size: 11px;">Pilih HP atau komputer</small>
             </div>
             <button type="button" id="btn-toggle-device-mode-settings" class="btn-secondary" style="padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;">
               <span id="settings-device-mode-text">📱 MODE HP</span>
@@ -1707,18 +1708,18 @@
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
               <span style="display: block; font-weight: 600;">Mode Layar Penuh (Fullscreen)</span>
-              <small style="color: var(--text-muted); font-size: 11px;">Maksimalkan area landscape smartphone</small>
+              <small style="color: var(--text-muted); font-size: 11px;">Tampilkan game memenuhi layar</small>
             </div>
             <button type="button" id="btn-toggle-fullscreen-settings" class="btn-secondary" style="padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;">
               <span id="fullscreen-status-text">LAYAR PENUH</span>
             </button>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Resolusi Partikel Darah</span>
+            <span>Kualitas Grafis</span>
             <span style="color: var(--primary-cyan); font-weight: 700;">TINGGI (60 FPS)</span>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span>Mode Edukasi Telemetri</span>
+            <span>Info Edukasi Saat Main</span>
             <span style="color: var(--bio-green); font-weight: 700;">AKTIF (Real-Time)</span>
           </div>
         </div>
@@ -1739,7 +1740,7 @@
             </span>
             <div class="mono-titles">
               <h2>BIO-MONOPOLY</h2>
-              <span>PAPAN STRATEGI &amp; EDUKASI PERTAHANAN SELULAR</span>
+              <span>Main papan sambil belajar sistem imun</span>
             </div>
           </div>
           <div class="mono-turn-banner" id="monopoly-turn-banner">
@@ -1790,12 +1791,12 @@
               <!-- Central Hub (Dice, Roll Action, Vitals) -->
               <div class="monopoly-center-hub">
                 <div class="mono-hub-decor">
-                  <span class="hub-tag">BIO-ENGINE CONTROL</span>
+                  <span class="hub-tag">GILIRAN</span>
                 </div>
 
                 <!-- Turn Callout Instruction Badge -->
                 <div class="mono-hub-step-callout" id="mono-hub-step-hint">
-                  GILIRAN ANDA: KLIK TOMBOL KOCOK DADU DI BAWAH
+                  GILIRANMU: KLIK TOMBOL DADU DI BAWAH
                 </div>
 
                 <div class="mono-dice-stage">
@@ -1805,10 +1806,10 @@
                 </div>
                 <button type="button" id="btn-monopoly-roll" class="btn-primary glow-btn btn-roll-dice">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" style="margin-right: 6px;"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5" fill="currentColor"/><circle cx="16" cy="8" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="8" cy="16" r="1.5" fill="currentColor"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg>
-                  <span>KOCOK DADU IMUN</span>
+                  <span>KOCOK DADU</span>
                 </button>
                 <div class="mono-hub-hint">
-                  <span>Jelajahi 20 petak organ tubuh inang, dirikan pos pertahanan, dan raih 2.500 ATP!</span>
+                  <span>Jelajahi 20 petak organ tubuh, bangun pos, dan kumpulkan 2.500 energi (ATP)!</span>
                 </div>
               </div>
             </div>
@@ -1821,9 +1822,9 @@
         <div id="monopoly-setup-modal" class="mono-overlay-modal hidden">
           <div class="mono-modal-card glass-card">
             <div class="mono-modal-head">
-              <span class="modal-subtitle-tag">KONFIGURASI MODE PERMAINAN</span>
+              <span class="modal-subtitle-tag">PILIH CARA MAIN</span>
               <h2>PILIH MODE MONOPOLI IMUN</h2>
-              <p>Pilih apakah ingin bertanding melawan AI Patogen atau bermain bergantian di satu perangkat bersama teman (Pass &amp; Play).</p>
+              <p>Lawan komputer, atau main bergantian bareng teman di satu perangkat.</p>
             </div>
             <div class="mono-setup-options">
               <div class="mono-mode-card" id="btn-mono-start-ai">
@@ -1831,8 +1832,8 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="1.8" width="36" height="36"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="8.5" cy="16" r="1.5" fill="#00f2fe"/><circle cx="15.5" cy="16" r="1.5" fill="#00f2fe"/><path d="M12 2v5M8 7h8"/></svg>
                 </div>
                 <h3>1 PEMAIN VS AI</h3>
-                <span class="mode-sub">Tanding Melawan Superbug Komputer</span>
-                <p>Uji kecerdasan sains dan monopolimu melawan AI Patogen cerdas!</p>
+                <span class="mode-sub">Lawan komputer</span>
+                <p>Uji pengetahuanmu melawan kuman komputer!</p>
                 <button type="button" class="btn-primary glow-btn" style="width: 100%; margin-top: 10px;">MULAI VS AI</button>
               </div>
               <div class="mono-mode-card" id="btn-mono-start-pass">
@@ -1853,7 +1854,7 @@
           <div class="mono-modal-card glass-card quiz-card">
             <div class="mono-quiz-header">
               <div class="quiz-head-left">
-                <span class="quiz-badge">TANTANGAN KUIS SAINS IMUNOLOGI</span>
+                <span class="quiz-badge">KUIS!</span>
                 <span class="quiz-category" id="mono-quiz-category">BIOLOGI // UMUM</span>
               </div>
               <div class="quiz-timer-badge">
@@ -1884,7 +1885,7 @@
             <div class="event-icon-circle" id="mono-event-icon">
               <!-- SVG Injected dynamically -->
             </div>
-            <span class="event-header-badge">KARTU KEJADIAN MEDIS &amp; BIO-HAZARD</span>
+            <span class="event-header-badge">KARTU KEJADIAN</span>
             <h3 class="event-title" id="mono-event-title">Judul Event</h3>
             <p class="event-desc" id="mono-event-desc">Deskripsi event...</p>
             <div class="event-effect-box">
@@ -1897,7 +1898,7 @@
         <!-- 4. Property Buy / Upgrade Modal -->
         <div id="monopoly-property-modal" class="mono-overlay-modal hidden">
           <div class="mono-modal-card glass-card prop-card">
-            <div class="prop-modal-badge">SEKTOR ANATOMI TARGET</div>
+            <div class="prop-modal-badge">PETAK ORGAN</div>
             <h3 class="prop-modal-title" id="mono-prop-title">Alveolus Paru-Paru</h3>
             <p class="prop-modal-desc" id="mono-prop-desc">Deskripsi wilayah organ...</p>
             <div class="prop-stats-row">
@@ -1923,7 +1924,7 @@
             <div class="winner-trophy">
               <svg viewBox="0 0 24 24" fill="none" stroke="#ffaa00" stroke-width="1.8" width="48" height="48"><path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2M6 3h12v7a6 6 0 0 1-12 0V3zM9 21h6M12 16v5"/></svg>
             </div>
-            <span class="winner-subtitle">MISI STERILISASI MONOPOLI BERAKHIR!</span>
+            <span class="winner-subtitle">PERMAINAN SELESAI!</span>
             <h2 class="winner-title" id="mono-winner-name">PEMAIN (SEL IMUN)</h2>
             <p class="winner-reason" id="mono-winner-reason">Berhasil mengumpulkan 2500 ATP!</p>
             <div class="winner-stats-summary">
@@ -1948,7 +1949,7 @@
           <div class="mono-modal-card glass-card mono-guide-card">
             <div class="mono-guide-head">
               <div class="mgh-left">
-                <span class="modal-subtitle-tag">DOKTRIN &amp; STRATEGI PERMAINAN</span>
+                <span class="modal-subtitle-tag">PANDUAN</span>
                 <h2>CARA BERMAIN MONOPOLI IMUN</h2>
               </div>
               <button type="button" id="btn-close-mono-guide" class="btn-icon-close" title="Tutup Panduan">
@@ -1984,7 +1985,7 @@
                   </div>
                   <div class="gb-content">
                     <h4>2. Giliran &amp; Kocok Dadu</h4>
-                    <p>Klik tombol <b>KOCOK DADU IMUN</b> saat giliranmu tiba. Bidakmu melangkah searah jarum jam sebanyak 1 hingga 6 petak mengitari 20 sektor anatomis.</p>
+                    <p>Klik tombol <b>KOCOK DADU</b> saat giliranmu tiba. Bidakmu melangkah searah jarum jam sebanyak 1 hingga 6 petak mengitari 20 sektor anatomis.</p>
                   </div>
                 </div>
 

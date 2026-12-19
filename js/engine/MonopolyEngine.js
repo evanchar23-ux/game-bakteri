@@ -137,7 +137,7 @@ export class MonopolyEngine {
           position: 0,
           inJailTurns: 0,
           properties: [],
-          color: '#00f2fe'
+          color: '#1683e0'
         },
         {
           id: 'ai1',
@@ -163,7 +163,7 @@ export class MonopolyEngine {
           position: 0,
           inJailTurns: 0,
           properties: [],
-          color: '#00f2fe'
+          color: '#1683e0'
         },
         {
           id: 'p2',
@@ -398,7 +398,7 @@ export class MonopolyEngine {
         if (player.position === 0) {
           player.atp += 200;
           this.addLog(`<span class="mono-log-tag tag-start">PASOKAN</span> ${player.name} melintasi Sumsum Tulang (+200 ATP suplai leukosit)!`);
-          this.showToast(`+200 ATP (Sumsum Tulang)!`, '#00f2fe');
+          this.showToast(`+200 ATP (Sumsum Tulang)!`, '#1683e0');
         }
 
         if (window.sound && window.sound.playClick) {
@@ -424,7 +424,7 @@ export class MonopolyEngine {
       case 'start':
         player.atp += 100;
         this.addLog(`<span class="mono-log-tag tag-start">BONUS</span> ${player.name} mendarat tepat di Base Sumsum Tulang (+100 ATP)!`);
-        this.showToast(`Bonus Tepat Start +100 ATP!`, '#00f2fe');
+        this.showToast(`Bonus Tepat Start +100 ATP!`, '#1683e0');
         this.setStepHint(`BONUS TEPAT START: +100 ATP!`);
         setTimeout(() => this.finishTileAction(), 1000);
         break;
@@ -562,7 +562,7 @@ export class MonopolyEngine {
           tile.owner = player;
           player.properties.push(tile);
           this.addLog(`<span class="mono-log-tag tag-prop">POS</span> ${player.name} berhasil mendirikan Pos Pertahanan di <b>${tile.name}</b> (${tile.price} ATP)!`);
-          this.showToast(`Mendirikan Pos di ${tile.name}!`, '#00f2fe');
+          this.showToast(`Mendirikan Pos di ${tile.name}!`, '#1683e0');
           this.renderBoard();
           this.updateHUD();
         }
@@ -916,7 +916,7 @@ export class MonopolyEngine {
     }
   }
 
-  showToast(text, color = '#00f2fe') {
+  showToast(text, color = '#1683e0') {
     const toast = document.createElement('div');
     toast.className = 'mono-toast-pop';
     toast.style.borderColor = color;

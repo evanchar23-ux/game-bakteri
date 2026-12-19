@@ -1,0 +1,583 @@
+/* ==========================================================================
+   VIRAL SLAYER — FRIENDLY BRIGHT THEME
+   Dimuat paling akhir. Menyeragamkan semua layar dengan menu utama:
+   latar cerah, kartu putih, teks gelap yang mudah dibaca, tombol tebal ala game.
+   ========================================================================== */
+
+:root {
+  --fx-ink: #1d2b4f;          /* teks utama */
+  --fx-ink-soft: #4b5b7e;     /* teks keterangan */
+  --fx-line: #cfe3fb;         /* garis kartu */
+  --fx-card: #ffffff;
+  --fx-cream: #f3f8ff;        /* latar panel dalam */
+  --fx-sky: #2f8fff;
+  --fx-sky-dark: #1667d6;
+  --fx-pink: #ff5d8f;
+  --fx-pink-dark: #d8336a;
+  --fx-mint: #1fbf87;
+  --fx-mint-dark: #0f8f63;
+  --fx-sun: #ffb020;
+  --fx-sun-dark: #b86e00;
+  --fx-grape: #8a68ff;
+  --fx-grape-dark: #5f3fd6;
+  --fx-radius: 18px;
+  --fx-shadow: 0 6px 0 rgba(29, 43, 79, 0.08), 0 14px 30px rgba(47, 143, 255, 0.14);
+
+  --font-body: 'Nunito', 'Outfit', sans-serif;
+  --font-display: 'Fredoka', 'Rajdhani', sans-serif;
+}
+
+html, body { background: #dff1ff; }
+
+/* --------------------------------------------------------------------------
+   1. LATAR BELAKANG LAYAR (bukan lagi biru gelap)
+   -------------------------------------------------------------------------- */
+.screen-overlay:not(#main-menu):not(#monopoly-screen) {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 214, 236, 0.75), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(196, 238, 255, 0.85), transparent 50%),
+    rgba(222, 240, 255, 0.82) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. KARTU / JENDELA MODAL
+   -------------------------------------------------------------------------- */
+.screen-overlay:not(#main-menu) .modal-content.glass-card,
+.device-mode-card, .bio-chamber-modal, .bio-terminal-wrapper, .guide-card,
+.settings-card, .human-scanner-modal, .gamemode-select-card, .mono-modal-card {
+  background: var(--fx-card) !important;
+  border: 3px solid var(--fx-line) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 10px 0 rgba(29, 43, 79, 0.07), 0 24px 60px rgba(47, 143, 255, 0.22) !important;
+  color: var(--fx-ink) !important;
+}
+
+/* Teks di dalam kartu: gelap & jelas */
+.screen-overlay:not(#main-menu) .modal-content :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, b, em, label, small, td, th, div, dt, dd),
+.screen-overlay:not(#main-menu) .bio-terminal-wrapper :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, b, em, label, small, td, th, div) {
+  color: var(--fx-ink) !important;
+  text-shadow: none !important;
+}
+
+.screen-overlay:not(#main-menu) .modal-content :is(p, li, small, .subbox-desc, .dossier-lore, .medal-desc, .reward-sub, .debrief-lbl),
+.screen-overlay:not(#main-menu) .bio-terminal-wrapper p {
+  color: var(--fx-ink-soft) !important;
+  opacity: 1 !important;
+}
+
+/* Judul besar: font ramah & berwarna */
+.screen-overlay:not(#main-menu) .modal-content :is(h1, h2),
+.screen-overlay:not(#main-menu) .bio-terminal-wrapper :is(h1, h2),
+.screen-overlay:not(#main-menu) .modal-content #briefing-title {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.3px !important;
+  color: var(--fx-sky-dark) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.screen-overlay:not(#main-menu) .modal-content :is(h3, h4) {
+  font-family: var(--font-display) !important;
+  font-weight: 600 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.screen-overlay:not(#main-menu) .modal-content,
+.screen-overlay:not(#main-menu) .bio-terminal-wrapper {
+  font-family: var(--font-body) !important;
+}
+
+/* Label kecil / tag di pojok judul */
+.screen-overlay:not(#main-menu) .modal-content :is(.modal-subtitle-tag, .hub-tag, .upgrade-tag, .debrief-badge, .medal-tag, .teaser-live-tag, .dossier-threat-badge, .cell-dossier-badge, .reward-claimable-tag, .pod-threat-badge, .pod-spec-code, .device-mode-tag),
+.screen-overlay:not(#main-menu) .bio-terminal-wrapper :is(.pod-threat-badge, .pod-spec-code, .live-scan-badge) {
+  background: #e6f2ff !important;
+  color: var(--fx-sky-dark) !important;
+  border: 2px solid #bcdcff !important;
+  border-radius: 999px !important;
+  font-family: var(--font-body) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.6px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.screen-overlay:not(#main-menu) .modal-content .debrief-badge.alert-badge {
+  background: #ffe8ee !important; color: var(--fx-pink-dark) !important; border-color: #ffc2d3 !important;
+}
+.screen-overlay:not(#main-menu) .modal-content .victory-glory-badge,
+.screen-overlay:not(#main-menu) .modal-content .reward-claimable-tag {
+  background: #fff4d6 !important; color: var(--fx-sun-dark) !important; border-color: #ffe099 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. PANEL DALAM YANG SEBELUMNYA GELAP / ABU-ABU
+   -------------------------------------------------------------------------- */
+.briefing-col,
+.victory-honor-section,
+.honor-grade-box,
+.bio-terminal-header,
+.cell-3d-hint,
+.scanner-body-hint,
+.subbox, .dossier-subbox,
+.debrief-stat, .debrief-stats-grid > *,
+.reward-item, .fact-box, .victory-fact-box, .gameover-fact-box,
+.dossier-funfact,
+.mono-mode-card {
+  background: var(--fx-cream) !important;
+  border: 2px solid var(--fx-line) !important;
+  border-radius: var(--fx-radius) !important;
+  box-shadow: none !important;
+  color: var(--fx-ink) !important;
+}
+.bio-terminal-header { border-radius: 20px 20px 0 0 !important; border-width: 0 0 2px 0 !important; }
+.honor-grade-box { background: linear-gradient(135deg, #fff3c4, #ffd76a) !important; border-color: #ffcf4d !important; }
+.honor-grade-box :is(.grade-letter, .grade-title) { color: var(--fx-sun-dark) !important; }
+.cell-3d-hint *, .scanner-body-hint * { color: var(--fx-ink-soft) !important; }
+
+.briefing-col-head { color: var(--fx-sky-dark) !important; font-family: var(--font-display) !important; font-size: 15px !important; }
+.briefing-col-head * { color: inherit !important; }
+.briefing-col-head.alert { color: var(--fx-pink-dark) !important; }
+.briefing-col-head.highlight { color: var(--fx-sun-dark) !important; }
+
+/* Kotak syarat menang / kalah */
+.screen-overlay:not(#main-menu) .modal-content [class*="victory-cond"],
+.screen-overlay:not(#main-menu) .modal-content [class*="win-cond"] {
+  background: #e4f9ef !important; border: 2px solid #a8e9cb !important;
+}
+.screen-overlay:not(#main-menu) .modal-content [class*="defeat-cond"],
+.screen-overlay:not(#main-menu) .modal-content [class*="lose-cond"] {
+  background: #ffeef2 !important; border: 2px solid #ffc6d4 !important;
+}
+
+/* Kotak tips */
+.screen-overlay:not(#main-menu) .modal-content [class*="tip"]:not(button):not(.tooltip) {
+  background: #fff7dc !important; border-color: #ffe08a !important;
+}
+
+/* Angka statistik besar */
+.screen-overlay:not(#main-menu) .modal-content :is(.debrief-val, .reward-qty, .stat-val) {
+  font-family: var(--font-display) !important; color: var(--fx-ink) !important;
+}
+.screen-overlay:not(#main-menu) .modal-content .highlight-green { color: var(--fx-mint-dark) !important; }
+.screen-overlay:not(#main-menu) .modal-content .highlight-cyan { color: var(--fx-sky-dark) !important; }
+
+/* Label kategori kecil (huruf kapital) */
+.screen-overlay:not(#main-menu) .modal-content :is(.subbox-label, .quick-chips-title, .fact-title, .stat-label, .unit-label) {
+  color: var(--fx-ink-soft) !important; font-weight: 800 !important; letter-spacing: 0.8px !important;
+}
+
+/* Tag kuman */
+.screen-overlay:not(#main-menu) .modal-content .pathogen-tag {
+  background: #ffe8ee !important; color: var(--fx-pink-dark) !important; border: 1.5px solid #ffc2d3 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. TOMBOL — tebal, membulat, "bisa ditekan"
+   -------------------------------------------------------------------------- */
+.screen-overlay:not(#main-menu) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-roll-dice),
+#monopoly-screen :is(.btn-primary, .glow-btn, .btn-roll-dice) {
+  background: linear-gradient(180deg, #4fb0ff 0%, var(--fx-sky) 100%) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 5px 0 var(--fx-sky-dark), 0 10px 22px rgba(47, 143, 255, 0.35) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.6px !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.12) !important;
+  transition: transform 0.12s ease, box-shadow 0.12s ease !important;
+}
+.screen-overlay:not(#main-menu) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-roll-dice) *,
+#monopoly-screen :is(.btn-primary, .glow-btn, .btn-roll-dice) * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  stroke: currentColor;
+}
+.screen-overlay:not(#main-menu) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-roll-dice):hover,
+#monopoly-screen :is(.btn-primary, .glow-btn, .btn-roll-dice):hover { transform: translateY(-2px) !important; }
+.screen-overlay:not(#main-menu) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-roll-dice):active,
+#monopoly-screen :is(.btn-primary, .glow-btn, .btn-roll-dice):active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 2px 0 var(--fx-sky-dark), 0 4px 10px rgba(47, 143, 255, 0.3) !important;
+}
+
+/* Tombol aksi pertempuran = pink */
+#btn-launch-action-mode, #btn-retry {
+  background: linear-gradient(180deg, #ff86ab 0%, var(--fx-pink) 100%) !important;
+  box-shadow: 0 5px 0 var(--fx-pink-dark), 0 10px 22px rgba(255, 93, 143, 0.35) !important;
+}
+/* Tombol "mulai/lanjut" utama = hijau */
+#btn-deploy-mission, #btn-start-from-briefing, #btn-proceed-to-organ, #btn-play-from-teaser {
+  background: linear-gradient(180deg, #4fdcaa 0%, var(--fx-mint) 100%) !important;
+  box-shadow: 0 5px 0 var(--fx-mint-dark), 0 10px 22px rgba(31, 191, 135, 0.35) !important;
+}
+
+/* Tombol sekunder / garis */
+.screen-overlay:not(#main-menu) :is(.btn-outline, .btn-secondary, .btn-ghost, .btn-back),
+#btn-back-to-char, #btn-back-to-main, #btn-victory-retry, #btn-gameover-home, #btn-victory-home, #btn-close-gamemode {
+  background: #ffffff !important;
+  color: var(--fx-sky-dark) !important;
+  border: 2.5px solid #bcdcff !important;
+  border-radius: 16px !important;
+  box-shadow: 0 4px 0 #bcdcff !important;
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+:is(#btn-back-to-char, #btn-back-to-main, #btn-victory-retry, #btn-gameover-home, #btn-victory-home, #btn-close-gamemode) * {
+  color: var(--fx-sky-dark) !important;
+}
+
+/* Tombol tutup (X) */
+.screen-overlay:not(#main-menu) :is(.btn-icon-close, .btn-close, [id^="btn-close"]),
+#monopoly-screen :is(.btn-icon-close, [id^="btn-close"]) {
+  background: #ffffff !important;
+  color: var(--fx-ink) !important;
+  border: 2.5px solid var(--fx-line) !important;
+  box-shadow: 0 3px 0 var(--fx-line) !important;
+}
+.screen-overlay:not(#main-menu) :is(.btn-icon-close, [id^="btn-close"]) * { color: var(--fx-ink) !important; }
+
+/* Tombol keyboard <kbd> */
+.screen-overlay:not(#main-menu) kbd,
+.screen-overlay:not(#main-menu) .modal-content kbd,
+.hud-overlay kbd {
+  background: #ffffff !important;
+  color: var(--fx-ink) !important;
+  border: 2px solid #c8d8ee !important;
+  border-bottom-width: 4px !important;
+  border-radius: 8px !important;
+  font-family: var(--font-body) !important;
+  font-weight: 800 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+.screen-overlay:not(#main-menu) :is(.btn-primary, .glow-btn) kbd {
+  background: rgba(255, 255, 255, 0.25) !important; color: #fff !important; border-color: rgba(255,255,255,0.5) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. PILIH SEL & PILIH ORGAN
+   -------------------------------------------------------------------------- */
+.cell-tile, .organ-chip, .quick-chip, [class*="chip-organ"]:not(span) {
+  background: #ffffff !important;
+  border: 2.5px solid var(--fx-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 0 var(--fx-line) !important;
+  opacity: 1 !important;
+}
+.cell-tile.active, .cell-tile.selected, .organ-chip.active, .quick-chip.active, [class*="chip-organ"].active {
+  background: #e8f4ff !important;
+  border-color: var(--fx-sky) !important;
+  box-shadow: 0 4px 0 var(--fx-sky) !important;
+}
+.screen-overlay:not(#main-menu) .modal-content :is(.cell-tile-sub) { color: var(--fx-grape-dark) !important; font-weight: 800 !important; }
+.screen-overlay:not(#main-menu) .modal-content :is(.chip-organ-name, .cell-tile-name) { color: var(--fx-ink) !important; font-weight: 800 !important; }
+
+/* Tombol putar hologram */
+.holo-orbit-btn {
+  background: #ffffff !important;
+  color: var(--fx-sky-dark) !important;
+  border: 2px solid #bcdcff !important;
+  border-radius: 10px !important;
+  opacity: 1 !important;
+}
+.holo-orbit-btn * { color: var(--fx-sky-dark) !important; }
+.holo-orbit-btn.active { background: var(--fx-sky) !important; color: #fff !important; border-color: var(--fx-sky-dark) !important; }
+.holo-orbit-btn.active * { color: #fff !important; }
+#holo-angle-display, .drag-hint-pill { color: var(--fx-ink-soft) !important; opacity: 1 !important; }
+
+/* Bar statistik */
+.screen-overlay:not(#main-menu) .modal-content [class*="stat-track"],
+.screen-overlay:not(#main-menu) .modal-content [class*="bar-track"] { background: #e3edf9 !important; }
+
+/* Status hijau kecil */
+.screen-overlay:not(#main-menu) .modal-content [class*="status-ready"],
+.screen-overlay:not(#main-menu) .modal-content [class*="dossier-status"] { color: var(--fx-mint-dark) !important; }
+
+/* --------------------------------------------------------------------------
+   6. PILIHAN MUTASI / UPGRADE
+   -------------------------------------------------------------------------- */
+.upgrade-card, .upgrade-option, [class*="upgrade-choice"] {
+  background: #ffffff !important;
+  border: 3px solid var(--fx-line) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 5px 0 var(--fx-line) !important;
+  color: var(--fx-ink) !important;
+}
+.upgrade-card:hover, .upgrade-option:hover, [class*="upgrade-choice"]:hover {
+  border-color: var(--fx-grape) !important; box-shadow: 0 5px 0 var(--fx-grape) !important; transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   7. ENSIKLOPEDIA
+   -------------------------------------------------------------------------- */
+.bio-terminal-wrapper .terminal-title { color: var(--fx-sky-dark) !important; font-family: var(--font-display) !important; }
+.terminal-filter-btn {
+  background: #ffffff !important; color: var(--fx-sky-dark) !important;
+  border: 2px solid #bcdcff !important; border-radius: 999px !important; font-weight: 800 !important;
+}
+.terminal-filter-btn * { color: inherit !important; }
+.terminal-filter-btn.active { background: var(--fx-sky) !important; color: #fff !important; border-color: var(--fx-sky-dark) !important; }
+
+/* --------------------------------------------------------------------------
+   8. VIDEO EDUKASI — layar videonya tetap gelap (seperti TV), teks di luar terang
+   -------------------------------------------------------------------------- */
+.screen-overlay:not(#main-menu) .modal-content .edu-video-container :is(span, p, div, strong) { color: #ffffff !important; }
+.screen-overlay:not(#main-menu) .modal-content .edu-subtitle-box,
+.screen-overlay:not(#main-menu) .modal-content .edu-subtitle-box * { color: #1d2b4f !important; }
+.edu-subtitle-box { background: rgba(255, 255, 255, 0.94) !important; border-radius: 16px !important; border: 2px solid var(--fx-line) !important; }
+#edu-speaker-name { color: var(--fx-pink-dark) !important; font-weight: 800 !important; }
+
+/* --------------------------------------------------------------------------
+   9. HUD PERTEMPURAN — panel putih transparan, teks gelap
+   -------------------------------------------------------------------------- */
+.hud-overlay { font-family: var(--font-body) !important; }
+
+.hud-overlay :is(.hud-panel, .hud-onboarding-card, .hud-commander-comms, .hud-bio-sensor, .skill-slot, .skill-card, .ability-slot) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 2.5px solid rgba(255, 255, 255, 0.95) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 18px rgba(29, 43, 79, 0.16) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  color: var(--fx-ink) !important;
+}
+.hud-overlay :is(.hud-panel, .hud-onboarding-card, .hud-commander-comms, .hud-bio-sensor) :is(span, div, p, li, strong, label, small) {
+  color: var(--fx-ink) !important;
+  text-shadow: none !important;
+}
+.hud-overlay .bar-label { color: #fff !important; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important; font-weight: 800 !important; }
+.hud-overlay :is(.bar-bg, .bar-track, .exp-bar-bg, .clearance-bar-track, [class*="bar-track"]) {
+  background: #dfe9f6 !important;
+}
+.hud-overlay .cell-name, .hud-overlay .wave-label { font-family: var(--font-display) !important; font-weight: 700 !important; }
+.hud-overlay .wave-label { color: var(--fx-sky-dark) !important; }
+.hud-overlay .clearance-percent { color: var(--fx-mint-dark) !important; font-weight: 800 !important; }
+.hud-overlay .cell-lvl-badge { background: var(--fx-mint) !important; color: #fff !important; border: none !important; }
+.hud-overlay .cell-lvl-badge * { color: #fff !important; }
+
+/* Log kecil di kanan atas */
+.hud-overlay .telemetry-panel :is(.terminal-log, [class*="log"]) {
+  background: var(--fx-cream) !important; border-radius: 10px !important;
+}
+
+/* Skill bar bawah */
+.hud-overlay [class*="skill"] :is(span, div, small) { color: var(--fx-ink) !important; text-shadow: none !important; }
+.hud-overlay [class*="skill"] [class*="key"],
+.hud-overlay [class*="skill"] [class*="hotkey"] { color: var(--fx-sky-dark) !important; font-weight: 800 !important; }
+
+/* Lencana "Mutasi Sitokin Siap" */
+.hud-mutation-badge {
+  background: linear-gradient(180deg, #4fdcaa, var(--fx-mint)) !important;
+  border: none !important;
+  box-shadow: 0 5px 0 var(--fx-mint-dark), 0 10px 24px rgba(31, 191, 135, 0.4) !important;
+  border-radius: 18px !important;
+}
+.hud-mutation-badge * { color: #fff !important; text-shadow: none !important; }
+.hud-mutation-badge kbd { background: rgba(255,255,255,0.25) !important; color: #fff !important; border-color: rgba(255,255,255,0.6) !important; }
+
+/* Daftar tutorial */
+.hud-onboarding-card .done, .hud-onboarding-card .completed { color: var(--fx-mint-dark) !important; }
+
+/* --------------------------------------------------------------------------
+   10. BIO-MONOPOLY — papan cerah
+   -------------------------------------------------------------------------- */
+#monopoly-screen {
+  background:
+    radial-gradient(circle at 10% 10%, #ffe1ee 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, #d6f2ff 0%, transparent 45%),
+    #eef7ff !important;
+  color: var(--fx-ink) !important;
+  font-family: var(--font-body) !important;
+}
+#monopoly-screen :is(.monopoly-topbar, .mono-sidebar-block, .monopoly-center-hub, .mono-turn-banner) {
+  background: #ffffff !important;
+  border: 2.5px solid var(--fx-line) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--fx-shadow) !important;
+}
+#monopoly-screen :is(span, div, p, h1, h2, h3, h4, li, strong, small, label) {
+  color: var(--fx-ink);
+  text-shadow: none !important;
+}
+#monopoly-screen :is(.mono-block-head, .mono-brand, .mono-titles h1, .mono-titles h2) {
+  color: var(--fx-sky-dark) !important; font-family: var(--font-display) !important;
+}
+#monopoly-screen .mono-dice-cube {
+  background: #ffffff !important; color: var(--fx-ink) !important;
+  border: 3px solid var(--fx-sky) !important; border-radius: 16px !important;
+  box-shadow: 0 5px 0 var(--fx-sky-dark) !important;
+}
+#monopoly-screen .mono-dice-cube * { color: var(--fx-ink) !important; }
+#monopoly-screen .mono-tile {
+  background: #ffffff !important;
+  border: 2px solid var(--fx-line) !important;
+  color: var(--fx-ink) !important;
+  box-shadow: none !important;
+}
+#monopoly-screen .mono-tile * { color: var(--fx-ink) !important; }
+#monopoly-screen .mono-player-card {
+  background: var(--fx-cream) !important; border: 2px solid var(--fx-line) !important; border-radius: 14px !important;
+}
+#monopoly-screen .mono-player-card.active-turn { border-color: var(--fx-mint) !important; background: #e6faf1 !important; }
+#monopoly-screen .mono-log-entry { color: var(--fx-ink-soft) !important; border-color: var(--fx-line) !important; }
+#monopoly-screen .mono-guide-btn {
+  background: #ffffff !important; color: var(--fx-sky-dark) !important; border: 2px solid #bcdcff !important;
+}
+#monopoly-screen .mono-guide-btn * { color: var(--fx-sky-dark) !important; }
+
+/* Jendela kecil di Monopoly (pilih mode, kuis, event, dll) */
+.mono-overlay-modal { background: rgba(222, 240, 255, 0.78) !important; backdrop-filter: blur(8px) !important; }
+.mono-overlay-modal .mono-modal-card :is(h1, h2, h3, h4, p, span, div, strong, li, small) { color: var(--fx-ink) !important; }
+.mono-overlay-modal .mono-modal-card :is(h2, h3) { color: var(--fx-sky-dark) !important; font-family: var(--font-display) !important; }
+.mono-overlay-modal .mono-modal-card p { color: var(--fx-ink-soft) !important; }
+.mono-overlay-modal .mono-modal-card :is(.btn-primary, .glow-btn, button.btn-primary) * { color: #fff !important; }
+.mono-quiz-opt-btn {
+  background: #ffffff !important; color: var(--fx-ink) !important;
+  border: 2.5px solid var(--fx-line) !important; border-radius: 14px !important;
+  box-shadow: 0 4px 0 var(--fx-line) !important; font-weight: 700 !important;
+}
+.mono-quiz-opt-btn * { color: var(--fx-ink) !important; }
+.mono-quiz-opt-btn.correct { background: #e1f8ee !important; border-color: var(--fx-mint) !important; }
+.mono-quiz-opt-btn.wrong { background: #ffe8ee !important; border-color: var(--fx-pink) !important; }
+.mono-mode-card button:not(.btn-primary) {
+  background: #ffffff !important; color: var(--fx-sky-dark) !important; border: 2.5px solid #bcdcff !important;
+  border-radius: 14px !important; box-shadow: 0 4px 0 #bcdcff !important;
+}
+.mono-mode-card button:not(.btn-primary) * { color: var(--fx-sky-dark) !important; }
+.mono-toast-pop { background: #ffffff !important; color: var(--fx-ink) !important; border: 2px solid var(--fx-line) !important; }
+
+/* --------------------------------------------------------------------------
+   11. KERAPIAN LAYOUT
+   -------------------------------------------------------------------------- */
+/* Jarak isi kartu agar tidak berdesakan */
+.screen-overlay:not(#main-menu) .modal-content .modal-header { gap: 10px !important; }
+.screen-overlay:not(#main-menu) .modal-content .modal-actions { gap: 12px !important; }
+
+/* Hilangkan efek garis scan sci-fi yang bikin buram */
+.cinematic-scanlines { opacity: 0.15 !important; }
+
+/* Teks terlalu kecil → minimal terbaca */
+.screen-overlay:not(#main-menu) .modal-content :is(p, li) { font-size: max(13px, 1em) !important; line-height: 1.5 !important; }
+
+/* Scrollbar ramah */
+.screen-overlay:not(#main-menu) ::-webkit-scrollbar { width: 10px; }
+.screen-overlay:not(#main-menu) ::-webkit-scrollbar-thumb { background: #bcdcff; border-radius: 10px; }
+.screen-overlay:not(#main-menu) ::-webkit-scrollbar-track { background: transparent; }
+
+/* --------------------------------------------------------------------------
+   12. PERBAIKAN TAMBAHAN
+   -------------------------------------------------------------------------- */
+#monopoly-screen.screen-overlay {
+  background:
+    radial-gradient(circle at 10% 10%, #ffe1ee 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, #d6f2ff 0%, transparent 45%),
+    #eef7ff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+
+/* Kotak data ensiklopedia */
+.dossier-metrics-grid { background: var(--fx-cream) !important; border: 2px solid var(--fx-line) !important; border-radius: 14px !important; }
+.dossier-metrics-grid .metric-cell { background: #ffffff !important; border: 1.5px solid var(--fx-line) !important; border-radius: 10px !important; }
+.dossier-metrics-grid .mc-label { color: var(--fx-ink-soft) !important; }
+
+/* Header briefing: susun rapi atas-bawah */
+.mission-briefing-card .briefing-header {
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  grid-template-areas: "tag close" "title close" "sub close" !important;
+  row-gap: 4px !important;
+  border-bottom: 2px solid var(--fx-line) !important;
+  text-align: left !important;
+}
+.mission-briefing-card .briefing-header .briefing-tag { grid-area: tag !important; }
+.mission-briefing-card .briefing-header #briefing-title { grid-area: title !important; font-size: 26px !important; margin: 0 !important; }
+.mission-briefing-card .briefing-header #briefing-subtitle { grid-area: sub !important; max-width: none !important; }
+.mission-briefing-card .briefing-header #btn-close-briefing { grid-area: close !important; align-self: start !important; }
+
+/* Warna tombol khusus (spesifisitas lebih tinggi) */
+.screen-overlay:not(#main-menu) :is(#btn-launch-action-mode, #btn-retry) {
+  background: linear-gradient(180deg, #ff86ab 0%, var(--fx-pink) 100%) !important;
+  box-shadow: 0 5px 0 var(--fx-pink-dark), 0 10px 22px rgba(255, 93, 143, 0.35) !important;
+}
+.screen-overlay:not(#main-menu) :is(#btn-deploy-mission, #btn-start-from-briefing, #btn-proceed-to-organ, #btn-play-from-teaser) {
+  background: linear-gradient(180deg, #4fdcaa 0%, var(--fx-mint) 100%) !important;
+  box-shadow: 0 5px 0 var(--fx-mint-dark), 0 10px 22px rgba(31, 191, 135, 0.35) !important;
+}
+.screen-overlay:not(#main-menu) #btn-victory-home {
+  background: linear-gradient(180deg, #ffc94d 0%, var(--fx-sun) 100%) !important;
+  box-shadow: 0 5px 0 var(--fx-sun-dark), 0 10px 22px rgba(255, 176, 32, 0.35) !important;
+  border: none !important;
+}
+.screen-overlay:not(#main-menu) #btn-victory-home * { color: #fff !important; }
+
+/* Ikon sel di briefing */
+.unit-icon-box, .unit-icon-box svg { color: var(--fx-sky-dark) !important; }
+
+/* HUD: progres, jenis kuman, log */
+.hud-overlay .mission-clearance-wrap {
+  background: var(--fx-cream) !important; border: 2px solid var(--fx-line) !important; border-radius: 14px !important; box-shadow: none !important;
+}
+.hud-overlay .clearance-label { color: var(--fx-ink-soft) !important; font-weight: 800 !important; }
+.hud-overlay .bio-sensor-pill { border-radius: 999px !important; box-shadow: none !important; }
+.hud-overlay .bio-sensor-pill.virus { background: #ffe8ee !important; border: 2px solid #ffc2d3 !important; }
+.hud-overlay .bio-sensor-pill.virus * { color: var(--fx-pink-dark) !important; }
+.hud-overlay .bio-sensor-pill.bacteria { background: #efe9ff !important; border: 2px solid #d6c9ff !important; }
+.hud-overlay .bio-sensor-pill.bacteria * { color: var(--fx-grape-dark) !important; }
+.hud-overlay .hud-bio-sensor { background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+.hud-overlay .telemetry-box {
+  background: var(--fx-cream) !important; border: 2px solid var(--fx-line) !important; border-radius: 12px !important; box-shadow: none !important;
+}
+.hud-overlay .telemetry-box, .hud-overlay .telemetry-box * { color: var(--fx-ink-soft) !important; font-family: var(--font-body) !important; }
+.hud-overlay .stat-pill { background: var(--fx-cream) !important; border: 2px solid var(--fx-line) !important; border-radius: 12px !important; }
+.hud-overlay .stat-val { font-family: var(--font-display) !important; font-size: 20px !important; }
+.hud-overlay .stat-lbl { color: var(--fx-ink-soft) !important; }
+
+/* Monopoly: nama pemain & giliran */
+#monopoly-screen .mono-player-card :is(.player-name, [class*="name"]) { font-weight: 800 !important; }
+#monopoly-screen .mono-turn-banner span { color: var(--fx-sky-dark) !important; }
+#monopoly-screen .mono-turn-banner { background: #ffffff !important; }
+
+/* Monopoly: panduan, petak, kuis */
+.mono-overlay-modal .guide-box, .mono-overlay-modal .prop-stat-box, .mono-overlay-modal .mono-quiz-kisi-banner, .mono-overlay-modal .mono-quiz-feedback {
+  background: var(--fx-cream) !important;
+  border: 2px solid var(--fx-line) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+}
+.mono-overlay-modal .guide-box h4, .mono-overlay-modal .quiz-question-text { color: var(--fx-sky-dark) !important; font-family: var(--font-display) !important; }
+.mono-overlay-modal .quiz-question-text { color: var(--fx-ink) !important; font-size: 17px !important; }
+.mono-overlay-modal .guide-box b, .mono-overlay-modal .ps-val { color: var(--fx-ink) !important; }
+.mono-overlay-modal .gb-icon { background: #e6f2ff !important; color: var(--fx-sky-dark) !important; border-radius: 12px !important; }
+.mono-overlay-modal .gb-icon * { color: var(--fx-sky-dark) !important; }
+.mono-overlay-modal .mono-quiz-options-grid:empty { display: none !important; }
+.mono-overlay-modal .btn-secondary {
+  background: #ffffff !important; color: var(--fx-sky-dark) !important; border: 2.5px solid #bcdcff !important;
+  border-radius: 14px !important; box-shadow: 0 4px 0 #bcdcff !important;
+}
+.mono-overlay-modal .quiz-timer-badge { background: #ffe8ee !important; color: var(--fx-pink-dark) !important; border-color: #ffc2d3 !important; }
+
+/* Video edukasi: teks subtitle gelap di kotak putih */
+.screen-overlay:not(#main-menu) .modal-content .edu-video-container .edu-subtitle-box :is(span, p, div, strong) { color: var(--fx-ink) !important; }
+.screen-overlay:not(#main-menu) .modal-content .edu-video-container .edu-subtitle-box #edu-speaker-name { color: var(--fx-pink-dark) !important; }
+
+/* --------------------------------------------------------------------------
+   13. HP (LAYAR PENDEK / LANDSCAPE)
+   -------------------------------------------------------------------------- */
+/* Tombol melayang (layar penuh & suara) jangan menutupi tombol X di jendela */
+body:has(.screen-overlay:not(#main-menu):not(.hidden)) .btn-floating-ctrl,
+body:has(.mono-overlay-modal:not(.hidden)) .btn-floating-ctrl { display: none !important; }
+
+@media (max-height: 500px) {
+  /* Menu utama: sembunyikan bar bawah supaya tidak menumpuk di atas tombol menu */
+  #main-menu .menu-bottom-dock { display: none !important; }
+  #main-menu .menu-main-grid { overflow-y: auto !important; min-height: 0 !important; flex: 1 1 auto !important; }
+
+  .screen-overlay:not(#main-menu) .modal-content :is(p, li) { font-size: 12.5px !important; }
+  .mission-briefing-card .briefing-header #briefing-title { font-size: 19px !important; }
+}

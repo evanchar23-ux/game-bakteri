@@ -27,8 +27,8 @@ export class WorldRenderer {
       camera.viewportWidth / 2, camera.viewportHeight / 2, 80,
       camera.viewportWidth / 2, camera.viewportHeight / 2, camera.viewportWidth * 0.85
     );
-    bgGrad.addColorStop(0, organDef.bgColor || '#031422');
-    bgGrad.addColorStop(1, '#01080e');
+    bgGrad.addColorStop(0, organDef.bgColor || '#cfefff');
+    bgGrad.addColorStop(1, organDef.bgEdgeColor || '#9fd8f7');
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, camera.viewportWidth, camera.viewportHeight);
 
@@ -84,8 +84,8 @@ export class WorldRenderer {
     const cellSize = 80;
     const h = cellSize * Math.sqrt(3);
 
-    let borderColor = 'rgba(0, 210, 255, 0.08)';
-    let nucleusColor = 'rgba(0, 242, 254, 0.25)';
+    let borderColor = 'rgba(0, 120, 190, 0.12)';
+    let nucleusColor = 'rgba(0, 130, 200, 0.25)';
     if (theme === 'gut') {
       borderColor = 'rgba(42, 157, 143, 0.10)';
       nucleusColor = 'rgba(233, 196, 106, 0.22)';
@@ -570,14 +570,14 @@ export class WorldRenderer {
       camera.viewportWidth / 2, camera.viewportHeight / 2, camera.viewportWidth * 0.78
     );
     vigGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-    vigGrad.addColorStop(1, 'rgba(0, 5, 12, 0.55)');
+    vigGrad.addColorStop(1, 'rgba(40, 80, 140, 0.18)');
     ctx.fillStyle = vigGrad;
     ctx.fillRect(0, 0, camera.viewportWidth, camera.viewportHeight);
 
     // 2. Scientific Micro-Scale Reticle watermark (Bottom Left)
     const barX = 25;
     const barY = camera.viewportHeight - 25;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+    ctx.strokeStyle = 'rgba(30, 50, 90, 0.45)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(barX, barY - 4);
@@ -586,7 +586,7 @@ export class WorldRenderer {
     ctx.lineTo(barX + 70, barY - 4);
     ctx.stroke();
 
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+    ctx.fillStyle = 'rgba(30, 50, 90, 0.55)';
     ctx.font = '600 10px Rajdhani, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText('20 µm // CONFOCAL SCANNER 2500x', barX, barY - 7);
