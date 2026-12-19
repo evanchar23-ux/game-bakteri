@@ -10,6 +10,7 @@
 
 import { IMMUNE_CELLS } from '../data/cells.js';
 import { Projectile } from './Projectile.js';
+import { preloadHeroSprites, getHeroFrame, getEmote, EXPRESSION_PRIORITY } from '../engine/heroSprites.js';
 
 export class Player {
   constructor(x, y, cellKey = 'macrophage') {
@@ -59,6 +60,27 @@ export class Player {
     this.dashTimer = 0;
     this.dashVx = 0;
     this.dashVy = 0;
+
+    // Karakter pixel & animasi ekspresi wajah
+    preloadHeroSprites();
+    this.expr = 'idle';
+    this.exprTimer = 0;
+    this.emote = null;
+    this.emoteTimer = 0;
+    this.isMoving = false;
+    this.animTime = 0;
+  }
+
+  react(expr, duration = 0.4, emote = null) {
+    const cur = this.exprTimer > 0 ? this.expr : 'idle';
+    if ((EXPRESSION_PRIORITY[expr] || 0) >= (EXPRESSION_PRIORITY[cur] || 0) || this.exprTimer <= 0) {
+      this.expr = expr;
+      this.exprTimer = duration;
+    }
+    if (emote) {
+      this.emote = emote;
+      this.emoteTimer = Math.max(0.7, duration + 0.3);
+    }
   }
 
   takeDamage(amount) {
@@ -74,11 +96,16 @@ export class Player {
 
     const finalDmg = Math.max(1, amount * (1 - this.stats.armor / 100));
     this.hp -= finalDmg;
+    if (this.hp <= 0) this.react('ko', 99);
+    else this.react('hurt', 0.35, 'sweat');
     return { damage: Math.round(finalDmg), absorbed: false, dead: this.hp <= 0 };
   }
 
   update(dt, input, camera, outProjectiles, sound, game) {
     this.wobblePhase += dt * this.wobbleSpeed;
+    this.animTime += dt;
+    if (this.exprTimer > 0) this.exprTimer -= dt;
+    if (this.emoteTimer > 0) this.emoteTimer -= dt;
 
     // Regens
     this.hp = Math.min(this.stats.maxHp, this.hp + this.stats.hpRegen * dt);
@@ -106,6 +133,7 @@ export class Player {
       this.y += this.dashVy * dt;
     } else {
       const move = input.getMovementVector();
+      this.isMoving = Math.abs(move.dx) + Math.abs(move.dy) > 0.05;
       this.x += move.dx * this.stats.speed * dt;
       this.y += move.dy * this.stats.speed * dt;
     }
@@ -121,6 +149,7 @@ export class Player {
     // 1. Basic Attack
     if (input.mouse.isDown && this.cooldowns.basic <= 0) {
       this.performBasicAttack(outProjectiles, sound, game);
+      this.react('attack', 0.22);
       this.cooldowns.basic = this.def.basicAttack.cooldown * cdFactor;
     }
 
@@ -129,6 +158,7 @@ export class Player {
       if (this.atp >= this.def.tacticalSkill.atpCost) {
         this.atp -= this.def.tacticalSkill.atpCost;
         this.performTacticalSkill(sound, game, outProjectiles);
+        this.react('skill', 0.7, 'excited');
         this.cooldowns.tactical = this.def.tacticalSkill.cooldown * cdFactor;
       }
     }
@@ -138,6 +168,7 @@ export class Player {
       if (this.atp >= this.def.ultimateSkill.atpCost) {
         this.atp -= this.def.ultimateSkill.atpCost;
         this.performUltimateSkill(sound, game, outProjectiles);
+        this.react('ult', 0.9, 'angry');
         this.cooldowns.ultimate = this.def.ultimateSkill.cooldown * cdFactor;
       }
     }
@@ -270,6 +301,12 @@ export class Player {
       ctx.stroke();
     }
 
+    // Karakter pixel (kalau gambarnya sudah termuat)
+    if (this.renderSprite(ctx)) {
+      ctx.restore();
+      return;
+    }
+
     // Orient whole cell body towards facingAngle
     ctx.rotate(this.facingAngle);
 
@@ -288,6 +325,67 @@ export class Player {
     this.renderCellFace(ctx);
 
     ctx.restore();
+  }
+
+  renderSprite(ctx) {
+    const state = this.exprTimer > 0 ? this.expr : (this.isMoving ? 'walk' : 'idle');
+    let frame = state;
+    if (state === 'idle') frame = Math.floor(this.animTime * 1.6) % 2 === 0 ? 'idle' : 'normal';
+    if (state === 'walk') frame = Math.floor(this.animTime * 7) % 2 === 0 ? 'walk' : 'idle';
+    const img = getHeroFrame(this.cellKey, frame);
+    if (!img) return false;
+
+    const h = Math.max(78, this.radius * 3.3);
+    const w = h * img.naturalWidth / img.naturalHeight;
+    const flip = Math.cos(this.facingAngle) < 0;
+    let hop = 0, squash = 0, shakeX = 0;
+    if (state === 'walk') hop = -Math.abs(Math.sin(this.animTime * 12)) * 4;
+    else if (state === 'idle') squash = Math.sin(this.animTime * 3) * 0.025;
+    if (state === 'hurt') shakeX = (Math.random() - 0.5) * 6;
+    if (state === 'attack' || state === 'skill' || state === 'ult') squash = -0.05;
+
+    // Bayangan di kaki
+    ctx.fillStyle = 'rgba(40, 60, 110, 0.18)';
+    ctx.beginPath();
+    ctx.ellipse(0, h * 0.4, w * 0.32, h * 0.07, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Penunjuk arah bidikan
+    ctx.save();
+    ctx.rotate(this.facingAngle);
+    ctx.fillStyle = 'rgba(29, 43, 79, 0.45)';
+    ctx.beginPath();
+    ctx.moveTo(this.radius + 16, 0);
+    ctx.lineTo(this.radius + 6, -6);
+    ctx.lineTo(this.radius + 6, 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(shakeX, hop);
+    ctx.scale((flip ? -1 : 1) * (1 + squash), 1 - squash);
+    ctx.imageSmoothingEnabled = false;
+    if (state === 'hurt') ctx.globalAlpha = 0.85;
+    ctx.drawImage(img, -w / 2, -h * 0.6, w, h);
+    ctx.restore();
+
+    // Ikon emosi di atas kepala
+    if (this.emote && this.emoteTimer > 0) {
+      const em = getEmote(this.emote);
+      if (em) {
+        const life = this.emoteTimer;
+        const pop = Math.min(1, (Math.max(0.7, life) - life + 0.15) * 6);
+        const size = Math.max(26, this.radius * 0.9) * (0.6 + 0.4 * Math.min(1, pop));
+        const ew = size * em.naturalWidth / em.naturalHeight;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, life * 3);
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(em, (flip ? -1 : 1) * w * 0.28 - ew / 2, -h * 0.62 - size, ew, size);
+        ctx.restore();
+      }
+    }
+    return true;
   }
 
   // =========================================================================

@@ -318,7 +318,7 @@ export const ORGAN_STAGES = {
 export const SUBJECT_DATA = [
   {
     id: 0,
-    name: 'HOMO SAPIENS #01 (DEWASA)',
+    name: 'TUBUH ORANG DEWASA',
     model: 'assets/human_model.glb',
     targetHeight: 1.75, // Scale adjustment
     internalScale: { x: 1, y: 1, z: 1 },
@@ -331,7 +331,7 @@ export const SUBJECT_DATA = [
   },
   {
     id: 1,
-    name: 'HOMO SAPIENS #02 (ANAK)',
+    name: 'TUBUH ANAK',
     model: 'assets/michelle.glb',
     targetHeight: 1.5,
     internalScale: { x: 0.65, y: 0.86, z: 0.65 },

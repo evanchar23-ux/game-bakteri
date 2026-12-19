@@ -7,9 +7,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&family=Teko:wght@700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261219_1">
-  <link rel="stylesheet" href="css/main_menu.css?v=20261219_1">
-  <link rel="stylesheet" href="css/friendly-theme.css?v=20261219_1">
+  <link rel="stylesheet" href="css/style.css?v=20261219_3">
+  <link rel="stylesheet" href="css/main_menu.css?v=20261219_3">
+  <link rel="stylesheet" href="css/friendly-theme.css?v=20261219_3">
   <script src="js/libs/three.min.js"></script>
   <script src="js/libs/GLTFLoader.js"></script>
   <script src="js/libs/OrbitControls.js"></script>
@@ -612,36 +612,37 @@
             </div>
 
             <!-- ACTION BUTTONS DECK (6 STACKED PILL BUTTONS FROM OFFICIAL SLICES) -->
-            <nav class="menu-button-stack">
-              <!-- 1. Mulai Pertempuran (Primary Cyan Action) -->
-              <button type="button" id="btn-start-expedition" class="menu-ui-img-btn" title="Mulai Pertempuran">
-                <img src="assets/images/ui/btn_mulai_pertempuran.png" alt="Mulai Pertempuran">
+            <nav class="menu-button-stack menu-clean-nav">
+              <button type="button" id="btn-start-expedition" class="menu-play-btn">
+                <span class="mpb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg></span>
+                <span class="mpb-label">MULAI MAIN</span>
               </button>
-
-              <!-- 2. Monopoli Imun (Board Game - Hot Pink Tag) -->
-              <button type="button" id="btn-open-monopoly" class="menu-ui-img-btn" title="Monopoli Imun">
-                <img src="assets/images/ui/btn_monopoli_imun.png" alt="Monopoli Imun">
+              <div class="menu-big-grid">
+              <button type="button" id="btn-open-monopoly" class="menu-big-btn" style="--btn-color: var(--fx-grape); --btn-color-dark: var(--fx-grape-dark);">
+                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span>
+                <span class="mbb-text"><span class="mbb-label">Monopoli Imun</span><span class="mbb-desc">Main papan + kuis</span></span>
               </button>
-
-              <!-- 3. Pilih Sel Imun -->
-              <button type="button" id="btn-menu-char-select" class="menu-ui-img-btn" title="Pilih Sel Imun">
-                <img src="assets/images/ui/btn_pilih_sel_imun.png" alt="Pilih Sel Imun">
+              <button type="button" id="btn-menu-char-select" class="menu-big-btn" style="--btn-color: var(--fx-mint); --btn-color-dark: var(--fx-mint-dark);">
+                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
+                <span class="mbb-text"><span class="mbb-label">Pilih Sel Imun</span><span class="mbb-desc">Kenali jagoanmu</span></span>
               </button>
-
-              <!-- 4. Ensiklopedia Imun -->
-              <button type="button" id="btn-open-immunopedia" class="menu-ui-img-btn" title="Ensiklopedia Imun">
-                <img src="assets/images/ui/btn_ensiklopedia.png" alt="Ensiklopedia Imun">
+              <button type="button" id="btn-menu-edu-video" class="menu-big-btn" style="--btn-color: var(--fx-pink); --btn-color-dark: var(--fx-pink-dark);">
+                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><polygon points="17 10 22 7 22 17 17 14"/></svg></span>
+                <span class="mbb-text"><span class="mbb-label">Video Belajar</span><span class="mbb-desc">Nonton animasi</span></span>
               </button>
-
-              <!-- 5. Doktrin & Kontrol -->
-              <button type="button" id="btn-open-howtoplay" class="menu-ui-img-btn" title="Doktrin & Kontrol">
-                <img src="assets/images/ui/btn_doktrin_kontrol.png" alt="Doktrin & Kontrol">
+              <button type="button" id="btn-open-immunopedia" class="menu-big-btn" style="--btn-color: var(--fx-sky); --btn-color-dark: var(--fx-sky-dark);">
+                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></svg></span>
+                <span class="mbb-text"><span class="mbb-label">Ensiklopedia</span><span class="mbb-desc">Kamus sel & kuman</span></span>
               </button>
-
-              <!-- 6. Konfigurasi Sistem -->
-              <button type="button" id="btn-menu-settings" class="menu-ui-img-btn" title="Konfigurasi Sistem">
-                <img src="assets/images/ui/btn_konfigurasi.png" alt="Konfigurasi Sistem">
+              <button type="button" id="btn-open-howtoplay" class="menu-big-btn" style="--btn-color: var(--fx-sun); --btn-color-dark: var(--fx-sun-dark);">
+                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg></span>
+                <span class="mbb-text"><span class="mbb-label">Cara Bermain</span><span class="mbb-desc">Tombol & aturan</span></span>
               </button>
+              <button type="button" id="btn-menu-settings" class="menu-big-btn" style="--btn-color: var(--fx-ink); --btn-color-dark: var(--fx-ink-dark);">
+                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+                <span class="mbb-text"><span class="mbb-label">Pengaturan</span><span class="mbb-desc">Suara & tampilan</span></span>
+              </button>
+              </div>
             </nav>
           </section>
 
@@ -993,6 +994,7 @@
             <!-- 3D WebGL Canvas Container -->
             <div class="cell-3d-pod" id="cell-3d-pod">
               <canvas id="cell3dCanvas" class="cell-3d-canvas"></canvas>
+              <img id="cell-hero-portrait" class="cell-hero-portrait" src="assets/characters/macrophage/main.png" alt="Karakter sel imun">
             </div>
 
             <!-- Bottom Interaction Hint -->

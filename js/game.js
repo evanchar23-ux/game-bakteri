@@ -538,6 +538,8 @@ export class Game {
 
     const btnPlayEduCinema = document.getElementById('btn-play-edu-cinema');
     if (btnPlayEduCinema) btnPlayEduCinema.onclick = launchEduCinema;
+    const btnMenuEduVideo = document.getElementById('btn-menu-edu-video');
+    if (btnMenuEduVideo) btnMenuEduVideo.onclick = launchEduCinema;
 
     const btnTopAksi = document.getElementById('btn-top-aksi');
     if (btnTopAksi) btnTopAksi.onclick = launchAction;
@@ -1300,7 +1302,7 @@ export class Game {
     const btnNext = document.getElementById('btn-proceed-to-organ');
     if (!chipsContainer || !dossierContainer) return;
 
-    if (!this.cell3d && document.getElementById('cell3dCanvas')) {
+    if (false && !this.cell3d && document.getElementById('cell3dCanvas')) { // diganti gambar karakter pixel
       this.cell3d = new Cell3DViewer({
         container: document.getElementById('cell-3d-pod'),
         canvas: document.getElementById('cell3dCanvas'),
@@ -1316,7 +1318,14 @@ export class Game {
       const cell = IMMUNE_CELLS[cellKey] || IMMUNE_CELLS.macrophage;
 
       if (telemetryStatus) {
-        telemetryStatus.innerText = `TAMPILAN 3D · ${cell.name.toUpperCase()}`;
+        telemetryStatus.innerText = cell.name.toUpperCase();
+      }
+      const portrait = document.getElementById('cell-hero-portrait');
+      if (portrait) {
+        portrait.src = `assets/characters/${cell.id}/main.png`;
+        portrait.classList.remove('hero-pop');
+        void portrait.offsetWidth;
+        portrait.classList.add('hero-pop');
       }
 
       dossierContainer.innerHTML = `
@@ -1467,7 +1476,7 @@ export class Game {
   renderSubjectUI() {
     const subject = SUBJECT_DATA[this.currentSubjectIndex];
     const nameDisplay = document.getElementById('subject-name-display');
-    if (nameDisplay) nameDisplay.innerText = `SUBJECT: ${subject.name}`;
+    if (nameDisplay) nameDisplay.innerText = subject.name;
 
     if (this.hologram3d) {
       this.hologram3d.changeModel(subject.model, subject.targetHeight, subject.internalScale);
@@ -2235,6 +2244,7 @@ export class Game {
     if (!this.player) return;
     this.player.exp += amount;
     this.antigenTiter += Math.round(amount * 0.5);
+    if (this.player.react) this.player.react('happy', 0.45);
 
     let leveledUp = false;
     while (this.player.exp >= this.player.expNext) {
@@ -2246,6 +2256,7 @@ export class Game {
     }
 
     if (leveledUp) {
+      if (this.player.react) this.player.react('levelup', 1.0, 'sparkle');
       sound.playLevelUp();
       this.postTelemetry(`[DIFERENSIASI] Level ${this.player.level}! Mutasi Sitokin Siap (${this.pendingUpgrades}x). Tekan [B] / [TAB]`);
       this.updateMutationBadge();

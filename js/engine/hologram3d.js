@@ -380,12 +380,8 @@ export class Hologram3DViewer {
       this.humanGroup.add(this.internalOrgansGroup);
     }
     
-    if (internalScale) {
-      this.internalOrgansGroup.scale.set(internalScale.x, internalScale.y, internalScale.z);
-    } else {
-      const ratio = targetHeight / 1.75;
-      this.internalOrgansGroup.scale.set(ratio, ratio, ratio);
-    }
+    const ratio = targetHeight / 1.75;
+    this.internalOrgansGroup.scale.set(ratio, ratio, ratio);
 
     this.loadHumanModel(modelUrl, targetHeight);
   }
@@ -396,85 +392,99 @@ export class Hologram3DViewer {
     });
   }
 
-  loadHumanModel(modelUrl = 'assets/human_model.glb', targetHeight = 1.75) {
-    if (!THREE.GLTFLoader) {
-      return;
-    }
+  loadHumanModel(modelUrl = null, targetHeight = 1.75) {
+    // Tubuh dibuat langsung dari bentuk 3D sederhana (tanpa baju/topi),
+    // supaya fokus ke organ di dalamnya. modelUrl tidak dipakai lagi.
+    const wrapper = this.buildAnatomyBody();
+    const scale = targetHeight / 1.75;
+    wrapper.scale.set(scale, scale, scale);
+    this.humanGroup.add(wrapper);
+    this.humanModelWrapper = wrapper;
+  }
 
-    const loader = new THREE.GLTFLoader();
-    loader.load(
-      modelUrl,
-      (gltf) => {
-        const model = gltf.scene;
+  buildAnatomyBody() {
+    const body = new THREE.Group();
+    const skinMat = new THREE.MeshStandardMaterial({
+      color: 0x8fd3ff,
+      emissive: 0x2a7fc4,
+      emissiveIntensity: 0.25,
+      transparent: true,
+      opacity: 0.26,
+      roughness: 0.45,
+      metalness: 0.1,
+      side: THREE.DoubleSide,
+      depthWrite: false
+    });
+    const edgeMat = new THREE.MeshBasicMaterial({
+      color: 0x5ab8ff,
+      transparent: true,
+      opacity: 0.18,
+      side: THREE.BackSide,
+      depthWrite: false
+    });
 
-        // Compute precise bounding box from meshes only
-        const box = new THREE.Box3();
-        model.traverse((child) => {
-          if (child.isMesh) {
-            child.geometry.computeBoundingBox();
-            const childBox = child.geometry.boundingBox.clone();
-            childBox.applyMatrix4(child.matrixWorld);
-            box.union(childBox);
-          }
-        });
-        
-        if (box.isEmpty()) {
-           box.setFromObject(model);
-        }
+    const addMesh = (geom, x, y, z) => {
+      const m = new THREE.Mesh(geom, skinMat);
+      m.position.set(x, y, z);
+      body.add(m);
+      const outline = new THREE.Mesh(geom, edgeMat);
+      outline.position.copy(m.position);
+      outline.rotation.copy(m.rotation);
+      outline.scale.setScalar(1.04);
+      body.add(outline);
+      return m;
+    };
 
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
+    // Bagian tubuh berbentuk kapsul antara titik a dan b
+    const limb = (ax, ay, az, bx, by, bz, rTop, rBottom) => {
+      const a = new THREE.Vector3(ax, ay, az);
+      const b = new THREE.Vector3(bx, by, bz);
+      const len = a.distanceTo(b);
+      const geom = new THREE.CylinderGeometry(rTop, rBottom, len, 20, 1, true);
+      const mid = a.clone().add(b).multiplyScalar(0.5);
+      const m = addMesh(geom, mid.x, mid.y, mid.z);
+      const dir = b.clone().sub(a).normalize();
+      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir);
+      body.children[body.children.length - 1].quaternion.copy(m.quaternion);
+      addMesh(new THREE.SphereGeometry(rBottom, 16, 12), bx, by, bz);
+    };
 
-        const wrapper = new THREE.Group();
-        wrapper.add(model);
+    // Kepala & leher
+    const headGeom = new THREE.SphereGeometry(0.1, 28, 20);
+    headGeom.scale(0.88, 1.12, 0.98);
+    addMesh(headGeom, 0, 1.62, 0);
+    addMesh(new THREE.CylinderGeometry(0.042, 0.05, 0.09, 18, 1, true), 0, 1.49, 0);
 
-        // Center on X and Z, stand on ground Y=0
-        model.position.x = -center.x;
-        model.position.z = -center.z;
-        model.position.y = -box.min.y;
+    // Badan (dibuat dari profil yang diputar)
+    const profile = [
+      [0.0, 0.86], [0.12, 0.87], [0.16, 0.92], [0.155, 0.99], [0.13, 1.06],
+      [0.14, 1.16], [0.165, 1.27], [0.18, 1.36], [0.17, 1.42], [0.11, 1.46], [0.05, 1.47], [0.0, 1.47]
+    ].map(([r, y]) => new THREE.Vector2(r, y));
+    const torsoGeom = new THREE.LatheGeometry(profile, 32);
+    torsoGeom.scale(1, 1, 0.62);
+    addMesh(torsoGeom, 0, 0, 0);
 
-        const actualHeight = size.y > 0.1 ? size.y : 1.8;
-        const scale = targetHeight / actualHeight;
-        wrapper.scale.set(scale, scale, scale);
+    // Lengan
+    [-1, 1].forEach((side) => {
+      addMesh(new THREE.SphereGeometry(0.05, 16, 12), side * 0.19, 1.40, 0);
+      limb(side * 0.19, 1.40, 0, side * 0.25, 1.13, 0.0, 0.045, 0.036);
+      limb(side * 0.25, 1.13, 0.0, side * 0.285, 0.88, 0.03, 0.036, 0.028);
+      const hand = new THREE.SphereGeometry(0.038, 16, 12);
+      hand.scale(0.75, 1.25, 0.5);
+      addMesh(hand, side * 0.295, 0.83, 0.035);
+    });
 
-        // Apply Translucent Cyber-Holographic Shader Material
-        const holoMat = new THREE.MeshStandardMaterial({
-          color: 0x00d2fe,
-          emissive: 0x004466,
-          emissiveIntensity: 0.45,
-          transparent: true,
-          opacity: 0.38,
-          roughness: 0.2,
-          metalness: 0.7,
-          side: THREE.DoubleSide,
-          depthWrite: false
-        });
+    // Kaki
+    [-1, 1].forEach((side) => {
+      limb(side * 0.085, 0.9, 0, side * 0.09, 0.48, 0.01, 0.068, 0.046);
+      limb(side * 0.09, 0.48, 0.01, side * 0.092, 0.08, -0.01, 0.046, 0.032);
+      const foot = new THREE.SphereGeometry(0.04, 16, 12);
+      foot.scale(0.85, 0.5, 1.9);
+      addMesh(foot, side * 0.095, 0.035, 0.04);
+    });
 
-        model.traverse((child) => {
-          if (child.isMesh) {
-            child.frustumCulled = false; // Prevent culling when rotating if bounds are weird
-            // Hide internal mouth/teeth meshes for clean anatomy silhouette
-            if (child.name && child.name.toLowerCase().includes('teeth')) {
-              child.visible = false;
-              return;
-            }
-
-            const mat = holoMat.clone();
-            if (child.isSkinnedMesh) {
-              mat.skinning = true;
-            }
-            child.material = mat;
-          }
-        });
-
-        this.humanGroup.add(wrapper);
-        this.humanModelWrapper = wrapper;
-      },
-      undefined,
-      (err) => {
-        console.warn('GLTF humanoid overlay load note:', err);
-      }
-    );
+    body.traverse((c) => { if (c.isMesh) { c.frustumCulled = false; c.renderOrder = 2; } });
+    return body;
   }
 
   rotateBy(deltaYawDeg, deltaPitchDeg = 0) {

@@ -5,6 +5,7 @@
    ========================================================================== */
 
 :root {
+  --fx-ink-dark: #0e1a36;
   --fx-ink: #1d2b4f;          /* teks utama */
   --fx-ink-soft: #4b5b7e;     /* teks keterangan */
   --fx-line: #cfe3fb;         /* garis kartu */
@@ -581,3 +582,156 @@ body:has(.mono-overlay-modal:not(.hidden)) .btn-floating-ctrl { display: none !i
   .screen-overlay:not(#main-menu) .modal-content :is(p, li) { font-size: 12.5px !important; }
   .mission-briefing-card .briefing-header #briefing-title { font-size: 19px !important; }
 }
+
+/* ==========================================================================
+   14. MENU UTAMA BERSIH (permintaan dosen: tidak ramai, tombol menonjol)
+   ========================================================================== */
+/* Latar dilembutkan supaya tidak ramai */
+#main-menu .menu-video-wrapper::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(240, 248, 255, 0.78) 0%, rgba(232, 244, 255, 0.86) 100%);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  pointer-events: none;
+  z-index: 2;
+}
+#main-menu #menu-bio-canvas { display: none !important; }
+
+/* Sembunyikan panel status, video, bar bawah, dan tombol atas yang dobel */
+#main-menu .menu-right-col,
+#main-menu .menu-bottom-dock,
+#main-menu #btn-top-edukasi,
+#main-menu #btn-top-aksi,
+#main-menu #btn-top-imun,
+#main-menu .menu-brand-pill-img { display: none !important; }
+
+/* Satu kolom di tengah */
+#main-menu .menu-main-grid {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  overflow-y: auto !important;
+}
+#main-menu .menu-left-col {
+  width: min(760px, 94vw) !important;
+  max-width: 760px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: clamp(10px, 2.4vh, 22px) !important;
+  margin: 0 auto !important;
+}
+#main-menu .menu-hero-header { display: flex !important; justify-content: center !important; width: 100% !important; margin: 0 !important; }
+#main-menu .hero-title-img { width: auto !important; max-width: min(460px, 70vw) !important; max-height: clamp(90px, 22vh, 190px) !important; object-fit: contain !important; }
+
+#main-menu .menu-clean-nav {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(10px, 2vh, 16px) !important;
+  padding: 0 !important;
+}
+
+/* Tombol MULAI MAIN besar */
+#main-menu .menu-play-btn {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  width: 100%;
+  min-height: clamp(58px, 11vh, 84px);
+  border: none; border-radius: 22px; cursor: pointer;
+  background: linear-gradient(180deg, #ff86ab 0%, var(--fx-pink) 100%);
+  color: #fff;
+  box-shadow: 0 7px 0 var(--fx-pink-dark), 0 16px 30px rgba(255, 93, 143, 0.35);
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(22px, 3.4vw, 32px); letter-spacing: 1.5px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+#main-menu .menu-play-btn:hover { transform: translateY(-3px); }
+#main-menu .menu-play-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 var(--fx-pink-dark), 0 6px 14px rgba(255, 93, 143, 0.3); }
+#main-menu .mpb-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+#main-menu .mpb-icon svg { width: 24px; height: 24px; margin-left: 3px; }
+
+/* Grid 6 tombol */
+#main-menu .menu-big-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.6vw, 16px);
+}
+#main-menu .menu-big-btn {
+  display: flex; align-items: center; gap: 12px;
+  min-height: clamp(60px, 11vh, 86px);
+  padding: 10px 14px;
+  background: #ffffff;
+  border: 3px solid color-mix(in srgb, var(--btn-color) 35%, white);
+  border-radius: 20px;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--btn-color) 35%, white), 0 10px 22px rgba(29, 43, 79, 0.08);
+  cursor: pointer; text-align: left;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+#main-menu .menu-big-btn:hover { transform: translateY(-3px); border-color: var(--btn-color); box-shadow: 0 5px 0 var(--btn-color), 0 12px 24px rgba(29, 43, 79, 0.12); }
+#main-menu .menu-big-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--btn-color); }
+#main-menu .mbb-icon {
+  flex-shrink: 0; display: grid; place-items: center;
+  width: clamp(40px, 7vh, 52px); height: clamp(40px, 7vh, 52px); border-radius: 16px;
+  background: var(--btn-color); color: #fff;
+}
+#main-menu .mbb-icon svg { width: 60%; height: 60%; }
+#main-menu .mbb-text { display: flex; flex-direction: column; min-width: 0; }
+#main-menu .mbb-label { font-family: var(--font-display); font-weight: 700; font-size: clamp(15px, 1.7vw, 19px); color: var(--fx-ink); line-height: 1.15; }
+#main-menu .mbb-desc { font-family: var(--font-body); font-weight: 700; font-size: clamp(11px, 1.1vw, 13px); color: var(--fx-ink-soft); margin-top: 2px; }
+
+/* Tombol atas: hanya mode, layar penuh, suara */
+#main-menu .menu-topbar { justify-content: flex-end !important; }
+
+@media (max-height: 500px) {
+  #main-menu .hero-title-img { max-height: 70px !important; }
+  #main-menu .menu-left-col { gap: 8px !important; }
+  #main-menu .menu-play-btn { min-height: 50px; font-size: 22px; }
+  #main-menu .menu-big-btn { min-height: 52px; padding: 6px 10px; }
+  #main-menu .mbb-desc { display: none; }
+}
+@media (max-width: 640px) {
+  #main-menu .menu-big-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ==========================================================================
+   15. KARTU PILIH SEL TIDAK TERPOTONG & LABEL ORGAN 3D TERBACA
+   ========================================================================== */
+#cell-selector-chips { padding: 6px 4px 8px !important; overflow: visible !important; }
+.cell-tile-btn.active, .cell-tile-btn:hover { transform: none !important; }
+.cell-tile-btn.active { background: #eef7ff !important; }
+.organ-hotspot-node .hotspot-label {
+  fill: var(--fx-ink) !important;
+  stroke: #ffffff; stroke-width: 4px; paint-order: stroke;
+  filter: none !important;
+}
+#main-menu .menu-button-stack.menu-clean-nav { max-width: none !important; }
+#main-menu .menu-hero-header { align-items: center !important; }
+#main-menu .menu-left-col { align-self: center !important; }
+#main-menu :is(.menu-big-btn, .menu-play-btn) { text-transform: none !important; }
+#main-menu :is(.mbb-label, .mbb-desc) { letter-spacing: 0.2px !important; text-transform: none !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#main-menu .mpb-label { letter-spacing: 1.5px !important; }
+
+/* ==========================================================================
+   16. KARAKTER PIXEL HERO
+   ========================================================================== */
+.hero-pixel-avatar { width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block; }
+.cell-dossier-title-wrap h3 span { display: inline-flex; width: 34px; height: 34px; vertical-align: middle; }
+.cell-tile-avatar { overflow: visible !important; padding: 2px !important; }
+.cell-tile-avatar .hero-pixel-avatar { transform: scale(1.25); }
+#hud-avatar { overflow: hidden !important; padding: 2px !important; background: #eef7ff !important; }
+
+/* Layar pilih sel: gambar karakter menggantikan model 3D */
+#cell3dCanvas { display: none !important; }
+#cell-3d-pod { display: flex !important; align-items: center !important; justify-content: center !important; }
+.cell-hero-portrait {
+  max-width: 82%; max-height: 78%; object-fit: contain;
+  image-rendering: pixelated;
+  animation: heroIdleBob 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 10px 12px rgba(40, 60, 110, 0.18));
+}
+.cell-hero-portrait.hero-pop { animation: heroPop 0.35s ease-out, heroIdleBob 2.4s ease-in-out 0.35s infinite; }
+@keyframes heroIdleBob { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-6px) scale(1.02, 0.98); } }
+@keyframes heroPop { 0% { transform: scale(0.7); opacity: 0.3; } 70% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+.cell-3d-pod-viewport .cell-3d-hint { display: none !important; }
+.cell-3d-pod-viewport .pod-scan-laser { display: none !important; }
