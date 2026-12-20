@@ -11,14 +11,23 @@
  * - Lensa Optik Konfokal: Vignette mikroskop laser dan retikel skala 20µm
  */
 
+import { PixelArenaRenderer } from './pixelArena.js';
+
 export class WorldRenderer {
   constructor() {
     this.animTime = 0;
+    this.pixelArena = new PixelArenaRenderer();
   }
 
   renderBackground(ctx, camera, organDef, particles) {
     this.animTime += 0.016;
     const theme = organDef.themeType || 'lungs';
+
+    // Arena pixel-art (paru, usus, kulit, pembuluh darah). Organ lain memakai renderer lama di bawah.
+    if (this.pixelArena.render(ctx, camera, organDef)) {
+      this.renderMicroscopeOptics(ctx, camera);
+      return;
+    }
     const cam = camera.getRenderOffset();
     const t = this.animTime;
 

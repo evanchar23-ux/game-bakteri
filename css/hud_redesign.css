@@ -1,0 +1,1099 @@
+/* ==========================================================================
+   HUD IN-GAME — REDESIGN
+   Panel biru tua bergaya kartun (senada menu utama), teks putih, bar tebal
+   berlabel, tombol skill seperti "keycap". Dimuat PALING AKHIR supaya
+   menimpa aturan lama di style.css & friendly-theme.css.
+
+   Tata letak desktop:
+     kiri atas   : kartu sel (avatar, HP, ATP, EXP)
+     tengah atas : organ, gelombang, kesehatan organ, progres bersih
+     kanan atas  : skor + log 3 baris terakhir
+     kiri bawah  : cara bermain
+     tengah bawah: tombol skill, di atasnya lencana upgrade & vitamin aktif
+     kanan bawah : tombol layar penuh & suara (dipindah dari kanan atas)
+
+   Mode mobile (body.mobile-controls-active):
+     semua info diringkas di pita atas, tengah layar & pojok bawah kosong
+     untuk joystick dan tombol sentuh -> tidak ada lagi yang menutupi.
+   ========================================================================== */
+
+#hud.hud-overlay {
+  --hud-navy: rgba(24, 46, 92, 0.9);
+  --hud-navy-solid: #182e5c;
+  --hud-navy-deep: #0f2145;
+  --hud-edge: #8fd8ff;
+  --hud-drop: #0b1a38;
+  --hud-track: #0c1b3a;
+  --hud-text: #ffffff;
+  --hud-soft: #b9d3f5;
+  --hud-sky: #4fb4ff;
+  --hud-mint: #2fd39a;
+  --hud-pink: #ff5d8f;
+  --hud-sun: #ffc23d;
+  --hud-grape: #a98bff;
+  --hud-pad: 16px;
+  --hud-top: max(var(--hud-pad), env(safe-area-inset-top));
+  --hud-left: max(var(--hud-pad), env(safe-area-inset-left));
+  --hud-right: max(var(--hud-pad), env(safe-area-inset-right));
+  --hud-bottom: max(var(--hud-pad), env(safe-area-inset-bottom));
+  padding: 0 !important;
+  font-family: 'Nunito', 'Outfit', sans-serif !important;
+}
+
+/* ---------- Dasar panel ---------- */
+#hud.hud-overlay :is(.hud-panel, .hud-onboarding-card, .skill-slot, .hud-commander-comms) {
+  background: var(--hud-navy) !important;
+  border: 3px solid var(--hud-edge) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 5px 0 var(--hud-drop), 0 12px 24px rgba(8, 20, 48, 0.35) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  color: var(--hud-text) !important;
+}
+/* :where() = spesifisitas rendah, supaya warna khusus di bawah tetap menang */
+#hud.hud-overlay :where(.hud-panel, .hud-onboarding-card, .skill-slot, .hud-commander-comms) :where(span, div, p, li, strong, label, small) {
+  color: var(--hud-text) !important;
+  text-shadow: none !important;
+}
+#hud.hud-overlay .hud-panel { transform: none !important; margin: 0 !important; }
+
+/* ---------- Bar umum ---------- */
+#hud.hud-overlay .bar-container {
+  position: relative !important;
+  height: 18px !important;
+  background: var(--hud-track) !important;
+  border: 2px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+#hud.hud-overlay .bar-fill {
+  height: 100% !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.18), inset 0 3px 0 rgba(255, 255, 255, 0.3) !important;
+}
+#hud.hud-overlay .hp-fill { background: linear-gradient(90deg, #ff4f86, #ff7a9f) !important; }
+#hud.hud-overlay .atp-fill { background: linear-gradient(90deg, #ffae1f, #ffd256) !important; }
+#hud.hud-overlay .organ-integrity-fill { background: linear-gradient(90deg, #22c98d, #5ae6b0) !important; }
+#hud.hud-overlay .organ-integrity-fill.warning { background: linear-gradient(90deg, #ff9f1c, #ffc94d) !important; }
+#hud.hud-overlay .organ-integrity-fill.danger { background: linear-gradient(90deg, #ff3d6e, #ff7096) !important; }
+#hud.hud-overlay .bar-label {
+  position: absolute !important;
+  inset: 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.3em !important;
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  color: #fff !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 0 3px rgba(0, 0, 0, 0.45) !important;
+  white-space: nowrap !important;
+  z-index: 1;
+}
+#hud.hud-overlay .bar-label span { color: #fff !important; }
+
+/* ==========================================================================
+   KIRI ATAS — KARTU SEL
+   ========================================================================== */
+#hud.hud-overlay .vitals-panel {
+  position: absolute !important;
+  top: var(--hud-top) !important;
+  left: var(--hud-left) !important;
+  right: auto !important;
+  width: 300px !important;
+  min-width: 0 !important;
+  padding: 10px 12px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+#hud.hud-overlay .character-badge { display: flex !important; align-items: center !important; gap: 12px !important; }
+#hud.hud-overlay #hud-avatar {
+  width: 58px !important;
+  height: 58px !important;
+  flex-shrink: 0 !important;
+  border-radius: 16px !important;
+  border: 3px solid #fff !important;
+  background: linear-gradient(180deg, #e9f6ff, #c8e6ff) !important;
+  box-shadow: 0 3px 0 var(--hud-drop) !important;
+  overflow: hidden !important;
+  padding: 2px !important;
+}
+#hud.hud-overlay .vitals-info { flex: 1 !important; min-width: 0 !important; display: flex !important; flex-direction: column !important; gap: 6px !important; }
+#hud.hud-overlay .cell-title-row { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 8px !important; }
+#hud.hud-overlay .cell-name {
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.3px !important;
+  line-height: 1.1 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#hud.hud-overlay .cell-lvl-badge {
+  flex-shrink: 0 !important;
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 2px 9px !important;
+  border-radius: 999px !important;
+  background: var(--hud-sun) !important;
+  border: 2px solid #fff !important;
+  color: #5a3a00 !important;
+}
+#hud.hud-overlay .cell-lvl-badge, #hud.hud-overlay .cell-lvl-badge * { color: #5a3a00 !important; }
+#hud.hud-overlay .atp-bar-wrap { height: 15px !important; }
+#hud.hud-overlay .atp-bar-wrap .bar-label { font-size: 10px !important; }
+
+/* EXP: bar tipis dengan tulisan di dalam */
+#hud.hud-overlay .cytokine-exp-container {
+  position: relative !important;
+  height: 14px !important;
+  margin: 0 !important;
+  background: var(--hud-track) !important;
+  border: 2px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+#hud.hud-overlay .exp-bar-fill {
+  height: 100% !important;
+  background: linear-gradient(90deg, #39c6ff, #8a7dff) !important;
+  box-shadow: none !important;
+  border-radius: 999px !important;
+}
+#hud.hud-overlay .exp-text {
+  position: absolute !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.3em !important;
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  text-align: center !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6) !important;
+  color: #fff !important;
+}
+#hud.hud-overlay .exp-text span { color: #fff !important; }
+
+/* ==========================================================================
+   TENGAH ATAS — ORGAN & GELOMBANG
+   ========================================================================== */
+#hud.hud-overlay .organ-panel {
+  position: absolute !important;
+  top: var(--hud-top) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(400px, 36vw) !important;
+  min-width: 0 !important;
+  padding: 10px 14px 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  text-align: left !important;
+}
+#hud.hud-overlay .organ-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+#hud.hud-overlay .organ-icon {
+  display: grid !important;
+  place-items: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 9px !important;
+  background: var(--hud-mint) !important;
+  color: #fff !important;
+  flex-shrink: 0 !important;
+}
+#hud.hud-overlay .organ-icon svg { width: 16px !important; height: 16px !important; color: #fff !important; }
+#hud.hud-overlay .organ-name {
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#hud.hud-overlay .organ-integrity-wrap { height: 18px !important; }
+
+#hud.hud-overlay .wave-info-badge {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+#hud.hud-overlay :is(.wave-label, .pathogen-count) {
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.4px !important;
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+}
+#hud.hud-overlay .wave-label { background: var(--hud-sky) !important; }
+#hud.hud-overlay .pathogen-count { background: rgba(255, 93, 143, 0.9) !important; }
+#hud.hud-overlay :is(.wave-label, .pathogen-count) span { color: #fff !important; }
+
+#hud.hud-overlay .mission-clearance-wrap {
+  background: rgba(8, 20, 48, 0.55) !important;
+  border: 2px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  padding: 6px 10px 8px !important;
+  margin: 0 !important;
+  gap: 5px !important;
+  box-shadow: none !important;
+}
+#hud.hud-overlay .clearance-meta-row { font-size: 11.5px !important; }
+#hud.hud-overlay .clearance-label { color: var(--hud-soft) !important; font-weight: 800 !important; letter-spacing: 0.6px !important; }
+#hud.hud-overlay .clearance-percent { color: #6ff0be !important; font-family: 'Fredoka', 'Nunito', sans-serif !important; font-weight: 600 !important; font-size: 13px !important; }
+#hud.hud-overlay .clearance-bar-track {
+  height: 8px !important;
+  background: var(--hud-track) !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+#hud.hud-overlay .clearance-bar-fill {
+  height: 100% !important;
+  background: linear-gradient(90deg, #2fd39a, #9cf26b) !important;
+  border-radius: 999px !important;
+}
+#hud.hud-overlay .impending-victory-badge {
+  border-radius: 10px !important;
+  background: var(--hud-sun) !important;
+  border: none !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+}
+#hud.hud-overlay .impending-victory-badge, #hud.hud-overlay .impending-victory-badge * { color: #4a2f00 !important; }
+
+/* Legenda virus / bakteri: pil kecil */
+#hud.hud-overlay .hud-bio-sensor {
+  display: flex !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+#hud.hud-overlay .bio-sensor-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 2px 9px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  border-radius: 999px !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+#hud.hud-overlay .bio-sensor-pill svg { width: 12px !important; height: 12px !important; }
+#hud.hud-overlay .bio-sensor-pill.virus { background: rgba(255, 93, 143, 0.22) !important; border: 2px solid rgba(255, 140, 175, 0.7) !important; }
+#hud.hud-overlay .bio-sensor-pill.bacteria { background: rgba(169, 139, 255, 0.22) !important; border: 2px solid rgba(190, 170, 255, 0.7) !important; }
+#hud.hud-overlay .bio-sensor-pill.virus * { color: #ffc5d6 !important; }
+#hud.hud-overlay .bio-sensor-pill.bacteria * { color: #ddd2ff !important; }
+
+/* ==========================================================================
+   KANAN ATAS — SKOR & LOG
+   ========================================================================== */
+#hud.hud-overlay .telemetry-panel {
+  position: absolute !important;
+  top: var(--hud-top) !important;
+  right: var(--hud-right) !important;
+  left: auto !important;
+  width: 290px !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+#hud.hud-overlay .stats-counter { display: flex !important; gap: 8px !important; }
+#hud.hud-overlay .stat-pill {
+  flex: 1 1 0 !important;
+  display: grid !important;
+  grid-template-columns: auto 1fr !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  padding: 6px 10px !important;
+  background: rgba(8, 20, 48, 0.55) !important;
+  border: 2px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+}
+#hud.hud-overlay .stat-icon {
+  grid-row: 1 / span 2 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 10px !important;
+  background: var(--hud-pink) !important;
+}
+#hud.hud-overlay .stat-pill:nth-child(2) .stat-icon { background: var(--hud-grape) !important; }
+#hud.hud-overlay .stat-icon svg { width: 18px !important; height: 18px !important; color: #fff !important; }
+#hud.hud-overlay .stat-val {
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+#hud.hud-overlay .stat-lbl {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
+  color: var(--hud-soft) !important;
+  white-space: normal !important;
+}
+
+/* Log: hanya 3 baris terakhir, satu baris per pesan (tidak lagi saling tumpuk) */
+#hud.hud-overlay .telemetry-box {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 6px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 3px !important;
+  overflow: hidden !important;
+  background: rgba(8, 20, 48, 0.55) !important;
+  border: 2px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+#hud.hud-overlay .telemetry-line {
+  display: block !important;
+  font-family: 'Nunito', sans-serif !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: var(--hud-soft) !important;
+}
+#hud.hud-overlay .telemetry-line:last-child { color: #fff !important; }
+#hud.hud-overlay .telemetry-line:not(:nth-last-child(-n+3)) { display: none !important; }
+
+/* ==========================================================================
+   BAWAH — TOMBOL SKILL, UPGRADE, VITAMIN
+   ========================================================================== */
+#hud.hud-overlay .skills-hotbar {
+  position: absolute !important;
+  bottom: var(--hud-bottom) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  gap: 10px !important;
+  pointer-events: auto !important;
+}
+#hud.hud-overlay .skill-slot {
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 210px !important;
+  padding: 8px 12px 8px 8px !important;
+  border-color: var(--slot-color, var(--hud-sky)) !important;
+}
+#hud.hud-overlay .skill-slot.passive { --slot-color: var(--hud-sky); }
+#hud.hud-overlay .skill-slot.active { --slot-color: var(--hud-mint); }
+#hud.hud-overlay .skill-slot.ultimate { --slot-color: var(--hud-pink); }
+#hud.hud-overlay .skill-icon {
+  position: relative !important;
+  z-index: 1 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  flex-shrink: 0 !important;
+  border-radius: 12px !important;
+  background: var(--slot-color) !important;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2) !important;
+  font-size: 0 !important;
+}
+#hud.hud-overlay .skill-icon svg { width: 22px !important; height: 22px !important; color: #fff !important; }
+#hud.hud-overlay .skill-meta { position: relative !important; z-index: 1 !important; display: flex !important; flex-direction: column !important; gap: 2px !important; min-width: 0 !important; }
+#hud.hud-overlay .skill-key {
+  align-self: flex-start !important;
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.6px !important;
+  padding: 1px 7px !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: var(--hud-navy-solid) !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35) !important;
+  white-space: nowrap !important;
+}
+#hud.hud-overlay .skill-title {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  color: #fff !important;
+}
+#hud.hud-overlay .skill-cooldown-overlay {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  background: rgba(6, 14, 32, 0.72) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+/* Lencana upgrade di atas tombol skill */
+#hud.hud-overlay .hud-mutation-badge {
+  bottom: calc(var(--hud-bottom) + 78px) !important;
+  padding: 7px 16px 7px 8px !important;
+  gap: 10px !important;
+  border-radius: 999px !important;
+  border: 3px solid #fff !important;
+  background: linear-gradient(180deg, #3fe0a8, var(--hud-mint)) !important;
+  box-shadow: 0 5px 0 #0f8f63, 0 12px 24px rgba(15, 143, 99, 0.35) !important;
+}
+#hud.hud-overlay .mutation-badge-beacon { width: 34px !important; height: 34px !important; background: rgba(255, 255, 255, 0.28) !important; color: #fff !important; }
+#hud.hud-overlay .mutation-pulse-ring { border-color: #fff !important; }
+#hud.hud-overlay .mutation-badge-title { font-family: 'Fredoka', 'Nunito', sans-serif !important; font-weight: 600 !important; font-size: 14px !important; letter-spacing: 0.6px !important; color: #fff !important; }
+#hud.hud-overlay .mutation-badge-sub { font-size: 11.5px !important; font-weight: 800 !important; color: #effff8 !important; }
+#hud.hud-overlay .mutation-badge-count { background: #fff !important; color: #0f8f63 !important; margin-right: 4px !important; }
+
+/* Vitamin aktif: di atas lencana upgrade */
+#hud.hud-overlay .buffs-dock {
+  position: absolute !important;
+  bottom: calc(var(--hud-bottom) + 136px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  max-width: 60vw !important;
+  pointer-events: none !important;
+}
+#hud.hud-overlay .buff-item {
+  padding: 3px 10px !important;
+  border-radius: 999px !important;
+  background: var(--hud-sun) !important;
+  border: 2px solid #fff !important;
+  box-shadow: 0 3px 0 rgba(120, 80, 0, 0.45) !important;
+  color: #4a2f00 !important;
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   KIRI BAWAH — CARA BERMAIN
+   ========================================================================== */
+#hud.hud-overlay .hud-onboarding-card {
+  left: var(--hud-left) !important;
+  bottom: var(--hud-bottom) !important;
+  width: 250px !important;
+  padding: 10px 12px !important;
+  border-color: var(--hud-sky) !important;
+}
+#hud.hud-overlay .onboarding-head {
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.6px !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.12) !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 6px !important;
+}
+#hud.hud-overlay .onboarding-items { gap: 5px !important; }
+#hud.hud-overlay .onboarding-step { font-size: 12.5px !important; font-weight: 700 !important; }
+#hud.hud-overlay .onboarding-step :is(.step-text, .step-check) { color: #fff !important; }
+#hud.hud-overlay .onboarding-step .step-check svg { color: var(--hud-soft) !important; }
+#hud.hud-overlay kbd {
+  display: inline-block !important;
+  min-width: 18px !important;
+  padding: 0 5px !important;
+  margin: 0 1px !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  border: none !important;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35) !important;
+  color: var(--hud-navy-solid) !important;
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+}
+#hud.hud-overlay .mutation-badge-sub kbd { background: rgba(255, 255, 255, 0.95) !important; color: #0f8f63 !important; }
+
+/* ==========================================================================
+   PESAN & BANNER (digeser supaya tidak menabrak panel atas)
+   ========================================================================== */
+#hud.hud-overlay .hud-commander-comms {
+  top: calc(var(--hud-top) + 150px) !important;
+  left: var(--hud-left) !important;
+  width: 300px !important;
+  padding: 10px 12px !important;
+  gap: 10px !important;
+  border-color: var(--hud-grape) !important;
+}
+#hud.hud-overlay .comms-title { font-family: 'Fredoka', 'Nunito', sans-serif !important; font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.6px !important; color: #d9ceff !important; }
+#hud.hud-overlay .comms-text { font-family: 'Nunito', sans-serif !important; font-size: 12.5px !important; font-weight: 700 !important; }
+#hud.hud-overlay .comms-avatar svg { width: 28px !important; height: 28px !important; color: #d9ceff !important; }
+
+#hud.hud-overlay .hud-swarm-banner { top: calc(var(--hud-top) + 215px) !important; }
+#hud.hud-overlay .hud-emergency-banner { top: calc(var(--hud-top) + 215px) !important; }
+#hud.hud-overlay .hud-combo-banner { top: 38% !important; }
+
+/* Tombol layar penuh & suara pindah ke kanan bawah selama bermain (tidak menimpa skor) */
+body:has(#hud:not(.hidden)) .floating-controls-dock {
+  top: auto !important;
+  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+  right: max(16px, env(safe-area-inset-right)) !important;
+}
+body:has(#hud:not(.hidden)) .floating-controls-dock .btn-floating-ctrl {
+  box-sizing: border-box !important;
+  width: 40px !important;
+  height: 40px !important;
+  padding: 0 !important;
+  background: rgba(24, 46, 92, 0.9) !important;
+  border: 2px solid #8fd8ff !important;
+  color: #fff !important;
+  box-shadow: 0 3px 0 #0b1a38 !important;
+}
+
+/* ==========================================================================
+   SEMBUNYIKAN HUD — tombol mata (kanan bawah / kanan atas di HP) atau tombol H
+   Saat tersembunyi: hanya tersisa bar HP kecil, lencana upgrade, banner penting,
+   dan tombol mata itu sendiri.
+   ========================================================================== */
+#hud.hud-overlay .hud-toggle-btn {
+  position: absolute !important;
+  right: calc(var(--hud-right) + 100px);
+  bottom: var(--hud-bottom);
+  z-index: 121;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid #8fd8ff;
+  background: rgba(24, 46, 92, 0.9);
+  color: #fff;
+  box-shadow: 0 3px 0 #0b1a38;
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+#hud.hud-overlay .hud-toggle-btn:hover { transform: translateY(-2px); }
+#hud.hud-overlay .hud-toggle-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b1a38; }
+#hud.hud-overlay .hud-toggle-btn:focus-visible { outline: 3px solid #ffc23d; outline-offset: 2px; }
+#hud.hud-overlay .hud-toggle-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+#hud.hud-overlay .hud-toggle-btn .ic-eye { display: none; }
+#hud.hud-overlay .hud-toggle-btn[aria-pressed="true"] { background: #ffc23d; border-color: #fff; color: #4a2f00; box-shadow: 0 3px 0 #b86e00; }
+#hud.hud-overlay .hud-toggle-btn[aria-pressed="true"] .ic-eye { display: block; }
+#hud.hud-overlay .hud-toggle-btn[aria-pressed="true"] .ic-eye-off { display: none; }
+
+/* Isi HUD yang disembunyikan */
+body.minimal-ui #hud.hud-overlay :is(.organ-panel, .telemetry-panel, .skills-hotbar, .hud-onboarding-card, .cytokine-exp-container, .buffs-dock, .hud-commander-comms) {
+  display: none !important;
+}
+/* Kartu sel menyusut jadi bar HP kecil (supaya nyawa tetap kelihatan) */
+body.minimal-ui #hud.hud-overlay .vitals-panel {
+  width: 190px !important;
+  padding: 6px 8px !important;
+  gap: 0 !important;
+  opacity: 0.85;
+}
+body.minimal-ui #hud.hud-overlay :is(#hud-avatar, .cell-title-row, .atp-bar-wrap) { display: none !important; }
+body.minimal-ui #hud.hud-overlay .vitals-info { gap: 0 !important; }
+body.minimal-ui #hud.hud-overlay .hp-bar-wrap { height: 16px !important; }
+
+/* ==========================================================================
+   LAYAR DESKTOP SEMPIT (jendela kecil, tanpa kontrol sentuh)
+   ========================================================================== */
+@media (max-width: 1280px) {
+  #hud.hud-overlay .vitals-panel { width: 260px !important; }
+  #hud.hud-overlay .telemetry-panel { width: 250px !important; }
+  #hud.hud-overlay .skill-slot { width: 180px !important; }
+  #hud.hud-overlay .hud-onboarding-card { bottom: calc(var(--hud-bottom) + 80px) !important; width: 220px !important; }
+}
+@media (max-width: 1050px), (max-height: 640px) {
+  #hud.hud-overlay { --hud-pad: 10px; }
+  #hud.hud-overlay .hud-bio-sensor { display: none !important; }
+  #hud.hud-overlay .skill-slot { width: auto !important; }
+  #hud.hud-overlay .skill-title { display: none !important; }
+  #hud.hud-overlay .telemetry-box { display: none !important; }
+  #hud.hud-overlay .telemetry-panel { width: auto !important; }
+  #hud.hud-overlay .hud-onboarding-card { display: none !important; }
+}
+
+/* ==========================================================================
+   MODE MOBILE — semua info di pita atas, bawah untuk joystick & tombol
+   ========================================================================== */
+body.mobile-controls-active #hud.hud-overlay {
+  --hud-pad: 8px;
+  --hud-top: max(8px, env(safe-area-inset-top));
+  --hud-left: max(10px, env(safe-area-inset-left));
+  --hud-right: max(10px, env(safe-area-inset-right));
+  --hud-bottom: max(10px, env(safe-area-inset-bottom));
+}
+body.mobile-controls-active #hud.hud-overlay :is(.hud-panel, .hud-commander-comms) {
+  border-width: 2px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 0 var(--hud-drop), 0 6px 14px rgba(8, 20, 48, 0.3) !important;
+}
+
+/* Kartu sel ringkas */
+body.mobile-controls-active #hud.hud-overlay .vitals-panel {
+  width: clamp(170px, 28vw, 220px) !important;
+  padding: 6px 8px !important;
+  gap: 5px !important;
+}
+body.mobile-controls-active #hud.hud-overlay .character-badge { gap: 8px !important; }
+body.mobile-controls-active #hud.hud-overlay #hud-avatar { width: 38px !important; height: 38px !important; border-radius: 11px !important; border-width: 2px !important; }
+body.mobile-controls-active #hud.hud-overlay .vitals-info { gap: 4px !important; }
+body.mobile-controls-active #hud.hud-overlay .cell-name { font-size: 13px !important; }
+body.mobile-controls-active #hud.hud-overlay .cell-lvl-badge { font-size: 10px !important; padding: 0 6px !important; border-width: 1.5px !important; }
+body.mobile-controls-active #hud.hud-overlay .hp-bar-wrap { height: 13px !important; }
+body.mobile-controls-active #hud.hud-overlay .atp-bar-wrap { height: 11px !important; }
+body.mobile-controls-active #hud.hud-overlay .bar-container { border-width: 1.5px !important; }
+body.mobile-controls-active #hud.hud-overlay .bar-label,
+body.mobile-controls-active #hud.hud-overlay .atp-bar-wrap .bar-label { font-size: 8.5px !important; }
+body.mobile-controls-active #hud.hud-overlay .cytokine-exp-container { height: 6px !important; border-width: 0 !important; }
+body.mobile-controls-active #hud.hud-overlay .exp-text { display: none !important; }
+
+/* Organ: satu blok tipis di tengah */
+body.mobile-controls-active #hud.hud-overlay .organ-panel {
+  width: clamp(200px, 34vw, 300px) !important;
+  padding: 5px 9px 7px !important;
+  gap: 4px !important;
+}
+body.mobile-controls-active #hud.hud-overlay .organ-icon { width: 18px !important; height: 18px !important; border-radius: 6px !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-icon svg { width: 12px !important; height: 12px !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-name { font-size: 12px !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-integrity-wrap { height: 12px !important; }
+body.mobile-controls-active #hud.hud-overlay :is(.wave-label, .pathogen-count) { font-size: 9.5px !important; padding: 1px 7px !important; }
+body.mobile-controls-active #hud.hud-overlay .mission-clearance-wrap { padding: 3px 7px 4px !important; gap: 2px !important; border-width: 1.5px !important; border-radius: 9px !important; }
+body.mobile-controls-active #hud.hud-overlay .clearance-meta-row { font-size: 9px !important; }
+body.mobile-controls-active #hud.hud-overlay .clearance-percent { font-size: 10px !important; }
+body.mobile-controls-active #hud.hud-overlay .clearance-bar-track { height: 5px !important; }
+body.mobile-controls-active #hud.hud-overlay .impending-victory-badge { font-size: 9px !important; padding: 2px 6px !important; }
+body.mobile-controls-active #hud.hud-overlay .hud-bio-sensor { display: none !important; }
+
+/* Skor tetap terlihat (kecil, di bawah tombol layar penuh & suara), log disembunyikan */
+body.mobile-controls-active #hud.hud-overlay .telemetry-panel {
+  display: flex !important;
+  top: calc(var(--hud-top) + 42px) !important;
+  width: auto !important;
+  padding: 4px !important;
+  pointer-events: none !important;
+}
+body.mobile-controls-active #hud.hud-overlay .telemetry-box { display: none !important; }
+body.mobile-controls-active #hud.hud-overlay .stats-counter { gap: 4px !important; }
+body.mobile-controls-active #hud.hud-overlay .stat-pill { padding: 3px 7px 3px 4px !important; column-gap: 5px !important; border-width: 1.5px !important; border-radius: 9px !important; }
+body.mobile-controls-active #hud.hud-overlay .stat-icon { width: 20px !important; height: 20px !important; border-radius: 6px !important; }
+body.mobile-controls-active #hud.hud-overlay .stat-icon svg { width: 13px !important; height: 13px !important; }
+body.mobile-controls-active #hud.hud-overlay .stat-val { font-size: 13px !important; }
+body.mobile-controls-active #hud.hud-overlay .stat-lbl { display: none !important; }
+body.mobile-controls-active.minimal-ui #hud.hud-overlay .telemetry-panel.telemetry-panel { display: none !important; }
+
+/* Tombol keyboard & panduan tidak dipakai di HP */
+body.mobile-controls-active #hud.hud-overlay :is(.skills-hotbar, .hud-onboarding-card) { display: none !important; }
+
+/* Tombol layar penuh & suara kembali ke kanan atas, kecil */
+body.mobile-controls-active:has(#hud:not(.hidden)) .floating-controls-dock {
+  top: max(8px, env(safe-area-inset-top)) !important;
+  bottom: auto !important;
+  right: max(10px, env(safe-area-inset-right)) !important;
+  gap: 6px !important;
+}
+body.mobile-controls-active:has(#hud:not(.hidden)) .floating-controls-dock .btn-floating-ctrl { width: 34px !important; height: 34px !important; }
+
+/* Tombol mata: bulat, di kiri tombol layar penuh & suara (kanan atas) */
+body.mobile-controls-active #hud.hud-overlay .hud-toggle-btn {
+  top: var(--hud-top);
+  bottom: auto;
+  right: calc(var(--hud-right) + 84px);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+}
+body.mobile-controls-active #hud.hud-overlay .hud-toggle-btn svg { width: 17px; height: 17px; }
+body.mobile-controls-active #hud.hud-overlay .hud-toggle-label { display: none; }
+body.mobile-controls-active.minimal-ui #hud.hud-overlay .vitals-panel { width: 140px !important; padding: 4px 6px !important; }
+body.mobile-controls-active.minimal-ui #hud.hud-overlay .hp-bar-wrap { height: 12px !important; }
+
+/* Lencana upgrade: kecil, di tengah bawah, di antara joystick dan tombol */
+body.mobile-controls-active #hud.hud-overlay .hud-mutation-badge {
+  bottom: var(--hud-bottom) !important;
+  padding: 4px 12px 4px 4px !important;
+  gap: 6px !important;
+  border-width: 2px !important;
+  box-shadow: 0 3px 0 #0f8f63, 0 6px 14px rgba(15, 143, 99, 0.35) !important;
+  max-width: 34vw !important;
+}
+body.mobile-controls-active #hud.hud-overlay .mutation-badge-beacon { width: 26px !important; height: 26px !important; }
+body.mobile-controls-active #hud.hud-overlay .mutation-badge-beacon svg { width: 15px !important; height: 15px !important; }
+body.mobile-controls-active #hud.hud-overlay .mutation-badge-title { font-size: 11px !important; white-space: nowrap !important; }
+body.mobile-controls-active #hud.hud-overlay .mutation-badge-sub { font-size: 0 !important; margin: 0 !important; }
+body.mobile-controls-active #hud.hud-overlay .mutation-badge-sub kbd { display: none !important; }
+body.mobile-controls-active #hud.hud-overlay .mutation-badge-count { font-size: 10px !important; position: absolute !important; top: -6px !important; left: 22px !important; }
+
+/* Vitamin aktif: di bawah skor, kanan atas */
+body.mobile-controls-active #hud.hud-overlay .buffs-dock {
+  top: calc(var(--hud-top) + 76px) !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: var(--hud-right) !important;
+  transform: none !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: 4px !important;
+  max-width: 40vw !important;
+}
+body.mobile-controls-active #hud.hud-overlay .buff-item { font-size: 9.5px !important; padding: 1px 7px !important; border-width: 1.5px !important; }
+
+/* Pesan komandan: kecil di kiri, di bawah kartu sel */
+body.mobile-controls-active #hud.hud-overlay .hud-commander-comms {
+  top: calc(var(--hud-top) + 84px) !important;
+  width: min(280px, 42vw) !important;
+  padding: 6px 8px !important;
+  gap: 6px !important;
+}
+body.mobile-controls-active #hud.hud-overlay .comms-avatar { width: 30px !important; height: 30px !important; min-width: 30px !important; }
+body.mobile-controls-active #hud.hud-overlay .comms-avatar svg { width: 20px !important; height: 20px !important; }
+body.mobile-controls-active #hud.hud-overlay .comms-title { font-size: 9px !important; }
+body.mobile-controls-active #hud.hud-overlay .comms-text { font-size: 10.5px !important; line-height: 1.3 !important; }
+
+/* Banner di tengah, di bawah pita atas */
+body.mobile-controls-active #hud.hud-overlay :is(.hud-swarm-banner, .hud-emergency-banner) {
+  top: calc(var(--hud-top) + 96px) !important;
+  transform: translateX(-50%) scale(0.78) !important;
+  transform-origin: top center !important;
+  max-width: 60vw !important;
+}
+body.mobile-controls-active #hud.hud-overlay .hud-combo-banner { top: 34% !important; transform: translateX(-50%) scale(0.75) !important; }
+body.mobile-controls-active #hud.hud-overlay .hud-combo-banner.hidden { transform: translateX(-50%) scale(0.5) !important; }
+
+/* ==========================================================================
+   KONTROL SENTUH — senada dengan HUD baru
+   ========================================================================== */
+body.mobile-controls-active #mobile-controls .joystick-zone {
+  left: max(20px, env(safe-area-inset-left)) !important;
+  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+}
+body.mobile-controls-active #mobile-controls .joystick-base {
+  background: radial-gradient(circle, rgba(24, 46, 92, 0.35), rgba(24, 46, 92, 0.6)) !important;
+  border: 3px solid rgba(143, 216, 255, 0.85) !important;
+  box-shadow: 0 4px 0 rgba(11, 26, 56, 0.6), inset 0 0 0 6px rgba(255, 255, 255, 0.08) !important;
+}
+body.mobile-controls-active #mobile-controls .joystick-knob {
+  background: linear-gradient(180deg, #7fd0ff, #2f8fff) !important;
+  border: 3px solid #fff !important;
+  box-shadow: 0 4px 0 #1667d6, 0 6px 12px rgba(11, 26, 56, 0.4) !important;
+}
+body.mobile-controls-active #mobile-controls .touch-actions-cluster {
+  right: max(20px, env(safe-area-inset-right)) !important;
+  bottom: max(16px, env(safe-area-inset-bottom)) !important;
+}
+body.mobile-controls-active #mobile-controls .touch-action-btn {
+  border: 3px solid #fff !important;
+  color: #fff !important;
+  overflow: hidden !important;
+}
+body.mobile-controls-active #mobile-controls .touch-action-btn.fire {
+  background: linear-gradient(180deg, #4fe6b0, #1fbf87) !important;
+  box-shadow: 0 5px 0 #0f8f63, 0 10px 18px rgba(11, 26, 56, 0.35) !important;
+}
+body.mobile-controls-active #mobile-controls .touch-action-btn.dash {
+  background: linear-gradient(180deg, #6cc3ff, #2f8fff) !important;
+  box-shadow: 0 4px 0 #1667d6, 0 8px 14px rgba(11, 26, 56, 0.35) !important;
+}
+body.mobile-controls-active #mobile-controls .touch-action-btn.ult {
+  background: linear-gradient(180deg, #ff8ab0, #ff5d8f) !important;
+  box-shadow: 0 4px 0 #d8336a, 0 8px 14px rgba(11, 26, 56, 0.35) !important;
+}
+body.mobile-controls-active #mobile-controls .touch-action-btn:is(:active, .pressed, .active) { transform: translateY(3px) scale(0.96) !important; }
+body.mobile-controls-active #mobile-controls .touch-action-btn svg { color: #fff !important; }
+body.mobile-controls-active #mobile-controls .touch-btn-label {
+  font-family: 'Fredoka', 'Nunito', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 9.5px !important;
+  letter-spacing: 0.4px !important;
+  color: #fff !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3) !important;
+}
+body.mobile-controls-active #mobile-controls .touch-fire-ring { border-color: rgba(255, 255, 255, 0.6) !important; }
+body.mobile-controls-active #mobile-controls .touch-cd-overlay { background: rgba(6, 14, 32, 0.6) !important; }
+
+/* HP pendek sekali (tinggi <= 380px): perkecil tombol sentuh supaya tidak naik ke tengah */
+@media (max-height: 380px) {
+  body.mobile-controls-active #mobile-controls .joystick-zone { width: 120px !important; height: 120px !important; }
+  body.mobile-controls-active #mobile-controls .joystick-base { width: 104px !important; height: 104px !important; }
+  body.mobile-controls-active #mobile-controls .joystick-knob { width: 44px !important; height: 44px !important; }
+  body.mobile-controls-active #mobile-controls .touch-action-btn.fire { width: 66px !important; height: 66px !important; }
+  body.mobile-controls-active #mobile-controls .touch-action-btn:is(.dash, .ult) { width: 50px !important; height: 50px !important; }
+  body.mobile-controls-active #mobile-controls .touch-action-btn.ult { margin-bottom: 58px !important; }
+  body.mobile-controls-active #mobile-controls .touch-action-btn.dash { margin-bottom: 18px !important; }
+}
+
+/* ==========================================================================
+   TEMA PIXEL — HUD disamakan dengan home page & menu pilih
+   (garis tepi gelap bersudut takik, bayangan keras, huruf Jersey 10,
+   bar berpetak). Diletakkan paling akhir & diawali "body" supaya menang.
+   ========================================================================== */
+body #hud.hud-overlay {
+  --px-ink: #1b1f3b;
+  --px-navy: rgba(32, 63, 114, 0.94);
+  --px-hi: #6fb6ff;
+  --px-mid: #2d5596;
+  --px-f: 'Jersey 10', 'Fredoka', monospace;
+  font-family: var(--px-f) !important;
+}
+/* Panel: kotak biru tua, garis tepi tinta dengan sudut kosong 1 pixel */
+body #hud.hud-overlay :is(.hud-panel, .hud-onboarding-card, .hud-commander-comms) {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 12px, rgba(255, 255, 255, 0.025) 12px 24px),
+    var(--px-navy) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow:
+    inset 0 0 0 3px var(--px-hi),
+    inset 0 0 0 5px var(--px-mid),
+    0 -3px 0 0 var(--px-ink), 0 3px 0 0 var(--px-ink), -3px 0 0 0 var(--px-ink), 3px 0 0 0 var(--px-ink),
+    0 8px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+body #hud.hud-overlay .hud-panel.organ-panel { transform: translateX(-50%) !important; }
+body #hud.hud-overlay :where(.hud-panel, .hud-onboarding-card, .skill-slot, .hud-commander-comms) :where(span, div, p, li, strong, label, small) {
+  font-family: var(--px-f) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.4px;
+}
+body #hud.hud-overlay :is(.cell-name, .organ-name) {
+  font-family: var(--px-f) !important;
+  font-weight: 400 !important;
+  font-size: 24px !important;
+  letter-spacing: 0.6px !important;
+  text-shadow: 2px 2px 0 var(--px-ink) !important;
+}
+body #hud.hud-overlay .cell-lvl-badge,
+body #hud.hud-overlay :is(.wave-label, .pathogen-count, .buff-item, .impending-victory-badge, .bio-sensor-pill) {
+  font-family: var(--px-f) !important;
+  font-weight: 400 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--px-ink), inset 0 -3px 0 rgba(0, 0, 0, 0.22) !important;
+}
+body #hud.hud-overlay .cell-lvl-badge { font-size: 17px !important; padding: 0 8px 2px !important; }
+body #hud.hud-overlay :is(.wave-label, .pathogen-count) { font-size: 18px !important; padding: 1px 10px 3px !important; margin: 2px; }
+body #hud.hud-overlay .pathogen-count { background: #f2507f !important; }
+body #hud.hud-overlay .bio-sensor-pill { font-size: 15px !important; padding: 0 8px 2px !important; margin: 2px; }
+body #hud.hud-overlay .bio-sensor-pill.virus { background: #7a2147 !important; }
+body #hud.hud-overlay .bio-sensor-pill.bacteria { background: #44307f !important; }
+body #hud.hud-overlay .buff-item { font-size: 16px !important; color: var(--px-ink) !important; margin: 2px; }
+
+/* Avatar & ikon kotak */
+body #hud.hud-overlay #hud-avatar {
+  border: none !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #bfe6ff 0 50%, #9fd3fb 50% 100%) !important;
+  box-shadow: 0 0 0 3px var(--px-ink), inset 0 0 0 2px #fff !important;
+  image-rendering: pixelated;
+}
+body #hud.hud-overlay #hud-avatar :is(img, canvas) { image-rendering: pixelated; }
+body #hud.hud-overlay :is(.organ-icon, .stat-icon) { border-radius: 0 !important; box-shadow: 0 0 0 2px var(--px-ink), inset 0 -3px 0 rgba(0, 0, 0, 0.22) !important; }
+
+/* Bar: kotak bergaris tinta, isi berpetak */
+body #hud.hud-overlay :is(.bar-container, .cytokine-exp-container, .clearance-bar-track) {
+  border: none !important;
+  border-radius: 0 !important;
+  background: #0c1b3a !important;
+  box-shadow: 0 0 0 2px var(--px-ink), inset 0 2px 0 rgba(0, 0, 0, 0.35) !important;
+}
+body #hud.hud-overlay :is(.bar-fill, .exp-bar-fill, .clearance-bar-fill) {
+  border-radius: 0 !important;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22), inset 0 3px 0 rgba(255, 255, 255, 0.35) !important;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, rgba(0, 0, 0, 0.78) 10px 12px);
+          mask: repeating-linear-gradient(90deg, #000 0 10px, rgba(0, 0, 0, 0.78) 10px 12px);
+}
+body #hud.hud-overlay .hp-fill { background: #f2507f !important; }
+body #hud.hud-overlay .atp-fill { background: #ffb020 !important; }
+body #hud.hud-overlay .organ-integrity-fill { background: #2fbf72 !important; }
+body #hud.hud-overlay .organ-integrity-fill.warning { background: #ff9f1c !important; }
+body #hud.hud-overlay .organ-integrity-fill.danger { background: #ff3d6e !important; }
+body #hud.hud-overlay .exp-bar-fill { background: #6f8bff !important; }
+body #hud.hud-overlay .clearance-bar-fill { background: #7fe07a !important; }
+body #hud.hud-overlay :is(.bar-label, .exp-text) {
+  font-family: var(--px-f) !important;
+  font-weight: 400 !important;
+  font-size: 15px !important;
+  letter-spacing: 0.6px !important;
+  text-shadow: 1px 1px 0 var(--px-ink), -1px 1px 0 var(--px-ink), 1px -1px 0 var(--px-ink), -1px -1px 0 var(--px-ink) !important;
+}
+body #hud.hud-overlay .atp-bar-wrap .bar-label { font-size: 13px !important; }
+body #hud.hud-overlay .exp-text { font-size: 12px !important; }
+
+/* Kotak dalam panel */
+body #hud.hud-overlay :is(.mission-clearance-wrap, .stat-pill, .telemetry-box) {
+  border: none !important;
+  border-radius: 0 !important;
+  background: rgba(12, 27, 58, 0.7) !important;
+  box-shadow: 0 0 0 2px var(--px-ink) !important;
+}
+body #hud.hud-overlay .clearance-meta-row,
+body #hud.hud-overlay .clearance-label { font-size: 16px !important; letter-spacing: 1px !important; }
+body #hud.hud-overlay .clearance-percent { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 18px !important; color: #7fe07a !important; }
+body #hud.hud-overlay .stat-val { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 26px !important; text-shadow: 2px 2px 0 var(--px-ink) !important; }
+body #hud.hud-overlay .stat-lbl { font-size: 14px !important; line-height: 1 !important; }
+body #hud.hud-overlay .telemetry-line { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 16px !important; line-height: 1.15 !important; }
+
+/* Tombol skill: kotak pixel 3 warna seperti tombol di menu */
+body #hud.hud-overlay .skill-slot {
+  border: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background:
+    linear-gradient(180deg, var(--slot-color) 0 4px, transparent 4px),
+    var(--px-navy) !important;
+  box-shadow:
+    inset 0 -4px 0 rgba(0, 0, 0, 0.3),
+    0 -3px 0 0 var(--px-ink), 0 3px 0 0 var(--px-ink), -3px 0 0 0 var(--px-ink), 3px 0 0 0 var(--px-ink),
+    0 7px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+body #hud.hud-overlay .skill-icon { border-radius: 0 !important; box-shadow: 0 0 0 2px var(--px-ink), inset 0 -4px 0 rgba(0, 0, 0, 0.25), inset 0 3px 0 rgba(255, 255, 255, 0.3) !important; }
+body #hud.hud-overlay .skill-key { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 14px !important; border-radius: 0 !important; box-shadow: 0 0 0 2px var(--px-ink) !important; padding: 0 6px !important; }
+body #hud.hud-overlay .skill-title { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 19px !important; }
+
+/* Lencana upgrade */
+body #hud.hud-overlay .hud-mutation-badge {
+  border: none !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #b4f5c9 0 4px, #4fd68a 4px 50%, #2fbf72 50% calc(100% - 5px), #1d8f53 calc(100% - 5px)) !important;
+  box-shadow:
+    0 -3px 0 0 var(--px-ink), 0 3px 0 0 var(--px-ink), -3px 0 0 0 var(--px-ink), 3px 0 0 0 var(--px-ink),
+    0 8px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+body #hud.hud-overlay .mutation-badge-beacon { border-radius: 0 !important; box-shadow: 0 0 0 2px var(--px-ink) !important; }
+body #hud.hud-overlay .mutation-pulse-ring { border-radius: 0 !important; }
+body #hud.hud-overlay .mutation-badge-title { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 21px !important; text-shadow: 2px 2px 0 #1d6b40 !important; }
+body #hud.hud-overlay .mutation-badge-sub { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 16px !important; }
+body #hud.hud-overlay .mutation-badge-count { border-radius: 0 !important; box-shadow: 0 0 0 2px var(--px-ink) !important; font-family: var(--px-f) !important; }
+
+/* Cara bermain & pesan */
+body #hud.hud-overlay .onboarding-head { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 19px !important; color: #ffd36b !important; text-shadow: 2px 2px 0 var(--px-ink) !important; border-bottom: 2px dashed rgba(255, 255, 255, 0.2) !important; }
+body #hud.hud-overlay .onboarding-step { font-size: 17px !important; }
+body #hud.hud-overlay .comms-title { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 15px !important; color: #ffd36b !important; }
+body #hud.hud-overlay .comms-text { font-family: var(--px-f) !important; font-weight: 400 !important; font-size: 17px !important; line-height: 1.15 !important; }
+body #hud.hud-overlay kbd {
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--px-ink), inset 0 -2px 0 #c8d8ee !important;
+  font-family: var(--px-f) !important;
+  font-weight: 400 !important;
+  font-size: 14px !important;
+  line-height: 1.3 !important;
+  margin: 0 3px !important;
+}
+
+/* Tombol HUD (mata) & tombol layar penuh / suara */
+body #hud.hud-overlay .hud-toggle-btn,
+body:has(#hud:not(.hidden)) .floating-controls-dock .btn-floating-ctrl {
+  border: none !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #4a7fc9 0 3px, #2d5596 3px calc(100% - 4px), #1d3c70 calc(100% - 4px)) !important;
+  box-shadow: 0 -3px 0 0 var(--px-ink, #1b1f3b), 0 3px 0 0 var(--px-ink, #1b1f3b), -3px 0 0 0 var(--px-ink, #1b1f3b), 3px 0 0 0 var(--px-ink, #1b1f3b), 0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+  transition: transform 0.1s steps(2) !important;
+}
+body #hud.hud-overlay .hud-toggle-btn { font-family: var(--px-f); font-weight: 400; font-size: 19px; }
+body #hud.hud-overlay .hud-toggle-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #ffe79a 0 3px, #ffd36b 3px calc(100% - 4px), #d99a22 calc(100% - 4px)) !important;
+  color: var(--px-ink) !important;
+}
+
+/* Kontrol sentuh: garis tepi tinta, bayangan keras */
+body.mobile-controls-active #mobile-controls .joystick-base { border: 3px solid var(--px-ink, #1b1f3b) !important; box-shadow: inset 0 0 0 3px rgba(143, 216, 255, 0.85), 0 4px 0 rgba(8, 14, 40, 0.5) !important; }
+body.mobile-controls-active #mobile-controls .joystick-knob { border: 3px solid #1b1f3b !important; box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.45), 0 4px 0 rgba(8, 14, 40, 0.5) !important; }
+body.mobile-controls-active #mobile-controls .touch-action-btn { border: 3px solid #1b1f3b !important; }
+body.mobile-controls-active #mobile-controls .touch-btn-label { font-family: 'Jersey 10', monospace !important; font-weight: 400 !important; font-size: 13px !important; text-shadow: 1px 1px 0 #1b1f3b !important; }
+
+/* ==========================================================================
+   HUD DI HP — panel organ dibuat jauh lebih kecil supaya tidak menutupi arena.
+   Berlaku untuk mode mobile DAN untuk layar sentuh/layar pendek apa pun
+   (kadang HP memakai mode desktop sehingga class mobile tidak aktif).
+   Isinya tinggal: nama organ + bar kesehatan, lalu satu baris gelombang & kuman.
+   ========================================================================== */
+body.mobile-controls-active #hud.hud-overlay .organ-panel { width: clamp(170px, 26vw, 240px) !important; padding: 5px 8px 6px !important; gap: 3px !important; }
+body.mobile-controls-active #hud.hud-overlay :is(.mission-clearance-wrap, .hud-bio-sensor) { display: none !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-icon { display: none !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-name { font-size: 16px !important; text-shadow: 1px 1px 0 #1b1f3b !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-integrity-wrap { height: 12px !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-integrity-wrap .bar-label { font-size: 0 !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-integrity-wrap .bar-label span { font-size: 12px !important; }
+body.mobile-controls-active #hud.hud-overlay :is(.wave-label, .pathogen-count) { font-size: 13px !important; padding: 0 6px 1px !important; }
+body.mobile-controls-active #hud.hud-overlay :is(.hud-panel, .hud-commander-comms) {
+  box-shadow:
+    inset 0 0 0 2px var(--px-hi),
+    0 -2px 0 0 var(--px-ink), 0 2px 0 0 var(--px-ink), -2px 0 0 0 var(--px-ink), 2px 0 0 0 var(--px-ink),
+    0 5px 0 0 rgba(8, 14, 40, 0.4) !important;
+}
+body.mobile-controls-active #hud.hud-overlay .cell-name { font-size: 16px !important; text-shadow: 1px 1px 0 #1b1f3b !important; }
+body.mobile-controls-active #hud.hud-overlay .cell-lvl-badge { font-size: 12px !important; padding: 0 5px 1px !important; }
+body.mobile-controls-active #hud.hud-overlay :is(.bar-label, .atp-bar-wrap .bar-label) { font-size: 11px !important; }
+body.mobile-controls-active #hud.hud-overlay .stat-val { font-size: 17px !important; text-shadow: 1px 1px 0 #1b1f3b !important; }
+body.mobile-controls-active #hud.hud-overlay .mutation-badge-title { font-size: 15px !important; }
+body.mobile-controls-active #hud.hud-overlay .buff-item { font-size: 12px !important; }
+body.mobile-controls-active #hud.hud-overlay .comms-text { font-size: 13px !important; }
+body.mobile-controls-active #hud.hud-overlay .comms-title { font-size: 12px !important; }
+body.mobile-controls-active #hud.hud-overlay .hud-toggle-btn,
+body.mobile-controls-active:has(#hud:not(.hidden)) .floating-controls-dock .btn-floating-ctrl {
+  box-shadow: 0 -2px 0 0 #1b1f3b, 0 2px 0 0 #1b1f3b, -2px 0 0 0 #1b1f3b, 2px 0 0 0 #1b1f3b, 0 4px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+
+/* Layar sentuh / layar pendek tanpa class mobile: organ panel juga diringkas */
+@media (pointer: coarse), (max-height: 520px) {
+  body #hud.hud-overlay .organ-panel { width: clamp(170px, 26vw, 250px) !important; padding: 5px 8px 6px !important; gap: 3px !important; }
+  body #hud.hud-overlay :is(.mission-clearance-wrap, .hud-bio-sensor) { display: none !important; }
+  body #hud.hud-overlay .organ-icon { display: none !important; }
+  body #hud.hud-overlay .organ-name { font-size: 17px !important; }
+  body #hud.hud-overlay .organ-integrity-wrap { height: 13px !important; }
+  body #hud.hud-overlay .organ-integrity-wrap .bar-label { font-size: 0 !important; }
+  body #hud.hud-overlay .organ-integrity-wrap .bar-label span { font-size: 12px !important; }
+  body #hud.hud-overlay :is(.wave-label, .pathogen-count) { font-size: 14px !important; padding: 0 6px 1px !important; }
+}
+/* (urutan penting: harus setelah aturan ukuran bar-label mobile di atas) */
+body.mobile-controls-active #hud.hud-overlay :is(.hud-panel, .hud-commander-comms, .stat-pill, .mission-clearance-wrap) { border-radius: 0 !important; border: none !important; }
+body.mobile-controls-active #hud.hud-overlay .stat-pill { box-shadow: 0 0 0 2px #1b1f3b !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-integrity-wrap .bar-label.bar-label { font-size: 0 !important; }
+body.mobile-controls-active #hud.hud-overlay .organ-integrity-wrap .bar-label.bar-label span { font-size: 12px !important; }
+body.mobile-controls-active #hud.hud-overlay :is(.cytokine-exp-container) { box-shadow: 0 0 0 1px #1b1f3b !important; }

@@ -1,0 +1,1161 @@
+/* ==========================================================================
+   TEMA PIXEL UNTUK ALUR MULAI MAIN
+   Pilih Mode -> Pilih Sel -> Pilih Organ -> Penjelasan Misi
+   Disamakan dengan home page (menu_redesign.css "TEMA PIXEL"):
+   panel biru tua, garis tepi gelap bersudut pixel, bayangan keras,
+   huruf Jersey 10 / Press Start 2P.
+   Overlay diberi class .px-flow di index.html.
+   Awalan ".screen-overlay.px-flow:not(#_):not(#__)" sengaja dipakai supaya
+   spesifisitasnya mengalahkan friendly-theme.css.
+   ========================================================================== */
+
+.screen-overlay.px-flow:not(#_):not(#__) {
+  --u: 4px;                               /* 1 pixel desain */
+  --ink: #1b1f3b;
+  --navy: #203f72;
+  --navy-2: #2d5596;
+  --navy-hi: #6fb6ff;
+  --paper: #f3f7ff;
+  --paper-2: #dfe9fb;
+  --text: #1b1f3b;
+  --text-soft: #3c4a72;
+  --sun: #ffd36b;
+  --f: 'Jersey 10', 'Fredoka', monospace;
+  --f-title: 'Press Start 2P', 'Jersey 10', monospace;
+
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(180deg, rgba(20, 40, 90, 0.55), rgba(15, 25, 60, 0.7)),
+    #4b8fe0 url("../assets/arenas/lungs.png") center / cover no-repeat !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  image-rendering: pixelated;
+}
+/* Pilih Mode muncul di atas home page: biarkan home terlihat, cukup digelapkan */
+#modal-select-gamemode.px-flow:not(#_):not(#__) {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    rgba(14, 24, 58, 0.62) !important;
+}
+
+/* ---------- Bingkai pixel (sudut bertakik tanpa clip-path, jadi isi tidak terpotong) ---------- */
+/* Pola: 4 bayangan bergeser = garis tepi dengan sudut kosong 1 pixel */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 24px, rgba(255, 255, 255, 0.025) 24px 48px),
+    var(--navy) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 0 0 var(--u) var(--navy-hi),
+    inset 0 0 0 calc(var(--u) * 2) var(--navy-2),
+    0 calc(var(--u) * -1) 0 0 var(--ink),
+    0 var(--u) 0 0 var(--ink),
+    calc(var(--u) * -1) 0 0 0 var(--ink),
+    var(--u) 0 0 0 var(--ink),
+    0 calc(var(--u) * 3) 0 0 rgba(8, 14, 40, 0.55) !important;
+  font-family: var(--f) !important;
+  color: #fff !important;
+  scrollbar-color: var(--navy-hi) var(--navy);
+}
+
+/* Panel isi terang (kertas) */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(
+  .gamemode-card-item, .cell-dossier-card, .organ-dossier-panel, .cell-3d-pod-viewport,
+  .scanner-body-viewport, .briefing-col, .briefing-deploy-summary
+) {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 calc(var(--u) * -1) 0 0 var(--paper-2),
+    0 calc(var(--u) * -1) 0 0 var(--ink),
+    0 var(--u) 0 0 var(--ink),
+    calc(var(--u) * -1) 0 0 0 var(--ink),
+    var(--u) 0 0 0 var(--ink),
+    0 calc(var(--u) * 2) 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+/* Panel kotak kecil di dalam kertas */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(
+  .cell-stats-box, .cell-skills-box, .cell-bio-fact, .dossier-subbox, .dossier-funfact,
+  .rule-box, .cell-telemetry-top, .cell-3d-hint, .scanner-body-hint, .briefing-unit-badge, .briefing-organ-badge
+) {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    0 calc(var(--u) * -0.5) 0 0 var(--ink),
+    0 calc(var(--u) * 0.5) 0 0 var(--ink),
+    calc(var(--u) * -0.5) 0 0 0 var(--ink),
+    calc(var(--u) * 0.5) 0 0 0 var(--ink),
+    0 calc(var(--u) * 1.5) 0 0 rgba(27, 31, 59, 0.18) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.cell-bio-fact, .dossier-funfact) { background: #fff4cf !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .rule-box.win-rule { background: #ddf8e8 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .rule-box.lose-rule { background: #ffe4ec !important; }
+
+/* Latar viewport 3D: biru muda dengan grid pixel */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.cell-3d-pod-viewport, .scanner-body-viewport) {
+  background:
+    linear-gradient(rgba(27, 31, 59, 0.07) 2px, transparent 2px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(27, 31, 59, 0.07) 2px, transparent 2px) 0 0 / 16px 16px,
+    linear-gradient(180deg, #bfe6ff 0 50%, #9fd3fb 50% 100%) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.pod-grid-bg, .pod-scan-laser, .scanner-grid-bg, .scanner-radar-line) { display: none !important; }
+
+/* ---------- Teks ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(h1, h2, h3, h4, h5, h6, p, li, span, strong, b, em, label, small, td, th, div, dt, dd) {
+  font-family: var(--f) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.3px !important;
+  text-shadow: none !important;
+}
+/* teks di atas biru tua = putih */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.gamemode-modal-header, .bio-chamber-header, .scanner-header, .briefing-header, .organ-quick-chips-wrap) :is(p, span, div, small) {
+  color: #d6e8ff !important;
+}
+/* teks di atas kertas = tinta gelap */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.gamemode-card-item, .cell-dossier-card, .organ-dossier-panel, .briefing-col, .briefing-deploy-summary, .cell-3d-pod-viewport, .scanner-body-viewport) :is(h3, h4, p, li, span, strong, b, em, div, small, label) {
+  color: var(--text) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.gamemode-card-item, .cell-dossier-card, .organ-dossier-panel, .briefing-col) :is(p, li, .cell-skill-desc, .subbox-desc) {
+  color: var(--text-soft) !important;
+}
+
+/* Judul besar: huruf pixel kuning, bayangan keras */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(h2, #briefing-title) {
+  font-family: var(--f-title) !important;
+  font-size: clamp(16px, 1.7vw, 24px) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 1px !important;
+  color: var(--sun) !important;
+  -webkit-text-fill-color: var(--sun) !important;
+  text-shadow: 3px 3px 0 var(--ink) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.gamemode-modal-header, .bio-chamber-header, .scanner-header, .briefing-header) p {
+  font-size: 22px !important;
+  line-height: 1.15 !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .scanner-header,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .bio-chamber-header { border-bottom: none !important; }
+
+/* Label kecil "LANGKAH 1 DARI 3", "4 SEL TERSEDIA", dll = papan pixel */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.scanner-status-tag, .bio-chamber-id-tag, .scanner-host-id, .gamemode-badge-top, .briefing-tag, .gm-tag, .cell-dossier-badge, .dossier-threat-badge) {
+  background: var(--sun) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 -3px 0 0 #e3a842 !important;
+  padding: 2px 12px 5px !important;
+  margin: 3px;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.scanner-status-tag, .bio-chamber-id-tag, .scanner-host-id, .gamemode-badge-top, .briefing-tag, .gm-tag, .cell-dossier-badge, .dossier-threat-badge),
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.scanner-status-tag, .bio-chamber-id-tag, .scanner-host-id, .gamemode-badge-top, .briefing-tag, .gm-tag, .cell-dossier-badge, .dossier-threat-badge) * {
+  color: var(--ink) !important;
+  font-size: 18px !important;
+  letter-spacing: 1px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .gm-tag.action { background: #ff9dbc !important; box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #e0507f !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .gm-tag.monopoly,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .cell-dossier-badge { background: #a9dcff !important; box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #5aa9e6 !important; }
+/* lampu berkedip jadi kotak pixel */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.pulse-beacon, .telemetry-live-dot, .hint-pulse-dot) {
+  border-radius: 0 !important;
+  width: 10px !important; height: 10px !important;
+  background: #ff4f7e !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  animation: pxBlink 1s steps(1) infinite !important;
+}
+@keyframes pxBlink { 50% { opacity: 0.25; } }
+
+/* Label bagian kecil (STATISTIK BIOLOGIS, KONDISI DI SINI, ...) */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.box-micro-label, .subbox-label, .briefing-col-head, .quick-chips-title, .dossier-scroll-cue, .rule-title) ,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.box-micro-label, .subbox-label, .briefing-col-head, .dossier-scroll-cue, .rule-title) * {
+  font-size: 18px !important;
+  letter-spacing: 1.2px !important;
+  color: #2d5596 !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .quick-chips-title { color: var(--sun) !important; text-shadow: 2px 2px 0 var(--ink) !important; font-size: 20px !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .briefing-col-head.alert,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .briefing-col-head.alert * { color: #c22f60 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .briefing-col-head.highlight,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .briefing-col-head.highlight * { color: #a86a00 !important; }
+
+/* Paragraf panjang tetap enak dibaca */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.cell-dossier-lore, .dossier-lore, .gamemode-card-item p, .subbox-desc, .cell-skill-desc, .cell-bio-fact, .dossier-funfact, .briefing-list li, .rule-box p) {
+  font-size: 21px !important;
+  line-height: 1.15 !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.cell-dossier-title-wrap h3, .dossier-titles h3, .gamemode-card-item h3) {
+  font-family: var(--f-title) !important;
+  font-size: clamp(14px, 1.35vw, 19px) !important;
+  line-height: 1.4 !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.gm-sub, .dossier-subtitle, .subbox-val-title, .stat-metric-name, .stat-metric-val, .cell-skill-tag, .unit-name, .organ-name, .unit-role, .organ-role) {
+  font-size: 20px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .gm-sub { color: #2d5596 !important; }
+
+/* ---------- Kartu mode permainan ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .gamemode-card-item { transition: transform 0.12s steps(2) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .gamemode-card-item:hover { transform: translateY(-4px) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .gamemode-card-item.card-action { background: #fff0f4 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .gamemode-card-item.card-monopoly { background: #eaf6ff !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .gm-icon-box {
+  border: none !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -4px 0 0 #dfe9fb !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content svg { shape-rendering: crispEdges; }
+
+/* ---------- Tombol: kotak pixel 3 lapis seperti tombol MULAI MAIN ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-outline, .btn-secondary, .btn-icon-close, .holo-orbit-btn, [id^="btn-close"]) {
+  --b1: #8fd0ff; --b2: #3d9bf0; --b3: #2f86d8; --b4: #1d5fa8;
+  background: linear-gradient(180deg, var(--b1) 0 4px, var(--b2) 4px 50%, var(--b3) 50% calc(100% - 5px), var(--b4) calc(100% - 5px) 100%) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+    0 8px 0 0 rgba(8, 14, 40, 0.5) !important;
+  font-family: var(--f) !important;
+  font-weight: 400 !important;
+  font-size: 22px !important;
+  letter-spacing: 1px !important;
+  color: #fff !important;
+  text-shadow: 2px 2px 0 rgba(15, 25, 70, 0.55) !important;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-outline, .btn-secondary, .btn-icon-close, .holo-orbit-btn, [id^="btn-close"]) * {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font: inherit !important;
+  text-shadow: inherit !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-outline, .btn-secondary, .btn-icon-close, .holo-orbit-btn, [id^="btn-close"]):hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.07);
+}
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-outline, .btn-secondary, .btn-icon-close, .holo-orbit-btn, [id^="btn-close"]):active {
+  transform: translateY(4px) !important;
+  box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-outline, .btn-secondary, .btn-icon-close, .holo-orbit-btn, [id^="btn-close"]):focus-visible {
+  outline: 3px dashed #fff6b0 !important;
+  outline-offset: 7px !important;
+}
+/* warna per tombol */
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-launch-action-mode) { --b1: #ffc0d3; --b2: #ff7aa3; --b3: #f2507f; --b4: #c22f60; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-deploy-mission, #btn-start-from-briefing, #btn-proceed-to-organ) { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-outline, .btn-secondary, #btn-back-to-main, #btn-back-to-char, #btn-close-gamemode, .holo-orbit-btn) { --b1: #ffffff; --b2: #eef4ff; --b3: #dbe6fa; --b4: #b3c4e6; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-outline, .btn-secondary, #btn-back-to-main, #btn-back-to-char, #btn-close-gamemode, .holo-orbit-btn),
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-outline, .btn-secondary, #btn-back-to-main, #btn-back-to-char, #btn-close-gamemode, .holo-orbit-btn) * {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  text-shadow: none !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-icon-close, [id^="btn-close"]):not(#btn-close-gamemode) { --b1: #ffc0d3; --b2: #ff7aa3; --b3: #f2507f; --b4: #c22f60; width: 40px !important; height: 40px !important; min-width: 40px !important; padding: 0 !important; display: inline-flex !important; align-items: center; justify-content: center; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(.btn-icon-close, [id^="btn-close"]):not(#btn-close-gamemode) svg { width: 18px !important; height: 18px !important; stroke-width: 3.5; }
+.screen-overlay.px-flow:not(#_):not(#__) .holo-orbit-btn { font-size: 17px !important; box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 5px 0 0 rgba(8, 14, 40, 0.35) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .holo-orbit-btn.active { --b1: #ffe79a; --b2: #ffd36b; --b3: #f7bf45; --b4: #d99a22; }
+#organ-select.px-flow:not(#_):not(#__) :is(#btn-prev-subject, #btn-next-subject) { padding: 4px 10px !important; }
+.screen-overlay.px-flow:not(#_):not(#__) button:disabled { filter: grayscale(0.7) brightness(0.9); cursor: not-allowed; }
+
+/* ---------- Pilih Sel: ubin karakter ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .cell-tile-btn {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 -4px 0 0 #dfe9fb,
+    0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+  transition: transform 0.1s steps(2) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .cell-tile-btn:hover { transform: translateY(-3px) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .cell-tile-btn.active {
+  background: #fff4cf !important;
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 0 0 4px var(--sun),
+    0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+  transform: translateY(-3px) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .cell-tile-avatar {
+  border: none !important;
+  border-radius: 0 !important;
+  background: #e8f2ff !important;
+  box-shadow: 0 0 0 3px var(--ink) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .cell-tile-name { font-size: 21px !important; color: var(--ink) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .cell-tile-sub { font-size: 16px !important; color: #7a3fc4 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.cell-tile-avatar, .cell-dossier-title-wrap h3, .dossier-avatar) :is(img, canvas) { image-rendering: pixelated; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .cell-hero-portrait { image-rendering: pixelated; filter: drop-shadow(4px 4px 0 rgba(27, 31, 59, 0.3)); }
+
+/* Bar statistik: kotak-kotak */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .stat-metric-bar {
+  height: 12px !important;
+  border-radius: 0 !important;
+  background: #dfe6f3 !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  overflow: hidden;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .stat-metric-fill {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
+          mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px);
+}
+
+/* ---------- Pilih Organ ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .dossier-avatar {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px var(--ink), 0 5px 0 0 rgba(27, 31, 59, 0.25) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .pathogen-tag {
+  background: #ffe4ec !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  color: #c22f60 !important;
+  font-size: 17px !important;
+  margin: 3px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .pathogen-tag * { color: #c22f60 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .organ-chip-btn {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 -4px 0 0 #dfe9fb,
+    0 6px 0 0 rgba(8, 14, 40, 0.5) !important;
+  transition: transform 0.1s steps(2) !important;
+  margin: 3px;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .organ-chip-btn:hover { transform: translateY(-3px) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .organ-chip-btn.active {
+  background: #fff4cf !important;
+  box-shadow:
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    inset 0 0 0 4px var(--sun),
+    0 6px 0 0 rgba(8, 14, 40, 0.5) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .organ-chip-btn :is(span, div, strong, small) { color: var(--ink) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .organ-chip-btn :is(span, div, strong) { font-size: 19px !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .organ-chip-btn small,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .organ-chip-btn [class*="sub"] { font-size: 16px !important; color: var(--text-soft) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .human-mannequin-svg .hotspot-label {
+  font-family: 'Jersey 10', monospace !important;
+  font-size: 17px !important;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  fill: var(--ink) !important;
+}
+
+/* ---------- Penjelasan misi ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.unit-icon-box, .organ-icon-box) {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px var(--ink) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content kbd {
+  border: none !important;
+  border-radius: 0 !important;
+  background: #ffffff !important;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 -3px 0 #c8d8ee !important;
+  font-family: 'Jersey 10', monospace !important;
+  font-weight: 400 !important;
+  font-size: 17px !important;
+}
+
+/* Scrollbar pixel */
+.screen-overlay.px-flow:not(#_):not(#__) ::-webkit-scrollbar { width: 12px; height: 12px; }
+.screen-overlay.px-flow:not(#_):not(#__) ::-webkit-scrollbar-track { background: var(--paper-2); }
+.screen-overlay.px-flow:not(#_):not(#__) ::-webkit-scrollbar-thumb { background: var(--navy-2); border: 2px solid var(--paper-2); border-radius: 0; }
+
+/* ---------- Layar kecil / HP ---------- */
+@media (max-width: 900px), (max-height: 560px) {
+  .screen-overlay.px-flow:not(#_):not(#__) { --u: 3px; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(h2, #briefing-title) { font-size: 14px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.gamemode-modal-header, .bio-chamber-header, .scanner-header, .briefing-header) p { font-size: 17px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.cell-dossier-lore, .dossier-lore, .gamemode-card-item p, .subbox-desc, .cell-skill-desc, .cell-bio-fact, .dossier-funfact, .briefing-list li, .rule-box p) { font-size: 17px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.cell-dossier-title-wrap h3, .dossier-titles h3, .gamemode-card-item h3) { font-size: 12px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) :is(.btn-primary, .glow-btn, .gm-launch-btn, .btn-outline, .btn-secondary) { font-size: 17px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.scanner-status-tag, .bio-chamber-id-tag, .scanner-host-id, .gamemode-badge-top, .briefing-tag, .gm-tag, .cell-dossier-badge, .dossier-threat-badge),
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.scanner-status-tag, .bio-chamber-id-tag, .scanner-host-id, .gamemode-badge-top, .briefing-tag, .gm-tag, .cell-dossier-badge, .dossier-threat-badge) * { font-size: 14px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .cell-tile-name { font-size: 17px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .cell-tile-sub { font-size: 13px !important; }
+}
+
+/* ---------- Perbaikan: teks papan label harus gelap (kalahkan aturan teks header) ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.gamemode-modal-header, .bio-chamber-header, .scanner-header, .briefing-header, .cell-3d-pod-viewport, .organ-dossier-panel, .cell-dossier-card) :is(.scanner-status-tag, .bio-chamber-id-tag, .scanner-host-id, .gamemode-badge-top, .briefing-tag, .cell-dossier-badge, .dossier-threat-badge, .cell-telemetry-top),
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.gamemode-modal-header, .bio-chamber-header, .scanner-header, .briefing-header, .cell-3d-pod-viewport, .organ-dossier-panel, .cell-dossier-card) :is(.scanner-status-tag, .bio-chamber-id-tag, .scanner-host-id, .gamemode-badge-top, .briefing-tag, .cell-dossier-badge, .dossier-threat-badge, .cell-telemetry-top) * {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .briefing-tag { width: fit-content !important; align-self: flex-start; display: inline-flex !important; align-items: center; gap: 8px; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.scanner-status-tag) { display: inline-flex !important; align-items: center; gap: 8px; }
+
+/* teks kecil di viewport 3D */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.cell-telemetry-top, .cell-3d-hint, .scanner-body-hint, #holo-angle-display, .drag-hint-pill),
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.cell-telemetry-top, .cell-3d-hint, .scanner-body-hint) span {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+}
+
+/* Penjelasan misi: daftar tombol, tips, centang */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .ctrl-item > span { font-size: 19px !important; color: var(--text) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .briefing-tip {
+  background: #fff4cf !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .briefing-tip span,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .briefing-tip strong { font-size: 18px !important; line-height: 1.1 !important; color: var(--text) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .skip-briefing-label span { font-size: 19px !important; color: #d6e8ff !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .skip-briefing-label input { accent-color: var(--sun); width: 18px; height: 18px; border-radius: 0; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .btn-shortcut-hint {
+  background: rgba(0, 0, 0, 0.18) !important;
+  box-shadow: 0 0 0 2px rgba(15, 25, 70, 0.5) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: 15px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .glow-btn::before,
+.screen-overlay.px-flow:not(#_):not(#__) .glow-btn::after { display: none !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.modal-actions, .organ-quick-chips-wrap) { border-top: none !important; }
+
+/* Pilih Mode di layar pendek (HP mendatar): ringkas supaya tombol tidak terpotong */
+@media (max-height: 560px) {
+  #modal-select-gamemode.px-flow:not(#_):not(#__) .modal-content.glass-card { max-height: 94vh !important; overflow-y: auto !important; padding-top: 14px !important; padding-bottom: 14px !important; }
+  #modal-select-gamemode.px-flow:not(#_):not(#__) .modal-content .gm-icon-box { display: none !important; }
+  #modal-select-gamemode.px-flow:not(#_):not(#__) .modal-content .gamemode-card-item { padding: 12px 14px !important; gap: 4px !important; }
+  #modal-select-gamemode.px-flow:not(#_):not(#__) .modal-content.glass-card .gamemode-card-item p { font-size: 15px !important; margin: 2px 0 8px !important; }
+  #modal-select-gamemode.px-flow:not(#_):not(#__) .modal-content.glass-card .gm-sub { font-size: 16px !important; }
+  #modal-select-gamemode.px-flow:not(#_):not(#__) .modal-content.glass-card .gamemode-modal-header { margin-bottom: 8px !important; }
+  #modal-select-gamemode.px-flow:not(#_):not(#__) .gm-back-btn { margin-top: 10px !important; }
+}
+
+/* ==========================================================================
+   MODAL DI DALAM PERMAINAN: Pilih Upgrade, Misi Berhasil, Misi Gagal
+   (overlay diberi class .px-flow .px-ingame)
+   ========================================================================== */
+/* latar: arena tetap terlihat, cukup digelapkan + grid pixel */
+.screen-overlay.px-ingame.px-flow:not(#_):not(#__) {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    rgba(14, 24, 58, 0.66) !important;
+}
+#gameover-modal.px-flow:not(#_):not(#__) {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    rgba(60, 12, 32, 0.66) !important;
+}
+/* teks header di atas biru tua */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.upgrade-header, .debrief-header) :is(p, span, div, small) { color: #d6e8ff !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.upgrade-header, .debrief-header) p { font-size: 22px !important; line-height: 1.15 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.upgrade-header, .debrief-header) { border-bottom: none !important; background: none !important; }
+
+/* label atas: papan kuning (upgrade), merah (gagal), kuning (berhasil) */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.upgrade-tag, .debrief-badge, .medal-tag, .reward-claimable-tag) {
+  width: fit-content !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  background: var(--sun) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #e3a842 !important;
+  padding: 2px 12px 5px !important;
+  margin: 3px 3px 8px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.upgrade-header, .debrief-header, .victory-content-body) :is(.upgrade-tag, .debrief-badge, .medal-tag, .reward-claimable-tag),
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.upgrade-header, .debrief-header, .victory-content-body) :is(.upgrade-tag, .debrief-badge, .medal-tag, .reward-claimable-tag) * {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  font-size: 18px !important;
+  letter-spacing: 1px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .debrief-badge.alert-badge { background: #ff9dbc !important; box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #e0507f !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-pending-badge {
+  background: #b4f5c9 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  padding: 0 8px 2px !important;
+  margin-left: 6px;
+}
+#gameover-modal.px-flow:not(#_):not(#__) .modal-content.glass-card h2 { color: #ff9dbc !important; -webkit-text-fill-color: #ff9dbc !important; }
+
+/* ---------- Kartu upgrade ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-choices-grid {
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 6px !important;
+  gap: 18px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-card {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 5px 0 0 #a9dcff,
+    inset 0 -5px 0 0 var(--paper-2),
+    0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+    0 9px 0 0 rgba(8, 14, 40, 0.5) !important;
+  transition: transform 0.1s steps(2) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-card:hover {
+  transform: translateY(-5px) !important;
+  background: #fff4cf !important;
+  box-shadow:
+    inset 0 0 0 4px var(--sun),
+    0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+    0 13px 0 0 rgba(8, 14, 40, 0.5) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-card:active { transform: translateY(3px) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-card-key {
+  background: var(--navy) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  color: var(--sun) !important;
+  font-size: 17px !important;
+  padding: 0 8px 2px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-icon {
+  display: grid !important;
+  place-items: center;
+  width: 48px !important;
+  height: 48px !important;
+  margin: 4px auto 6px !important;
+  background: #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 -4px 0 #dfe9fb !important;
+  color: #2d5596 !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-icon svg { width: 26px !important; height: 26px !important; stroke-width: 2.4; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-title {
+  font-family: var(--f-title) !important;
+  font-size: clamp(12px, 1.05vw, 15px) !important;
+  line-height: 1.45 !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-effect {
+  font-size: 21px !important;
+  line-height: 1.1 !important;
+  color: #1d8f53 !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-bio-lore {
+  font-size: 17px !important;
+  line-height: 1.1 !important;
+  color: var(--text-soft) !important;
+  border-top: 2px dashed #c3d3ee !important;
+  padding-top: 8px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-modal-footer,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-defer-hint { font-size: 19px !important; color: #d6e8ff !important; border-top: none !important; background: none !important; }
+
+/* ---------- Misi berhasil / gagal ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.medical-fun-fact-box, .victory-honor-section, .victory-rewards-container, .debrief-stat-box, .reward-item-card, .honor-medal-box) {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 -4px 0 0 var(--paper-2),
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.medical-fun-fact-box) { background: #fff4cf !important; margin: 6px 4px 14px !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .reward-item-card.highlight { background: #ddf8e8 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .victory-honor-section .honor-medal-box { box-shadow: 0 0 0 2px var(--ink) !important; background: #fff !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .honor-grade-box {
+  border: none !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #ffe79a 0 4px, #ffd36b 4px calc(100% - 5px), #d99a22 calc(100% - 5px)) !important;
+  box-shadow: 0 0 0 3px var(--ink), 0 6px 0 0 rgba(8, 14, 40, 0.35) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.medical-fun-fact-box, .victory-content-body) :is(div, span, p, h4, strong) { color: var(--text) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .fact-title,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .fact-title *,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .rewards-section-title > span:first-child,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .rewards-section-title > span:first-child * { font-size: 19px !important; letter-spacing: 1.2px !important; color: #a86a00 !important; }
+#gameover-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .fact-title,
+#gameover-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .fact-title * { color: #c22f60 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.fact-content, .medal-desc, .reward-sub, .debrief-lbl) { font-size: 20px !important; line-height: 1.15 !important; color: var(--text-soft) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.debrief-val, .grade-letter) { font-family: var(--f-title) !important; color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .debrief-val { font-size: 18px !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .debrief-val.highlight-green { color: #1d8f53 !important; -webkit-text-fill-color: #1d8f53 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .debrief-val.highlight-cyan { color: #1d5fa8 !important; -webkit-text-fill-color: #1d5fa8 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.medal-name, .reward-qty, .grade-title) { font-size: 21px !important; color: var(--ink) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content :is(.reward-icon, .medal-icon-wrap) { border-radius: 0 !important; border: none !important; box-shadow: 0 0 0 2px var(--ink) !important; background: #fff !important; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-retry) { --b1: #ffc0d3; --b2: #ff7aa3; --b3: #f2507f; --b4: #c22f60; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-victory-home) { --b1: #ffe79a; --b2: #ffd36b; --b3: #f7bf45; --b4: #d99a22; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-victory-home),
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-victory-home) * { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; text-shadow: none !important; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-victory-retry, #btn-gameover-home) { --b1: #ffffff; --b2: #eef4ff; --b3: #dbe6fa; --b4: #b3c4e6; }
+
+@media (max-width: 900px), (max-height: 560px) {
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.upgrade-header, .debrief-header) p { font-size: 16px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-effect { font-size: 16px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-bio-lore { font-size: 14px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-title { font-size: 11px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-icon { width: 34px !important; height: 34px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content .upgrade-icon svg { width: 18px !important; height: 18px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.fact-content, .medal-desc, .reward-sub, .debrief-lbl) { font-size: 15px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.upgrade-header, .debrief-header, .victory-content-body) :is(.upgrade-tag, .debrief-badge, .medal-tag, .reward-claimable-tag),
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card :is(.upgrade-header, .debrief-header, .victory-content-body) :is(.upgrade-tag, .debrief-badge, .medal-tag, .reward-claimable-tag) * { font-size: 14px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-defer-hint { font-size: 15px !important; }
+}
+
+/* ==========================================================================
+   PANDUAN, PENGATURAN, VIDEO BELAJAR
+   ========================================================================== */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .modal-header :is(p, span, div, small) { color: #d6e8ff !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .modal-header p { font-size: 22px !important; line-height: 1.15 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .modal-header { border-bottom: none !important; background: none !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .modal-header :is(.modal-subtitle-tag, .edu-badge, [class*="badge"]),
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .modal-header :is(.modal-subtitle-tag) * {
+  width: fit-content !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  background: var(--sun) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #e3a842 !important;
+  padding: 2px 12px 5px !important;
+  margin: 3px 3px 8px !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  font-size: 18px !important;
+  letter-spacing: 1px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .modal-header .modal-subtitle-tag * { box-shadow: none !important; padding: 0 !important; margin: 0 !important; background: none !important; }
+
+/* Panduan: dua kolom kertas */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .guide-col {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 -4px 0 0 var(--paper-2),
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    0 7px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .guide-col :is(h3, h3 *) {
+  font-family: var(--f) !important;
+  font-size: 22px !important;
+  color: #2d5596 !important;
+  -webkit-text-fill-color: #2d5596 !important;
+  border-bottom: 2px dashed #c3d3ee !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .guide-list li { font-size: 20px !important; line-height: 1.2 !important; color: var(--text-soft) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .guide-list strong { color: var(--ink) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .guide-list kbd { font-size: 16px !important; padding: 0 6px !important; margin: 0 4px 0 2px !important; color: var(--ink) !important; }
+
+/* Pengaturan: tiap baris jadi papan kertas */
+#settings-modal.px-flow:not(#_):not(#__) .settings-card > div[style*="flex-direction: column"] > div {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 -3px 0 0 var(--paper-2),
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    0 6px 0 0 rgba(8, 14, 40, 0.4) !important;
+  padding: 8px 14px !important;
+}
+#settings-modal.px-flow:not(#_):not(#__) .settings-card > div[style*="flex-direction: column"] { gap: 14px !important; }
+#settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card > div[style*="flex-direction: column"] :is(span, div) { color: var(--ink) !important; font-size: 21px !important; }
+#settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card > div[style*="flex-direction: column"] small { color: var(--text-soft) !important; font-size: 16px !important; }
+#settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card > div[style*="flex-direction: column"] > div > span[style*="color"] { color: #1d8f53 !important; }
+#settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card > div[style*="flex-direction: column"] button :is(span, div),
+#settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card > div[style*="flex-direction: column"] button { font-size: 19px !important; }
+#settings-modal.px-flow:not(#_):not(#__) input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px !important;
+  background: repeating-linear-gradient(90deg, #3d9bf0 0 8px, #2f86d8 8px 10px) !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  border-radius: 0 !important;
+}
+#settings-modal.px-flow:not(#_):not(#__) input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px; height: 24px;
+  background: var(--sun);
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 -4px 0 #d99a22;
+  cursor: pointer;
+}
+#settings-modal.px-flow:not(#_):not(#__) input[type="range"]::-moz-range-thumb {
+  width: 16px; height: 24px; background: var(--sun); border: 3px solid var(--ink); border-radius: 0;
+}
+#settings-modal.px-flow:not(#_):not(#__) #btn-ok-settings { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+
+/* Video belajar */
+#teaser-modal.px-flow:not(#_):not(#__) .edu-video-container {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 4px var(--ink), 0 8px 0 4px rgba(8, 14, 40, 0.45) !important;
+  overflow: hidden;
+}
+#teaser-modal.px-flow:not(#_):not(#__) .edu-video-container canvas { border-radius: 0 !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .edu-chapter-tag-pill,
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .edu-chapter-tag-pill * {
+  background: rgba(27, 31, 59, 0.85) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--sun) !important;
+  color: var(--sun) !important;
+  font-size: 17px !important;
+}
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .edu-chapter-tag-pill * { box-shadow: none !important; background: none !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .edu-subtitle-box {
+  background: rgba(243, 247, 255, 0.95) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 0 0 3px var(--ink), 0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .edu-subtitle-box :is(p, span) { color: var(--ink) !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .edu-subtitle-text { font-size: 22px !important; line-height: 1.15 !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .edu-speaker-name { color: #c22f60 !important; font-size: 18px !important; letter-spacing: 1px !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .host-avatar-card { border-radius: 0 !important; border: none !important; box-shadow: 0 0 0 3px var(--ink) !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .host-avatar-card canvas { border-radius: 0 !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .edu-time-display { color: #d6e8ff !important; font-size: 18px !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .edu-progress-track {
+  height: 12px !important;
+  border-radius: 0 !important;
+  background: #0c1b3a !important;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 1px #4a7fc9 !important;
+}
+#teaser-modal.px-flow:not(#_):not(#__) .edu-progress-bar {
+  border-radius: 0 !important;
+  background: var(--sun) !important;
+  box-shadow: none !important;
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, rgba(0, 0, 0, 0.75) 8px 10px);
+          mask: repeating-linear-gradient(90deg, #000 0 8px, rgba(0, 0, 0, 0.75) 8px 10px);
+}
+#teaser-modal.px-flow:not(#_):not(#__) .ch-marker { border-radius: 0 !important; background: #fff !important; box-shadow: 0 0 0 1px var(--ink) !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .edu-ctrl-btn { width: 44px !important; height: 44px !important; padding: 0 !important; display: inline-flex !important; align-items: center; justify-content: center; margin: 0 4px; }
+#teaser-modal.px-flow:not(#_):not(#__) #btn-play-from-teaser { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+
+/* ==========================================================================
+   ENSIKLOPEDIA (bio-terminal) — dibangun tanpa .modal-content, jadi diatur sendiri
+   ========================================================================== */
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 24px, rgba(255, 255, 255, 0.025) 24px 48px),
+    var(--navy) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 0 0 var(--u) var(--navy-hi),
+    inset 0 0 0 calc(var(--u) * 2) var(--navy-2),
+    0 calc(var(--u) * -1) 0 0 var(--ink), 0 var(--u) 0 0 var(--ink), calc(var(--u) * -1) 0 0 0 var(--ink), var(--u) 0 0 0 var(--ink),
+    0 calc(var(--u) * 3) 0 0 rgba(8, 14, 40, 0.55) !important;
+  font-family: var(--f) !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper :is(h1, h2, h3, h4, p, li, span, strong, div, small, button) {
+  font-family: var(--f) !important;
+  font-weight: 400 !important;
+  text-shadow: none !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper :is(.bio-terminal-header, .bio-terminal-dock) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .bio-terminal-dock { border-top: 3px dashed rgba(111, 182, 255, 0.35) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .bio-terminal-header { border-bottom: 3px dashed rgba(111, 182, 255, 0.35) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .terminal-title {
+  font-family: var(--f-title) !important;
+  font-size: clamp(13px, 1.25vw, 19px) !important;
+  line-height: 1.4 !important;
+  color: var(--sun) !important;
+  -webkit-text-fill-color: var(--sun) !important;
+  text-shadow: 3px 3px 0 var(--ink) !important;
+  background: none !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper :is(.terminal-badge, .terminal-badge *, .dock-tag, .dock-counter) { color: #d6e8ff !important; font-size: 18px !important; letter-spacing: 1.2px !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper :is(.pulse-beacon-cyan, .pulse-beacon-emerald) {
+  border-radius: 0 !important; width: 10px !important; height: 10px !important; background: #4fd68a !important;
+  box-shadow: 0 0 0 2px var(--ink) !important; animation: pxBlink 1s steps(1) infinite !important;
+}
+
+/* tombol filter kategori */
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn {
+  --b1: #ffffff; --b2: #eef4ff; --b3: #dbe6fa; --b4: #b3c4e6;
+  background: linear-gradient(180deg, var(--b1) 0 3px, var(--b2) 3px 50%, var(--b3) 50% calc(100% - 4px), var(--b4) calc(100% - 4px) 100%) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+  color: var(--ink) !important;
+  font-size: 18px !important;
+  letter-spacing: 0.8px !important;
+  margin: 3px 4px;
+  transition: transform 0.1s steps(2) !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn * { color: var(--ink) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn:hover { transform: translateY(-2px) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn.active { --b1: #ffe79a; --b2: #ffd36b; --b3: #f7bf45; --b4: #d99a22; }
+
+/* tabung spesimen (kiri) */
+#immunopedia-modal.px-flow:not(#_):not(#__) .pod-glass-chamber {
+  background:
+    linear-gradient(rgba(27, 31, 59, 0.07) 2px, transparent 2px) 0 0 / 16px 16px,
+    linear-gradient(90deg, rgba(27, 31, 59, 0.07) 2px, transparent 2px) 0 0 / 16px 16px,
+    linear-gradient(180deg, #bfe6ff 0 62%, #9fd3fb 62% 100%) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow:
+    inset 0 -5px 0 0 #7fbdf0,
+    0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+    0 9px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) :is(.pod-scan-grid, .pod-scan-laser, .pod-reticle-ring, .pod-target-brackets, .scale-ruler) { display: none !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper :is(.pod-spec-code, .pod-threat-badge, .live-scan-badge) {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 -3px 0 #dfe9fb !important;
+  color: var(--ink) !important;
+  font-size: 16px !important;
+  letter-spacing: 1px !important;
+  padding: 1px 9px 3px !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .pod-threat-badge.threat-ally { background: #b4f5c9 !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .pod-threat-badge.threat-danger { background: #ffc0d3 !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .pod-threat-badge.threat-nutrient { background: #ffe79a !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .scale-label { color: var(--ink) !important; font-size: 19px !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle {
+  background: linear-gradient(180deg, #ffe79a 0 3px, #ffd36b 3px calc(100% - 4px), #d99a22 calc(100% - 4px)) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+  color: var(--ink) !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle svg { color: var(--ink) !important; stroke: var(--ink) !important; stroke-width: 3.5; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle:disabled { filter: grayscale(1) brightness(0.85); opacity: 0.6; }
+
+/* spesimen pixel (js/engine/pixelSpecimen.js) */
+#immunopedia-modal .px-specimen-stage {
+  position: relative;
+  width: min(72%, 300px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  animation: pxBob 1.2s steps(2) infinite;
+}
+#immunopedia-modal .px-specimen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(6px 6px 0 rgba(27, 31, 59, 0.28));
+}
+#immunopedia-modal .px-specimen-nutrient { width: 80%; height: 80%; }
+#immunopedia-modal .px-specimen-shadow {
+  position: absolute;
+  left: 22%; right: 22%; bottom: 2%;
+  height: 7%;
+  background: rgba(27, 31, 59, 0.22);
+  clip-path: polygon(8% 0, 92% 0, 92% 25%, 100% 25%, 100% 75%, 92% 75%, 92% 100%, 8% 100%, 8% 75%, 0 75%, 0 25%, 8% 25%);
+  animation: pxBobShadow 1.2s steps(2) infinite;
+}
+@keyframes pxBob { 50% { transform: translateY(-6px); } }
+@keyframes pxBobShadow { 50% { transform: translateY(6px) scaleX(0.9); } }
+#immunopedia-modal .pod-specimen-display.focus-in .px-specimen-stage { animation: pxPop 0.3s steps(3), pxBob 1.2s steps(2) 0.3s infinite; }
+@keyframes pxPop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+
+/* dossier (kanan) */
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 -4px 0 0 var(--paper-2),
+    0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+    0 9px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel :is(p, span, div, h1) { color: var(--text) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-category-tag { color: #2d5596 !important; font-size: 18px !important; letter-spacing: 1.2px !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-spec-name {
+  font-family: var(--f-title) !important;
+  font-size: clamp(14px, 1.35vw, 20px) !important;
+  line-height: 1.4 !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  background: none !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-latin-name { font-size: 20px !important; font-style: italic; color: var(--text-soft) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-metrics-grid { background: none !important; border: none !important; box-shadow: none !important; padding: 4px !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel :is(.metric-cell, .dossier-mechanism-box, .dossier-fact-box) {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink), 0 4px 0 0 rgba(27, 31, 59, 0.18) !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-mechanism-box { background: #e6f2ff !important; margin-left: 2px; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-fact-box { background: #fff4cf !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .mc-label { font-size: 15px !important; letter-spacing: 1px !important; color: #2d5596 !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .mc-val { font-size: 20px !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel :is(.dossier-box-title, .dossier-box-title *, .fact-box-title, .fact-box-title *) { font-size: 18px !important; letter-spacing: 1px !important; color: #2d5596 !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel :is(.fact-box-title, .fact-box-title *) { color: #a86a00 !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel :is(.dossier-desc, .dossier-box-text, .fact-box-text) { font-size: 20px !important; line-height: 1.15 !important; color: var(--text-soft) !important; }
+
+/* kartu daftar isi (bawah) */
+#immunopedia-modal.px-flow:not(#_):not(#__) .dock-card {
+  background: #ffffff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 -4px 0 0 #dfe9fb,
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+  margin: 4px 5px 10px !important;
+  transition: transform 0.1s steps(2) !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .dock-card:hover { transform: translateY(-3px) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .dock-card.active {
+  background: #fff4cf !important;
+  box-shadow:
+    inset 0 0 0 4px var(--sun),
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+#immunopedia-modal.px-flow:not(#_):not(#__) .dock-card.active::after { display: none !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .dock-card :is(span, div) { color: var(--ink) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .dock-card .dock-card-name { font-size: 19px !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .dock-card .dock-card-tag { font-size: 15px !important; color: var(--text-soft) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .dock-card .dock-card-icon { color: #2d5596 !important; }
+
+@media (max-width: 900px), (max-height: 560px) {
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn { font-size: 14px !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel :is(.dossier-desc, .dossier-box-text, .fact-box-text) { font-size: 16px !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .mc-val { font-size: 16px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .guide-list li { font-size: 16px !important; }
+  #settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card > div[style*="flex-direction: column"] :is(span, div) { font-size: 17px !important; }
+  #teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .edu-subtitle-text { font-size: 16px !important; }
+}
+
+/* ---------- perbaikan kecil ---------- */
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .modal-header .teaser-live-tag {
+  width: fit-content !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  background: var(--sun) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #e3a842 !important;
+  padding: 2px 12px 5px !important;
+  margin: 3px 3px 8px !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  font-size: 18px !important;
+  letter-spacing: 1px !important;
+}
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .modal-header .teaser-live-tag svg { color: var(--ink) !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card #edu-main-title { font-size: clamp(14px, 1.4vw, 20px) !important; }
+#teaser-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .host-avatar-card :is(span, div) { font-size: 14px !important; }
+
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-header { padding-top: 16px !important; gap: 12px !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .terminal-title { font-size: clamp(12px, 1.05vw, 16px) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn { white-space: nowrap !important; font-size: 17px !important; padding: 4px 10px 6px !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn svg { width: 14px !important; height: 14px !important; vertical-align: -1px; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle svg { display: block !important; width: 22px !important; height: 22px !important; opacity: 1 !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle svg * { stroke: var(--ink) !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle { width: 44px !important; height: 44px !important; min-width: 44px !important; padding: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; }
+#immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle svg { flex-shrink: 0 !important; min-width: 22px !important; }
+
+/* ---------- Pengaturan: muat di layar, tombol SIMPAN tidak terpotong ---------- */
+#settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card {
+  max-height: calc(100vh - 28px) !important;
+  max-height: calc(100dvh - 28px) !important;
+  overflow-y: auto !important;
+  padding-top: 18px !important;
+  padding-bottom: 22px !important;
+}
+#settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card h2 { font-size: clamp(14px, 1.4vw, 20px) !important; }
+#settings-modal.px-flow:not(#_):not(#__) .settings-card > div[style*="flex-direction: column"] { gap: 10px !important; margin: 12px 4px 16px !important; }
+#settings-modal.px-flow:not(#_):not(#__) .settings-card > div[style*="flex-direction: column"] > div { padding: 5px 12px !important; min-height: 0 !important; }
+#settings-modal.px-flow:not(#_):not(#__) .settings-card > div[style*="flex-direction: column"] button { padding-top: 4px !important; padding-bottom: 6px !important; }
+#settings-modal.px-flow:not(#_):not(#__) .settings-card .modal-actions { margin-top: 0 !important; padding: 4px 4px 6px !important; }
+
+/* ---------- Pilih Sel: tanpa kotak di sekitar gambar karakter ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .cell-tile-avatar,
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .cell-tile-btn.active .cell-tile-avatar {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+#settings-modal.px-flow:not(#_):not(#__) .settings-card > div[style*="flex-direction: column"] { flex: 0 0 auto !important; height: auto !important; align-content: start !important; }
+#settings-modal.px-flow:not(#_):not(#__) .modal-content.glass-card.settings-card { justify-content: flex-start !important; height: auto !important; min-height: 0 !important; }
+
+/* ==========================================================================
+   PEMBUKA MISI ("MISI DIMULAI!") — #entrance-cinematic
+   ========================================================================== */
+#entrance-cinematic:not(#_) {
+  --ink: #1b1f3b;
+  --navy: #203f72;
+  --navy-2: #2d5596;
+  --navy-hi: #6fb6ff;
+  --sun: #ffd36b;
+  --f: 'Jersey 10', 'Fredoka', monospace;
+  --f-title: 'Press Start 2P', 'Jersey 10', monospace;
+}
+/* garis-garis layar & vinyet halus tidak cocok dengan pixel: ganti grid tipis */
+#entrance-cinematic:not(#_) .cinematic-scanlines {
+  opacity: 1 !important;
+  animation: none !important;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    rgba(14, 24, 58, 0.35) !important;
+}
+/* pita bioskop atas/bawah: biru tua dengan tepi pixel */
+#entrance-cinematic:not(#_) .letterbox-bar {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 16px, rgba(255, 255, 255, 0.03) 16px 32px),
+    #14254a !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+#entrance-cinematic:not(#_) .letterbox-top { box-shadow: 0 4px 0 0 var(--ink), 0 7px 0 0 var(--navy-hi) !important; }
+#entrance-cinematic:not(#_) .letterbox-bottom { box-shadow: 0 -4px 0 0 var(--ink), 0 -7px 0 0 var(--navy-hi) !important; }
+
+/* kotak utama */
+#entrance-cinematic:not(#_) .entrance-banner-content {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 24px, rgba(255, 255, 255, 0.025) 24px 48px),
+    var(--navy) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  overflow: visible !important;
+  box-shadow:
+    inset 0 0 0 4px var(--navy-hi),
+    inset 0 0 0 8px var(--navy-2),
+    0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+    0 12px 0 0 rgba(8, 14, 40, 0.55) !important;
+  font-family: var(--f) !important;
+  animation: pxBannerIn 0.4s steps(4) forwards !important;
+}
+@keyframes pxBannerIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+#entrance-cinematic:not(#_) .entrance-banner-content :is(span, h1, div) {
+  font-family: var(--f) !important;
+  font-weight: 400 !important;
+  text-shadow: none !important;
+}
+/* papan "MISI DIMULAI!" */
+#entrance-cinematic:not(#_) .entrance-protocol-tag {
+  background: var(--sun) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #e3a842 !important;
+  padding: 2px 14px 5px !important;
+}
+#entrance-cinematic:not(#_) .entrance-protocol-tag span { color: var(--ink) !important; font-size: 20px !important; letter-spacing: 1.5px !important; }
+#entrance-cinematic:not(#_) .entrance-protocol-tag .pulse-beacon {
+  width: 10px !important; height: 10px !important; border-radius: 0 !important;
+  background: #ff4f7e !important; box-shadow: 0 0 0 2px var(--ink) !important;
+  animation: pxBlink 1s steps(1) infinite !important;
+}
+/* judul organ */
+#entrance-cinematic:not(#_) .entrance-organ-icon {
+  display: grid !important;
+  place-items: center;
+  width: 52px !important;
+  height: 52px !important;
+  background: #2fbf72 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 -5px 0 rgba(0, 0, 0, 0.22), inset 0 4px 0 rgba(255, 255, 255, 0.3) !important;
+  color: #fff !important;
+  filter: none !important;
+}
+#entrance-cinematic:not(#_) .entrance-organ-icon svg { width: 28px !important; height: 28px !important; color: #fff !important; stroke-width: 2.5; filter: none !important; }
+#entrance-cinematic:not(#_) .entrance-organ-title {
+  font-family: var(--f-title) !important;
+  font-size: clamp(20px, 2.6vw, 36px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: 1px !important;
+  color: var(--sun) !important;
+  -webkit-text-fill-color: var(--sun) !important;
+  background: none !important;
+  text-shadow: 4px 4px 0 var(--ink) !important;
+  filter: none !important;
+}
+#entrance-cinematic:not(#_) .entrance-organ-subtitle { color: #d6e8ff !important; font-size: 22px !important; letter-spacing: 1.5px !important; }
+
+/* tiga kotak info */
+#entrance-cinematic:not(#_) .entrance-meta-pill {
+  --band: #6fb6ff;
+  background: linear-gradient(180deg, var(--band) 0 6px, #f3f7ff 6px calc(100% - 4px), #dfe9fb calc(100% - 4px)) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 7px 0 0 rgba(8, 14, 40, 0.45) !important;
+  padding-top: 12px !important;
+  margin: 3px;
+}
+#entrance-cinematic:not(#_) .entrance-meta-pill.danger { --band: #f2507f; }
+#entrance-cinematic:not(#_) .entrance-meta-pill.unit { --band: #3d9bf0; }
+#entrance-cinematic:not(#_) .entrance-meta-pill.directive { --band: #2fbf72; }
+#entrance-cinematic:not(#_) .entrance-meta-pill .meta-label { font-size: 17px !important; letter-spacing: 1.2px !important; }
+#entrance-cinematic:not(#_) .entrance-meta-pill.danger .meta-label { color: #c22f60 !important; }
+#entrance-cinematic:not(#_) .entrance-meta-pill.unit .meta-label { color: #1d5fa8 !important; }
+#entrance-cinematic:not(#_) .entrance-meta-pill.directive .meta-label { color: #1d8f53 !important; }
+#entrance-cinematic:not(#_) .entrance-meta-pill .meta-value { color: #1b1f3b !important; font-size: 21px !important; line-height: 1.1 !important; }
+
+/* petunjuk lewati */
+#entrance-cinematic:not(#_) .entrance-skip-hint,
+#entrance-cinematic:not(#_) .entrance-skip-hint span { color: #d6e8ff !important; font-size: 19px !important; letter-spacing: 1.2px !important; opacity: 1 !important; }
+#entrance-cinematic:not(#_) .entrance-skip-hint { animation: pxBlink 1.4s steps(1) infinite !important; }
+#entrance-cinematic:not(#_) .entrance-skip-hint kbd {
+  background: #ffffff !important;
+  color: #1b1f3b !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 -3px 0 #c8d8ee !important;
+  font-family: var(--f) !important;
+  font-size: 17px !important;
+  padding: 0 6px !important;
+  margin: 0 4px !important;
+}
+@media (max-width: 900px), (max-height: 560px) {
+  #entrance-cinematic:not(#_) .entrance-organ-title { font-size: 16px !important; }
+  #entrance-cinematic:not(#_) .entrance-organ-subtitle { font-size: 16px !important; }
+  #entrance-cinematic:not(#_) .entrance-meta-pill .meta-value { font-size: 16px !important; }
+  #entrance-cinematic:not(#_) .entrance-meta-pill .meta-label { font-size: 14px !important; }
+  #entrance-cinematic:not(#_) .entrance-organ-icon { width: 38px !important; height: 38px !important; }
+  #entrance-cinematic:not(#_) .entrance-organ-icon svg { width: 20px !important; height: 20px !important; }
+  #entrance-cinematic:not(#_) .entrance-skip-hint, #entrance-cinematic:not(#_) .entrance-skip-hint span { font-size: 15px !important; }
+}
+#entrance-cinematic:not(#_) .entrance-banner-content h1.entrance-organ-title { font-family: var(--f-title) !important; }
+#entrance-cinematic:not(#_) .entrance-meta-pill span.meta-value { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+#entrance-cinematic:not(#_) .entrance-title-row { gap: 16px !important; }

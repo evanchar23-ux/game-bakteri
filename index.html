@@ -7,9 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700;800&family=Teko:wght@700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css?v=20261219_3">
   <link rel="stylesheet" href="css/main_menu.css?v=20261219_3">
   <link rel="stylesheet" href="css/friendly-theme.css?v=20261219_3">
+  <link rel="stylesheet" href="css/menu_redesign.css?v=20261220_9">
+  <link rel="stylesheet" href="css/hud_redesign.css?v=20261220_4">
+  <link rel="stylesheet" href="css/flow_pixel.css?v=20261220_11">
   <script src="js/libs/three.min.js"></script>
   <script src="js/libs/GLTFLoader.js"></script>
   <script src="js/libs/OrbitControls.js"></script>
@@ -314,6 +318,13 @@
         </div>
       </button>
 
+      <!-- Tombol Sembunyikan / Tampilkan HUD (juga tombol H) -->
+      <button type="button" id="btn-hud-toggle" class="hud-toggle-btn" title="Sembunyikan tampilan (H)" aria-label="Sembunyikan tampilan" aria-pressed="false">
+        <svg class="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <svg class="ic-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        <span class="hud-toggle-label">HUD</span>
+      </button>
+
       <!-- Bottom Center: Skills Hotbar -->
       <div class="skills-hotbar">
         <!-- Basic Attack Indicator -->
@@ -542,13 +553,69 @@
     </div>
 
     <!-- REDESIGNED BIO-TACTICAL CARTOON MAIN MENU SCREEN (MATCHING USER SCREENSHOT) -->
-    <div id="main-menu" class="screen-overlay full-screen-theme active menu-v2-container">
+    <div id="main-menu" class="screen-overlay full-screen-theme active menu-v2-container menu-redesign">
       <!-- Fullscreen High-Key Cartoon Bloodstream Background matching Mockup -->
       <div class="menu-video-wrapper">
         <div class="menu-backdrop-art" id="menu-backdrop-art"></div>
         <video id="menu-video-bg" class="menu-video-bg" style="display:none;" muted playsinline></video>
         <!-- Soft ambient vignette overlay -->
         <div class="menu-vignette-overlay"></div>
+      </div>
+
+      <!-- REDESIGN MENU (uji coba): panel kiri + grid kartu bergambar, mengikuti mockup -->
+      <div class="mr-stage">
+        <!-- Panel kiri -->
+        <div class="mr-band" aria-hidden="true"></div>
+        <!-- Diorama pixel: arena pembuluh darah + sel imun & patogen dari game -->
+        <div class="mr-scene mr-scene-pixel" aria-hidden="true">
+          <img class="mr-px mr-px-macro" src="assets/characters/macrophage/attack.png" alt="">
+          <img class="mr-px mr-px-bcell" src="assets/characters/b_cell/skill.png" alt="">
+          <canvas class="mr-pixel-pathogen mr-px mr-px-p1" data-pathogen="influenza" data-grid="36"></canvas>
+          <canvas class="mr-pixel-pathogen mr-px mr-px-p2" data-pathogen="escherichia_coli" data-grid="40"></canvas>
+          <canvas class="mr-pixel-pathogen mr-px mr-px-p3" data-pathogen="streptococcus" data-grid="40" data-rotate="-0.35"></canvas>
+          <canvas class="mr-pixel-pathogen mr-px mr-px-p4" data-pathogen="rhinovirus" data-grid="28"></canvas>
+        </div>
+        <div class="mr-logo">
+          <img src="assets/images/menu_redesign/logo_pixel.png" alt="Viral Slayer - Defend Within, Destroy the Infection">
+        </div>
+        <div class="mr-ribbon" aria-hidden="true"><span>Defend Within, Destroy the Infection</span></div>
+        <button type="button" id="btn-start-expedition" class="mr-play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg>
+          <span>MULAI MAIN</span>
+        </button>
+
+        <!-- Maskot pixel (di belakang kartu): sel imun & patogen dari game -->
+        <img class="mr-mascot mr-mascot-blue mr-mascot-px" src="assets/characters/t_cell/happy.png" alt="" aria-hidden="true">
+        <canvas class="mr-mascot mr-mascot-orange mr-mascot-px mr-pixel-pathogen" data-pathogen="staph_aureus" data-grid="36" aria-hidden="true"></canvas>
+        <canvas class="mr-mascot mr-mascot-purple mr-mascot-px mr-pixel-pathogen" data-pathogen="sars_cov_2" data-grid="40" aria-hidden="true"></canvas>
+
+        <!-- Kartu besar -->
+        <button type="button" id="btn-open-monopoly" class="mr-card mr-big mr-grape" style="--x:41.64%; --y:18.17%;">
+          <img class="mr-art" data-pixelate="64" src="assets/images/menu_redesign/monopoly.png" alt="" style="--ax:18.3%; --ay:-29.7%; --aw:64%;">
+          <span class="mr-label">Monopoli Imun</span><span class="mr-desc">Main papan + kuis</span>
+        </button>
+        <button type="button" id="btn-menu-edu-video" class="mr-card mr-big mr-pink" style="--x:68.53%; --y:18.17%;">
+          <img class="mr-art" data-pixelate="44" src="assets/images/menu_redesign/clapper.png" alt="" style="--ax:31.1%; --ay:-27.3%; --aw:42.2%;">
+          <span class="mr-label">Video Belajar</span><span class="mr-desc">Nonton animasi</span>
+        </button>
+        <button type="button" id="btn-menu-char-select" class="mr-card mr-big mr-mint" style="--x:41.64%; --y:51.64%;">
+          <img class="mr-art mr-art-px" src="assets/characters/neutrophil/main.png" alt="" style="--ax:30%; --ay:-30%; --aw:40%;">
+          <span class="mr-label">Pilih Sel Imun</span><span class="mr-desc">Kenali jagoanmu</span>
+        </button>
+        <button type="button" id="btn-open-immunopedia" class="mr-card mr-big mr-sky" style="--x:68.53%; --y:51.64%;">
+          <img class="mr-art" data-pixelate="40" src="assets/images/menu_redesign/book.png" alt="" style="--ax:29.7%; --ay:-20.9%; --aw:40.7%;">
+          <span class="mr-label">Ensiklopedia</span><span class="mr-desc">Kamus sel &amp; kuman</span>
+        </button>
+
+        <!-- Kartu kecil -->
+        <button type="button" id="btn-open-howtoplay" class="mr-card mr-small mr-sun" style="--x:41.64%; --y:78.8%;">
+          <img class="mr-art" data-pixelate="30" src="assets/images/menu_redesign/question.png" alt="" style="--ax:3.2%; --ay:6.8%; --aw:27.3%;">
+          <span class="mr-label">Cara Bermain</span><span class="mr-desc">Tombol &amp; aturan</span>
+        </button>
+        <button type="button" id="btn-menu-settings" class="mr-card mr-small mr-ink" style="--x:68.53%; --y:78.8%;">
+          <img class="mr-art" data-pixelate="26" src="assets/images/menu_redesign/gear.png" alt="" style="--ax:5.5%; --ay:16.5%; --aw:23.3%;">
+          <span class="mr-label">Pengaturan</span><span class="mr-desc">Suara &amp; tampilan</span>
+        </button>
       </div>
 
       <!-- MAIN MENU CONTAINER WRAPPER -->
@@ -604,47 +671,6 @@
         <!-- 2. MAIN CENTER TWO-COLUMN LAYOUT -->
         <main class="menu-main-grid">
 
-          <!-- LEFT COLUMN: HERO LOGO & BUTTON DECK -->
-          <section class="menu-left-col">
-            <!-- Hero Title Logo with 3D Shield, Slayer Typography & Orbital Swoosh -->
-            <div class="menu-hero-header">
-              <img src="assets/images/ui/judul_viral_slayer.png?v=20261125_7" alt="Viral Slayer - Defend Within, Destroy the Infection" class="hero-title-img">
-            </div>
-
-            <!-- ACTION BUTTONS DECK (6 STACKED PILL BUTTONS FROM OFFICIAL SLICES) -->
-            <nav class="menu-button-stack menu-clean-nav">
-              <button type="button" id="btn-start-expedition" class="menu-play-btn">
-                <span class="mpb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg></span>
-                <span class="mpb-label">MULAI MAIN</span>
-              </button>
-              <div class="menu-big-grid">
-              <button type="button" id="btn-open-monopoly" class="menu-big-btn" style="--btn-color: var(--fx-grape); --btn-color-dark: var(--fx-grape-dark);">
-                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span>
-                <span class="mbb-text"><span class="mbb-label">Monopoli Imun</span><span class="mbb-desc">Main papan + kuis</span></span>
-              </button>
-              <button type="button" id="btn-menu-char-select" class="menu-big-btn" style="--btn-color: var(--fx-mint); --btn-color-dark: var(--fx-mint-dark);">
-                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span>
-                <span class="mbb-text"><span class="mbb-label">Pilih Sel Imun</span><span class="mbb-desc">Kenali jagoanmu</span></span>
-              </button>
-              <button type="button" id="btn-menu-edu-video" class="menu-big-btn" style="--btn-color: var(--fx-pink); --btn-color-dark: var(--fx-pink-dark);">
-                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="3"/><polygon points="17 10 22 7 22 17 17 14"/></svg></span>
-                <span class="mbb-text"><span class="mbb-label">Video Belajar</span><span class="mbb-desc">Nonton animasi</span></span>
-              </button>
-              <button type="button" id="btn-open-immunopedia" class="menu-big-btn" style="--btn-color: var(--fx-sky); --btn-color-dark: var(--fx-sky-dark);">
-                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></svg></span>
-                <span class="mbb-text"><span class="mbb-label">Ensiklopedia</span><span class="mbb-desc">Kamus sel & kuman</span></span>
-              </button>
-              <button type="button" id="btn-open-howtoplay" class="menu-big-btn" style="--btn-color: var(--fx-sun); --btn-color-dark: var(--fx-sun-dark);">
-                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/></svg></span>
-                <span class="mbb-text"><span class="mbb-label">Cara Bermain</span><span class="mbb-desc">Tombol & aturan</span></span>
-              </button>
-              <button type="button" id="btn-menu-settings" class="menu-big-btn" style="--btn-color: var(--fx-ink); --btn-color-dark: var(--fx-ink-dark);">
-                <span class="mbb-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-                <span class="mbb-text"><span class="mbb-label">Pengaturan</span><span class="mbb-desc">Suara & tampilan</span></span>
-              </button>
-              </div>
-            </nav>
-          </section>
 
           <!-- RIGHT COLUMN: STATUS INANG & BIOSKOP EDUKASI -->
           <section class="menu-right-col">
@@ -904,7 +930,7 @@
     </div>
 
     <!-- GAME MODE SELECTION MODAL (POPUP SAAT KLIK MULAI GAME) -->
-    <div id="modal-select-gamemode" class="screen-overlay hidden">
+    <div id="modal-select-gamemode" class="screen-overlay px-flow hidden">
       <div class="modal-content glass-card gamemode-select-card">
         <div class="gamemode-modal-header">
           <div class="gamemode-badge-top">MISI PERTAHANAN IMUN</div>
@@ -961,7 +987,7 @@
     </div>
 
     <!-- CHARACTER SELECTION OVERLAY (3D HOLOGRAPHIC BIO-CHAMBER) -->
-    <div id="character-select" class="screen-overlay hidden">
+    <div id="character-select" class="screen-overlay px-flow hidden">
       <div class="modal-content glass-card wide-card bio-chamber-modal">
         <div class="modal-header bio-chamber-header">
           <div class="bio-chamber-header-left">
@@ -1026,7 +1052,7 @@
     </div>
 
     <!-- ORGAN SELECTION OVERLAY (HOLOGRAPHIC HUMAN BODY SCANNER) -->
-    <div id="organ-select" class="screen-overlay hidden">
+    <div id="organ-select" class="screen-overlay px-flow hidden">
       <div class="modal-content glass-card wide-card human-scanner-modal">
         <div class="modal-header scanner-header">
           <div class="scanner-header-left">
@@ -1127,7 +1153,7 @@
     </div>
 
     <!-- MISSION BRIEFING MODAL (TAKLIMAT OPERASI BIOLOGIS) -->
-    <div id="mission-briefing-modal" class="screen-overlay hidden">
+    <div id="mission-briefing-modal" class="screen-overlay px-flow hidden">
       <div class="modal-content glass-card mission-briefing-card">
         <div class="modal-header briefing-header">
           <div class="briefing-tag">
@@ -1234,7 +1260,7 @@
     </div>
 
     <!-- LEVEL UP / CYTOKINE MUTATION MODAL -->
-    <div id="upgrade-modal" class="screen-overlay hidden">
+    <div id="upgrade-modal" class="screen-overlay px-flow px-ingame hidden">
       <div class="modal-content glass-card modal-standard upgrade-modal-card">
         <div class="modal-header upgrade-header">
           <div class="header-split">
@@ -1258,7 +1284,7 @@
     </div>
 
     <!-- MEDICAL DEBRIEFING / VICTORY OVERLAY WITH REWARDS & MEDAL -->
-    <div id="victory-modal" class="screen-overlay hidden">
+    <div id="victory-modal" class="screen-overlay px-flow px-ingame hidden">
       <div class="modal-content glass-card debrief-card victory-reward-card modal-standard">
         <div class="debrief-header victory">
           <div class="header-split">
@@ -1365,7 +1391,7 @@
     </div>
 
     <!-- GAME OVER / ORGAN FAILURE OVERLAY -->
-    <div id="gameover-modal" class="screen-overlay hidden">
+    <div id="gameover-modal" class="screen-overlay px-flow px-ingame hidden">
       <div class="modal-content glass-card debrief-card failure modal-standard">
         <div class="debrief-header failure">
           <div class="header-split">
@@ -1393,7 +1419,7 @@
     </div>
 
     <!-- IMMUNOPEDIA HOLOGRAPHIC SPECIMEN CHAMBER (BIO-TERMINAL IN-VIVO) -->
-    <div id="immunopedia-modal" class="screen-overlay hidden">
+    <div id="immunopedia-modal" class="screen-overlay px-flow hidden">
       <div class="bio-terminal-wrapper">
         
         <!-- Top Terminal Header -->
@@ -1447,7 +1473,7 @@
               <div class="pod-bottom-scale">
                 <span class="scale-ruler"></span>
                 <span class="scale-label" id="terminal-scale-label">SKALA OPTIK: 10 µm</span>
-                <span class="live-scan-badge"><span class="pulse-beacon-emerald"></span> TAMPILAN 3D</span>
+                <span class="live-scan-badge"><span class="pulse-beacon-emerald"></span> TAMPILAN PIXEL</span>
               </div>
             </div>
 
@@ -1540,7 +1566,7 @@
     </div>
 
     <!-- HOW TO PLAY / PANDUAN MODAL -->
-    <div id="howtoplay-modal" class="screen-overlay hidden">
+    <div id="howtoplay-modal" class="screen-overlay px-flow hidden">
       <div class="modal-content glass-card modal-standard guide-card">
         <div class="modal-header">
           <div class="header-split">
@@ -1579,7 +1605,7 @@
     </div>
 
     <!-- EDUCATIONAL CINEMA THEATER MODAL (70S ANIMASI DENGAN MULTI-VOICE OVER) -->
-    <div id="teaser-modal" class="screen-overlay hidden">
+    <div id="teaser-modal" class="screen-overlay px-flow hidden">
       <div class="modal-content glass-card edu-cinema-card">
         <div class="modal-header">
           <div class="header-split">
@@ -1668,7 +1694,7 @@
     </div>
 
     <!-- SETTINGS MODAL -->
-    <div id="settings-modal" class="screen-overlay hidden">
+    <div id="settings-modal" class="screen-overlay px-flow hidden">
       <div class="modal-content glass-card modal-compact settings-card">
         <div class="modal-header">
           <div class="header-split">

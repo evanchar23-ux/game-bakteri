@@ -4,6 +4,7 @@
  */
 
 import { PICKUP_TYPES } from '../data/items.js';
+import { getPickupSprite } from '../engine/pixelPickups.js';
 
 export class Pickup {
   constructor(x, y, typeKey) {
@@ -66,6 +67,35 @@ export class Pickup {
       sx < -30 || sx > camera.viewportWidth + 30 ||
       sy < -30 || sy > camera.viewportHeight + 30
     ) return;
+
+    // Versi pixel-art (senada dengan arena & karakter pixel)
+    const sprite = getPickupSprite(this.typeKey);
+    if (sprite) {
+      // naik-turun patah-patah per 2px, bukan halus
+      const bob = Math.round(Math.sin(this.bobOffset) * 2) * 2;
+      const px = Math.round(this.x - camOffset.x);
+      const py = Math.round(this.y - camOffset.y) + bob;
+      const s = sprite.size;
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      // bayangan kotak di lantai (mengecil saat item naik)
+      const shW = Math.round(s * (0.55 - bob * 0.02));
+      ctx.fillStyle = 'rgba(27, 31, 59, 0.25)';
+      ctx.fillRect(px - Math.round(shW / 2), Math.round(this.y - camOffset.y) + Math.round(s / 2) + 2, shW, 3);
+      // berkedip menjelang hilang (5 detik terakhir)
+      if (this.lifetime < 5 && Math.floor(this.lifetime * 6) % 2 === 0) ctx.globalAlpha = 0.35;
+      ctx.drawImage(sprite.canvas, px - Math.round(s / 2), py - Math.round(s / 2), s, s);
+      // kilau pixel kecil untuk nutrisi buff
+      if (this.def.type === 'buff' && Math.floor(this.bobOffset * 1.2) % 3 === 0) {
+        ctx.fillStyle = '#ffffff';
+        const kx = px + Math.round(s / 2) - 3;
+        const ky = py - Math.round(s / 2);
+        ctx.fillRect(kx, ky - 2, 2, 6);
+        ctx.fillRect(kx - 2, ky, 6, 2);
+      }
+      ctx.restore();
+      return;
+    }
 
     ctx.save();
     ctx.translate(sx, sy);

@@ -11,6 +11,7 @@ import { CYTOKINE_UPGRADES } from './data/upgrades.js';
 import { PICKUP_TYPES } from './data/items.js';
 import { IMMUNOPEDIA_DATA } from './data/immunopediaData.js';
 import { getSpecimenIllustrationSVG } from './engine/specimenVisualizer.js';
+import { renderPixelSpecimen } from './engine/pixelSpecimen.js';
 
 import { Player } from './entities/Player.js';
 import { Pathogen } from './entities/Pathogen.js';
@@ -28,6 +29,8 @@ import { Hologram3DViewer } from './engine/hologram3d.js';
 import { Cell3DViewer } from './engine/cell3d.js';
 import { CinematicIntro3D } from './engine/CinematicIntro3D.js';
 import { MenuBioSimulation } from './engine/menuBioSimulation.js';
+import { initMenuPixelPathogens } from './engine/menuPixelPathogens.js';
+import { pixelateImages } from './engine/pixelate.js';
 import { TouchControls } from './engine/touch.js';
 import { MonopolyEngine } from './engine/MonopolyEngine.js';
 
@@ -904,6 +907,20 @@ export class Game {
       };
     }
 
+    // Tombol sembunyikan / tampilkan HUD (sama dengan tombol H)
+    const btnHudToggle = document.getElementById('btn-hud-toggle');
+    if (btnHudToggle) {
+      btnHudToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (this.state !== 'PLAYING') return;
+        if (window.sound) window.sound.playClick();
+        this.toggleHudHidden();
+      });
+    }
+    let savedHudHidden = false;
+    try { savedHudHidden = localStorage.getItem('viral_slayer_hud_hidden') === 'true'; } catch (err) { /* abaikan */ }
+    this.setHudHidden(savedHudHidden, false);
+
     // Floating Mutation Badge & Modal Events
     if (this.hudMutationBadge) {
       this.hudMutationBadge.onclick = () => {
@@ -977,9 +994,7 @@ export class Game {
         }
       } else if (this.state === 'PLAYING') {
         if (e.key === 'h' || e.key === 'H') {
-          document.body.classList.toggle('minimal-ui');
-          const isMinimal = document.body.classList.contains('minimal-ui');
-          this.postTelemetry(isMinimal ? 'Tampilan disembunyikan.' : 'Tampilan ditampilkan.');
+          this.toggleHudHidden();
         } else if ((e.key === 'b' || e.key === 'B' || e.key === 'Tab' || e.key === 'u' || e.key === 'U') && this.pendingUpgrades > 0) {
           e.preventDefault();
           this.openUpgradeModal();
@@ -1268,6 +1283,11 @@ export class Game {
   }
 
   initMenuLivingEngine() {
+    // Logo & ikon kartu menu diubah jadi pixel-art (img[data-pixelate])
+    try { pixelateImages(document.getElementById('main-menu') || document); } catch (err) { console.warn('Pixel-art menu gagal:', err); }
+    // Patogen pixel (dari kelas Pathogen di game) untuk karakter di menu utama
+    try { initMenuPixelPathogens(document.getElementById('main-menu') || document); } catch (err) { console.warn('Patogen pixel menu gagal:', err); }
+
     const canvas = document.getElementById('menu-bio-canvas');
     if (canvas) {
       this.menuBioSimulation = new MenuBioSimulation(canvas);
@@ -1856,7 +1876,9 @@ export class Game {
     // Specimen Art Display with iris bloom effect
     const elSpecArt = document.getElementById('terminal-specimen-art');
     if (elSpecArt) {
-      elSpecArt.innerHTML = getSpecimenIllustrationSVG(item.visualType);
+      if (!renderPixelSpecimen(elSpecArt, item.visualType)) {
+        elSpecArt.innerHTML = getSpecimenIllustrationSVG(item.visualType);
+      }
       elSpecArt.classList.remove('focus-in');
       void elSpecArt.offsetWidth; // force reflow for smooth re-trigger
       elSpecArt.classList.add('focus-in');
@@ -2338,6 +2360,24 @@ export class Game {
     this.state = 'PLAYING';
     this.updateMutationBadge();
     this.postTelemetry(`[MUTASI DITUNDA] ${this.pendingUpgrades}x Mutasi tersimpan. Tekan [B] atau klik badge saat aman.`);
+  }
+
+  /** Sembunyikan / tampilkan HUD. Pilihan disimpan supaya tetap berlaku di permainan berikutnya. */
+  setHudHidden(hidden, announce = true) {
+    document.body.classList.toggle('minimal-ui', hidden);
+    const btn = document.getElementById('btn-hud-toggle');
+    if (btn) {
+      const label = hidden ? 'Tampilkan tampilan (H)' : 'Sembunyikan tampilan (H)';
+      btn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
+    try { localStorage.setItem('viral_slayer_hud_hidden', hidden ? 'true' : 'false'); } catch (err) { /* abaikan */ }
+    if (announce && this.telemetryBox) this.postTelemetry(hidden ? 'Tampilan disembunyikan.' : 'Tampilan ditampilkan.');
+  }
+
+  toggleHudHidden() {
+    this.setHudHidden(!document.body.classList.contains('minimal-ui'));
   }
 
   postTelemetry(msg) {
