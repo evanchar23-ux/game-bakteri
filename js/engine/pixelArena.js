@@ -1,16 +1,18 @@
 /**
  * pixelArena.js
- * Latar arena bergaya pixel-art untuk 4 organ (paru, usus, kulit, pembuluh darah)
- * beserta efek gerak khas tiap organ:
+ * Latar arena bergaya pixel-art untuk 6 organ beserta efek gerak khas tiap organ:
  * - Paru-paru     : latar "bernapas" (mengembang-mengempis), tanda + bercahaya & gelembung udara naik
  * - Usus          : gelombang peristaltik (latar bergoyang berirama), butir nutrisi hanyut ke kanan
  * - Kulit (luka)  : denyut hangat peradangan, debu/serpihan melayang, kilau berkedip
  * - Pembuluh darah: sel darah merah & putih mengalir, denyut jantung "lub-dub"
- * Organ lain (otak, lambung) tetap memakai renderer lama.
+ * - Otak (saraf)  : percikan sinyal sinapsis berkedip & melayang, kilatan listrik saraf berkala
+ * - Lambung       : asam bergoyang pelan (mengaduk), gelembung asam naik lalu pecah
  */
 
 const ARENA_DIR = 'assets/arenas';
-const PIXEL_THEMES = ['lungs', 'gut', 'skin', 'bloodstream'];
+const PIXEL_THEMES = ['lungs', 'gut', 'skin', 'bloodstream', 'brain', 'stomach'];
+// Warna di luar dunia (terlihat saat kamera zoom-out) untuk latar yang gelap/kontras
+const EDGE_COLORS = { brain: '#3a1d5e', stomach: '#a53a50' };
 
 function loadImage(src) {
   const img = new Image();
@@ -87,7 +89,29 @@ export class PixelArenaRenderer {
         '.O.',
         'OWO',
         '.O.'
-      ], { O: '#ffd9a8', W: '#fff4e2' })
+      ], { O: '#ffd9a8', W: '#fff4e2' }),
+      // sinyal saraf: titik bercahaya merah muda-ungu
+      synapse: makePixelSprite([
+        '..OOO..',
+        '.OPPPO.',
+        'OPPWPPO',
+        'OPWWWPO',
+        'OPPWPPO',
+        '.OPPPO.',
+        '..OOO..'
+      ], { O: 'rgba(190, 120, 255, 0.55)', P: '#ff9ad5', W: '#fff0fa' }),
+      // gelembung asam lambung
+      acidBubble: makePixelSprite([
+        '...OOO...',
+        '.OOfffOO.',
+        '.OWffffO.',
+        'OWWfffffO',
+        'OWffffffO',
+        'OfffffffO',
+        '.OfffffO.',
+        '.OOfffOO.',
+        '...OOO...'
+      ], { O: '#fff1bd', W: '#fffbe8', f: 'rgba(255, 217, 120, 0.45)' })
     };
 
     this.theme = null;
@@ -122,6 +146,12 @@ export class PixelArenaRenderer {
       add(30, () => ({ kind: 'rbc', x: rand(-200, W), y: rand(80, H - 80), vx: rand(70, 150), ph: rand(0, 6.28), amp: rand(10, 30), scale: rand(1.6, 2.6) }));
       add(5, () => ({ kind: 'wbc', x: rand(-200, W), y: rand(120, H - 120), vx: rand(28, 50), ph: rand(0, 6.28), amp: rand(16, 34), scale: rand(1.8, 2.4) }));
       add(40, () => ({ kind: 'mote', x: rand(0, W), y: rand(0, H), vx: rand(60, 120), vy: rand(-6, 6), ph: rand(0, 6.28), size: 6, color: 'rgba(255, 140, 150, 0.55)' }));
+    } else if (theme === 'brain') {
+      add(44, () => ({ kind: 'synapse', x: rand(0, W), y: rand(0, H), vx: rand(-14, 14), vy: rand(-10, 10), ph: rand(0, 6.28), speed: rand(1.4, 3), scale: Math.random() < 0.3 ? 5 : 3 }));
+      add(50, () => ({ kind: 'mote', x: rand(0, W), y: rand(0, H), vx: rand(-8, 8), vy: rand(-12, -4), ph: rand(0, 6.28), size: Math.random() < 0.3 ? 6 : 4, color: 'rgba(220, 170, 255, 0.7)' }));
+    } else if (theme === 'stomach') {
+      add(40, () => ({ kind: 'acidBubble', x: rand(0, W), y: rand(0, H), vy: -rand(18, 46), sway: rand(6, 16), ph: rand(0, 6.28), scale: Math.random() < 0.35 ? 5 : 3 }));
+      add(36, () => ({ kind: 'mote', x: rand(0, W), y: rand(0, H), vx: rand(-14, 14), vy: rand(-8, 8), ph: rand(0, 6.28), size: 5, color: 'rgba(255, 246, 200, 0.75)' }));
     }
   }
 
@@ -166,7 +196,7 @@ export class PixelArenaRenderer {
     ctx.imageSmoothingEnabled = false;
 
     // Warna dasar di luar dunia (terlihat saat kamera zoom-out sinematik)
-    ctx.fillStyle = organDef.bgEdgeColor || '#9fd8f7';
+    ctx.fillStyle = EDGE_COLORS[theme] || organDef.bgEdgeColor || '#9fd8f7';
     const pad = Math.max(camera.viewportWidth, camera.viewportHeight);
     ctx.fillRect(-pad, -pad, camera.viewportWidth + pad * 2, camera.viewportHeight + pad * 2);
 
@@ -179,11 +209,15 @@ export class PixelArenaRenderer {
       const ph = (t % 0.95) / 0.95;                            // detak ~63 bpm
       beat = Math.exp(-Math.pow((ph - 0.08) / 0.05, 2)) + 0.6 * Math.exp(-Math.pow((ph - 0.3) / 0.06, 2));
       k = 1 + 0.006 * beat;
+    } else if (theme === 'stomach') {
+      k = 1.02 + 0.01 * Math.sin(t * 0.7);                     // dinding lambung mengaduk pelan
     }
     const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * k;
     const dw = img.naturalWidth * s;
     const dh = img.naturalHeight * s;
-    const ox = (W - dw) / 2 - cam.x;
+    // lambung: isi bergoyang kiri-kanan seperti diaduk
+    const slosh = theme === 'stomach' ? Math.round(Math.sin(t * 0.7) * 10) : 0;
+    const ox = (W - dw) / 2 - cam.x + slosh;
     const oy = (H - dh) / 2 - cam.y;
 
     if (theme === 'gut') {
@@ -204,6 +238,14 @@ export class PixelArenaRenderer {
       g.addColorStop(1, 'rgba(255, 120, 110, 0)');
       ctx.fillStyle = g;
       ctx.fillRect(-pad, -pad, camera.viewportWidth + pad * 2, camera.viewportHeight + pad * 2);
+    } else if (theme === 'brain') {
+      // kilatan listrik saraf: tiap ~3,2 detik layar berpendar ungu sesaat
+      const ph = (t % 3.2) / 3.2;
+      const flash = Math.exp(-Math.pow((ph - 0.05) / 0.025, 2)) + 0.5 * Math.exp(-Math.pow((ph - 0.13) / 0.02, 2));
+      if (flash > 0.02) {
+        ctx.fillStyle = `rgba(210, 150, 255, ${0.13 * flash})`;
+        ctx.fillRect(-pad, -pad, camera.viewportWidth + pad * 2, camera.viewportHeight + pad * 2);
+      }
     }
 
     this.drawItems(ctx, cam, t);
@@ -267,6 +309,20 @@ export class PixelArenaRenderer {
           ctx.globalAlpha = 0.85;
           const size = sp.bubble.width * p.scale;
           ctx.drawImage(sp.bubble, Math.round(x - size / 2), Math.round(y - size / 2), size, size);
+          break;
+        }
+        case 'synapse': {
+          const a = 0.25 + 0.75 * Math.max(0, Math.sin(t * p.speed + p.ph));
+          ctx.globalAlpha = a;
+          const size = sp.synapse.width * p.scale * (0.8 + 0.2 * a);
+          ctx.drawImage(sp.synapse, Math.round(x - size / 2), Math.round(y - size / 2), size, size);
+          break;
+        }
+        case 'acidBubble': {
+          x += Math.sin(t * 1.5 + p.ph) * p.sway;
+          ctx.globalAlpha = 0.9;
+          const size = sp.acidBubble.width * p.scale;
+          ctx.drawImage(sp.acidBubble, Math.round(x - size / 2), Math.round(y - size / 2), size, size);
           break;
         }
         case 'spark': {

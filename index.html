@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/menu_redesign.css?v=20261220_9">
   <link rel="stylesheet" href="css/hud_redesign.css?v=20261220_4">
   <link rel="stylesheet" href="css/flow_pixel.css?v=20261221_1">
+  <link rel="stylesheet" href="css/monopoly_pixel.css?v=20261222_1">
   <script src="js/libs/three.min.js"></script>
   <script src="js/libs/GLTFLoader.js"></script>
   <script src="js/libs/OrbitControls.js"></script>
@@ -1100,28 +1101,6 @@
               </svg>
             </div>
 
-            <!-- Full 3D Multi-Axis Rotation & Orbit Dock -->
-            <div class="hologram-orbit-dock">
-              <button type="button" id="btn-holo-rotate-left" class="holo-orbit-btn" title="Putar Kiri">
-                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg> KIRI
-              </button>
-              <button type="button" id="btn-holo-rotate-up" class="holo-orbit-btn" title="Lihat dari Atas (Tilt Up)">
-                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="18 15 12 9 6 15"/></svg> ATAS
-              </button>
-              <button type="button" id="btn-holo-auto-orbit" class="holo-orbit-btn active" title="Nyalakan / Matikan Auto Orbit 360°">
-                <span class="orbit-spin-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></span> AUTO
-              </button>
-              <button type="button" id="btn-holo-rotate-down" class="holo-orbit-btn" title="Lihat dari Bawah (Tilt Down)">
-                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="6 9 12 15 18 9"/></svg> BAWAH
-              </button>
-              <button type="button" id="btn-holo-rotate-right" class="holo-orbit-btn" title="Putar Kanan">
-                KANAN <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              </button>
-              <button type="button" id="btn-holo-reset" class="holo-orbit-btn" title="Reset Sudut Pandang Depan">
-                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> RESET
-              </button>
-            </div>
-
             <!-- Mannequin Footnote, 3D Angle Readout & Drag Hint -->
             <div class="scanner-body-hint">
               <span class="hint-pulse-dot"></span>
@@ -1758,7 +1737,7 @@
     </div>
 
     <!-- BIO-MONOPOLY SCREEN (PAPAN STRATEGI IMUNOLOGIS 20 PETAK) -->
-    <div id="monopoly-screen" class="screen-overlay full-screen-theme hidden">
+    <div id="monopoly-screen" class="screen-overlay full-screen-theme px-flow hidden">
       <div class="monopoly-container">
         <!-- Topbar -->
         <div class="monopoly-topbar">

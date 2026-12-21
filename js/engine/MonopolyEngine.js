@@ -5,6 +5,13 @@
 import { BOARD_TILES, PAWN_TYPES } from '../data/monopolyBoardData.js';
 import { MONOPOLY_QUESTIONS } from '../data/monopolyQuestions.js';
 import { MONOPOLY_EVENTS } from '../data/monopolyEvents.js';
+import { mountPixelPathogen } from './menuPixelPathogens.js';
+
+// Bidak pemain = sprite karakter pixel; bidak AI = patogen pixel beranimasi
+const PAWN_HERO_SPRITES = { macrophage: 'macrophage', neutrophil: 'neutrophil', bcell: 'b_cell', tcell: 't_cell' };
+const AI_PAWN_PATHOGEN = 'staph_aureus';
+// Titik dadu pada kisi 3x3 (indeks 0-8)
+const DICE_PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 
 export class MonopolyEngine {
   constructor(gameInstance) {
@@ -185,6 +192,7 @@ export class MonopolyEngine {
     this.isTurnProcessing = false;
 
     this.renderBoard();
+    this.setDiceFace(1);
     this.updateHUD();
     this.addLog(`<span class="mono-log-tag tag-start">START</span> Sesi Monopoli Imun dimulai. Giliran awal: <b>${this.getCurrentPlayer().name}</b>.`);
     this.updateTurnUI();
@@ -257,13 +265,40 @@ export class MonopolyEngine {
       if (pContainer) {
         const pawnEl = document.createElement('div');
         pawnEl.className = `mono-pawn-token ${player.pawn.avatarClass}`;
-        pawnEl.style.borderColor = player.color;
-        pawnEl.style.boxShadow = `0 0 10px ${player.color}`;
+        pawnEl.style.setProperty('--pc', player.color);
         pawnEl.title = `${player.name} (${player.atp} ATP)`;
-        pawnEl.innerHTML = player.pawn.icon;
+        pawnEl.appendChild(this.getPawnSprite(player, 'board'));
         pContainer.appendChild(pawnEl);
       }
     });
+  }
+
+  /** Sprite pixel bidak. Dibuat sekali per pemain & tempat (papan / kartu status), lalu dipakai ulang. */
+  getPawnSprite(player, slot) {
+    if (!player._sprites) player._sprites = {};
+    if (!player._sprites[slot]) player._sprites[slot] = this.createPawnSprite(player);
+    return player._sprites[slot];
+  }
+
+  createPawnSprite(player) {
+    if (player.isAI) {
+      const canvas = document.createElement('canvas');
+      canvas.className = 'mono-pawn-sprite is-pathogen';
+      canvas.dataset.pathogen = AI_PAWN_PATHOGEN;
+      canvas.dataset.grid = '32';
+      try {
+        mountPixelPathogen(canvas);
+        return canvas;
+      } catch (err) {
+        console.warn('Bidak patogen pixel gagal dibuat:', err);
+      }
+    }
+    const img = document.createElement('img');
+    img.className = 'mono-pawn-sprite';
+    img.src = `assets/characters/${PAWN_HERO_SPRITES[player.pawn.id] || 'macrophage'}/main.png`;
+    img.alt = '';
+    img.draggable = false;
+    return img;
   }
 
   updateHUD() {
@@ -274,15 +309,13 @@ export class MonopolyEngine {
       const isCurrent = idx === this.currentPlayerIdx;
       const card = document.createElement('div');
       card.className = `mono-player-card ${isCurrent ? 'active-turn' : ''}`;
-      card.style.borderColor = isCurrent ? p.color : 'rgba(255,255,255,0.1)';
+      card.style.setProperty('--pc', p.color);
 
       card.innerHTML = `
-        <div class="mono-player-pawn-avatar" style="border-color: ${p.color}; box-shadow: 0 0 8px ${p.color};">
-          ${p.pawn.icon}
-        </div>
+        <div class="mono-player-pawn-avatar"></div>
         <div class="mono-player-meta">
           <div class="mono-player-name-row">
-            <span class="mono-player-name" style="color: ${p.color};">${p.name}</span>
+            <span class="mono-player-name">${p.name}</span>
             ${p.inJailTurns > 0 ? '<span class="mono-jail-badge">ISOLASI</span>' : ''}
           </div>
           <div class="mono-player-atp-row">
@@ -295,6 +328,7 @@ export class MonopolyEngine {
           </div>
         </div>
       `;
+      card.querySelector('.mono-player-pawn-avatar').appendChild(this.getPawnSprite(p, 'hud'));
       this.playersListEl.appendChild(card);
     });
   }
@@ -384,7 +418,10 @@ export class MonopolyEngine {
   setDiceFace(val) {
     if (!this.diceEl) return;
     this.diceEl.dataset.value = val;
-    this.diceEl.innerText = val;
+    // dadu pixel: 9 kotak, yang menyala sesuai angka
+    const pips = DICE_PIPS[val] || [];
+    this.diceEl.innerHTML = Array.from({ length: 9 }, (_, i) => `<i class="${pips.includes(i) ? 'on' : ''}"></i>`).join('');
+    this.diceEl.setAttribute('aria-label', `Dadu: ${val}`);
   }
 
   movePlayerSteps(player, steps) {
@@ -767,6 +804,8 @@ export class MonopolyEngine {
           this.quizModal.classList.add('hidden');
           this.finishTileAction();
         };
+        // layar pendek (HP): gulir supaya tombol lanjut langsung terlihat
+        requestAnimationFrame(() => btnContinue.scrollIntoView({ block: 'nearest' }));
       }
     }
   }

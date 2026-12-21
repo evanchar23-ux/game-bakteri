@@ -1,0 +1,804 @@
+/* ==========================================================================
+   TEMA PIXEL: BIO-MONOPOLY
+   Disamakan dengan home page & alur mulai main (flow_pixel.css):
+   panel biru tua, kertas terang, garis tepi gelap bersudut pixel,
+   bayangan keras, huruf Jersey 10 / Press Start 2P.
+   #monopoly-screen diberi class .px-flow di index.html, jadi latar arena,
+   tombol pixel (.btn-primary, .btn-secondary, .btn-icon-close) dan
+   variabel warna (--ink, --navy, --sun, ...) diambil dari flow_pixel.css.
+   Awalan "#monopoly-screen.px-flow:not(#_):not(#__)" sengaja dipakai supaya
+   spesifisitasnya mengalahkan style.css + friendly-theme.css.
+   ========================================================================== */
+
+#monopoly-screen.px-flow:not(#_):not(#__) {
+  --mono-line: 3px;
+  --pc: #1683e0; /* warna pemain (diisi dari JS) */
+}
+
+/* ---------- Huruf ---------- */
+#monopoly-screen.px-flow:not(#_):not(#__) :is(h1, h2, h3, h4, p, span, div, b, strong, small, li, label, button) {
+  font-family: var(--f) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.3px !important;
+  text-shadow: none !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) svg { shape-rendering: crispEdges; }
+
+/* ---------- Pola panel ---------- */
+/* panel biru tua (topbar, papan tengah, modal) */
+#monopoly-screen.px-flow:not(#_):not(#__) :is(.monopoly-topbar, .monopoly-center-hub, .mono-modal-card) {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 24px, rgba(255, 255, 255, 0.025) 24px 48px),
+    var(--navy) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow:
+    inset 0 0 0 3px var(--navy-hi),
+    inset 0 0 0 6px var(--navy-2),
+    0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+    0 10px 0 0 rgba(8, 14, 40, 0.5) !important;
+  animation: none !important;
+}
+/* panel kertas (sidebar, kotak isi) */
+#monopoly-screen.px-flow:not(#_):not(#__) :is(.mono-sidebar-block, .mono-mode-card, .guide-box, .prop-stat-box, .ws-box, .mono-quiz-feedback, .guide-kisi-alert, .event-effect-box) {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  box-shadow:
+    inset 0 -4px 0 0 var(--paper-2),
+    0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink),
+    0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+}
+
+/* ==========================================================================
+   BAR ATAS
+   ========================================================================== */
+#monopoly-screen.px-flow:not(#_):not(#__) .monopoly-container { padding: 12px 16px 14px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .monopoly-topbar {
+  padding: 8px 12px 8px 14px !important;
+  margin: 4px 4px 14px !important;
+  gap: 12px;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-icon {
+  width: 38px; height: 38px;
+  display: inline-flex !important; align-items: center; justify-content: center;
+  background: var(--sun) !important;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 -4px 0 #d99a22 !important;
+  filter: none !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-icon svg { stroke: var(--ink) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-icon svg circle { fill: var(--ink) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-titles h2 {
+  font-family: var(--f-title) !important;
+  font-size: clamp(14px, 1.4vw, 20px) !important;
+  line-height: 1.3 !important;
+  letter-spacing: 1px !important;
+  color: var(--sun) !important;
+  -webkit-text-fill-color: var(--sun) !important;
+  text-shadow: 3px 3px 0 var(--ink) !important;
+  margin: 0 0 2px !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-titles span { font-size: 19px !important; color: #d6e8ff !important; letter-spacing: 0.5px !important; }
+
+/* papan giliran */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-turn-banner {
+  background: var(--ink) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px var(--navy-hi), 0 0 0 6px var(--ink) !important;
+  padding: 4px 14px 6px !important;
+  gap: 10px !important;
+  min-width: 0;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-turn-banner span { color: #fff !important; font-size: 20px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-turn-banner b { color: var(--sun) !important; font-size: inherit !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .pulse-beacon {
+  flex: 0 0 auto;
+  width: 12px !important; height: 12px !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px #fff !important;
+  animation: pxBlink 1s steps(1) infinite !important;
+}
+
+/* tombol panduan: tombol pixel putih */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn {
+  background: linear-gradient(180deg, #ffffff 0 4px, #eef4ff 4px 50%, #dbe6fa 50% calc(100% - 5px), #b3c4e6 calc(100% - 5px) 100%) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 6px 0 0 rgba(8, 14, 40, 0.5) !important;
+  padding: 6px 14px 8px !important;
+  display: inline-flex !important; align-items: center; gap: 8px;
+  transition: transform 0.1s steps(2) !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn,
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn * { color: var(--ink) !important; font-size: 19px !important; letter-spacing: 1px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn:hover { transform: translateY(-2px); }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn:active { transform: translateY(3px); }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-topbar-actions { display: flex; align-items: center; gap: 14px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .monopoly-topbar .btn-icon-close { width: 42px !important; height: 42px !important; padding: 0 !important; }
+
+/* ==========================================================================
+   SIDEBAR: STATUS PEMAIN & HISTORI
+   ========================================================================== */
+#monopoly-screen.px-flow:not(#_):not(#__) .monopoly-sidebar { gap: 16px !important; padding: 4px 4px 8px; width: 290px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-sidebar-block { padding: 10px 12px 12px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-block-head,
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-block-head * {
+  color: #2d5596 !important;
+  font-size: 19px !important;
+  letter-spacing: 1.2px !important;
+  border: none !important;
+  margin-bottom: 8px !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-players-list { display: flex; flex-direction: column; gap: 10px; }
+
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-card {
+  background: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink), inset 6px 0 0 var(--pc) !important;
+  padding: 6px 8px 6px 14px !important;
+  display: flex !important; align-items: center; gap: 10px !important;
+  margin: 2px;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-card.active-turn {
+  background: #fff4cf !important;
+  box-shadow: 0 0 0 3px var(--ink), inset 6px 0 0 var(--pc), inset 0 0 0 3px var(--sun), 0 5px 0 3px rgba(8, 14, 40, 0.3) !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-pawn-avatar {
+  width: 46px !important; height: 46px !important;
+  flex: 0 0 auto;
+  border: none !important;
+  border-radius: 0 !important;
+  background: linear-gradient(180deg, #bfe6ff 0 60%, #9fd3fb 60%) !important;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 -4px 0 var(--pc) !important;
+  display: flex !important; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-meta { min-width: 0; flex: 1 1 auto; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-name { color: var(--ink) !important; font-size: 20px !important; line-height: 1 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-atp-row { display: flex; align-items: baseline; gap: 6px; margin: 3px 0 2px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-atp-label { color: var(--text-soft) !important; font-size: 16px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-atp-val {
+  font-family: var(--f-title) !important;
+  font-size: 12px !important;
+  color: #1d8f53 !important;
+  -webkit-text-fill-color: #1d8f53 !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-props-row { display: flex; justify-content: space-between; gap: 6px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-props-row span { color: var(--text-soft) !important; font-size: 15px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-jail-badge {
+  background: #ff9dbc !important; color: var(--ink) !important;
+  border-radius: 0 !important; border: none !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  font-size: 13px !important; padding: 0 5px !important; margin-left: 6px;
+}
+
+/* histori */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-list { gap: 6px; padding-right: 4px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-entry {
+  border: none !important;
+  border-bottom: 2px dashed var(--paper-2) !important;
+  border-radius: 0 !important;
+  background: none !important;
+  padding: 3px 0 5px !important;
+  font-size: 17px !important;
+  line-height: 1.1 !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-entry :is(span, b) { color: var(--text) !important; font-size: 17px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-entry .log-bullet { display: none !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag {
+  display: inline-block !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #a9dcff !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  padding: 0 5px 1px !important;
+  margin: 2px 6px 2px 2px !important;
+  font-size: 14px !important;
+  letter-spacing: 1px !important;
+  color: var(--ink) !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag.tag-quiz { background: #b4f5c9 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag.tag-event { background: #ffc0d3 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag.tag-start { background: var(--sun) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag.tag-jail { background: #d9c7ff !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag.tag-roll { background: #fff !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag:is(.tag-prop, .tag-rent) { background: #ffe79a !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag.tag-info { background: #e2e8f5 !important; }
+
+/* ==========================================================================
+   PAPAN
+   ========================================================================== */
+#monopoly-screen.px-flow:not(#_):not(#__) .monopoly-board { gap: 7px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 -4px 0 0 var(--paper-2),
+    0 0 0 3px var(--ink),
+    0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+  overflow: hidden !important;
+  transition: transform 0.1s steps(2) !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile:hover { transform: translateY(-3px) !important; border: none !important; }
+/* warna dasar per jenis petak */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile.tile-type-start { background: #ddf8e8 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile.tile-type-quiz { background: #e2f1ff !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile.tile-type-event { background: #ffe4ec !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile.tile-type-jail,
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile.tile-type-go_to_jail { background: #ece4ff !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile.tile-type-booster,
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile.tile-type-parking { background: #fff4cf !important; }
+
+/* pita harga / pemilik di atas petak */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-bar {
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: inset 0 -3px 0 0 var(--ink), inset 0 3px 0 0 rgba(255, 255, 255, 0.4) !important;
+  padding: 2px 5px 5px !important;
+  display: flex !important; align-items: center; justify-content: space-between; gap: 4px;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-bar span {
+  color: var(--ink) !important;
+  font-size: 15px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.5px !important;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-bar .tile-lvl-badge {
+  flex: 0 0 auto;
+  background: var(--sun) !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  border-radius: 0 !important;
+  padding: 0 4px !important;
+  font-size: 13px !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-icon,
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-icon * { color: #2d5596 !important; stroke-width: 2.2; filter: none !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .tile-type-event .mono-tile-icon,
+#monopoly-screen.px-flow:not(#_):not(#__) .tile-type-event .mono-tile-icon * { color: #c22f60 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .tile-type-start .mono-tile-icon,
+#monopoly-screen.px-flow:not(#_):not(#__) .tile-type-start .mono-tile-icon * { color: #1d8f53 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) :is(.tile-type-jail, .tile-type-go_to_jail) .mono-tile-icon,
+#monopoly-screen.px-flow:not(#_):not(#__) :is(.tile-type-jail, .tile-type-go_to_jail) .mono-tile-icon * { color: #6a3fc2 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-name {
+  color: var(--ink) !important; font-size: 19px !important; line-height: 0.95 !important;
+  white-space: normal !important; text-overflow: clip !important; overflow: hidden !important;
+  display: -webkit-box !important; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-sub { color: var(--text-soft) !important; font-size: 14px !important; line-height: 1 !important; }
+
+/* bidak: sprite karakter pixel di atas alas warna pemain */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-pawn-token {
+  width: 34px !important; height: 34px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 -5px 0 0 var(--pc), 0 4px 0 1px rgba(8, 14, 40, 0.35) !important;
+  display: flex !important; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+  animation: monoPawnHop 0.9s steps(2) infinite !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-pawn-token + .mono-pawn-token { animation-delay: 0.45s !important; }
+@keyframes monoPawnHop { 50% { transform: translateY(-3px); } }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-pawn-sprite {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  image-rendering: pixelated;
+  padding: 1px 1px 4px;
+  box-sizing: border-box;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) canvas.mono-pawn-sprite { padding: 2px 2px 5px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-player-pawn-avatar .mono-pawn-sprite { padding: 2px 2px 5px; }
+
+/* ==========================================================================
+   PAPAN TENGAH: DADU
+   ========================================================================== */
+#monopoly-screen.px-flow:not(#_):not(#__) .monopoly-center-hub { padding: 16px !important; gap: 4px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .hub-tag {
+  background: var(--sun) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #e3a842 !important;
+  color: var(--ink) !important;
+  font-size: 18px !important;
+  letter-spacing: 1.5px !important;
+  padding: 1px 12px 4px !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-hub-step-callout {
+  background: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 -4px 0 var(--paper-2) !important;
+  color: var(--ink) !important;
+  font-size: 19px !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.8px !important;
+  padding: 6px 12px 8px !important;
+  margin: 10px 0 4px !important;
+  text-align: center;
+  max-width: 92%;
+  animation: none !important;
+}
+/* dadu pixel: 9 titik, yang menyala sesuai angka */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-stage { perspective: none !important; margin: 12px 0 18px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube {
+  width: 72px !important; height: 72px !important;
+  background: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset 0 -6px 0 0 #dbe6fa,
+    0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink),
+    0 10px 0 0 rgba(8, 14, 40, 0.5) !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  padding: 9px 9px 13px !important;
+  box-sizing: border-box;
+  font-size: 0 !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube i { width: 12px; height: 12px; background: transparent; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube i.on { background: var(--ink); box-shadow: inset -3px -3px 0 #3c4a72; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube[data-value="1"] i.on,
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube[data-value="6"] i.on { background: #e0507f; box-shadow: inset -3px -3px 0 #a3264f; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube.rolling { animation: monoDiceShake 0.36s steps(4) infinite !important; }
+@keyframes monoDiceShake {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(-4px, -6px) rotate(-12deg); }
+  50%  { transform: translate(4px, 0) rotate(8deg); }
+  75%  { transform: translate(-2px, -4px) rotate(-6deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .btn-roll-dice {
+  --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53;
+  padding: 8px 26px 11px !important;
+  margin: 2px 0 10px !important;
+  font-size: 22px !important;
+  display: inline-flex !important; align-items: center; gap: 4px;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .btn-roll-dice:disabled {
+  --b1: #e3e9f5; --b2: #c3cde2; --b3: #b3bfd8; --b4: #8f9bb8;
+  cursor: wait;
+  transform: none !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-hub-hint span { color: #d6e8ff !important; font-size: 18px !important; line-height: 1.1 !important; }
+
+/* ==========================================================================
+   MODAL DI DALAM MONOPOLI
+   ========================================================================== */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-overlay-modal {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    rgba(14, 24, 58, 0.72) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card { padding: 20px 24px 22px !important; max-height: calc(100dvh - 40px) !important; overflow-y: auto !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert p b { display: inline !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-atp-val { white-space: nowrap; }
+/* teks di atas biru tua */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card :is(p, span, div, b, strong, h4) { color: #d6e8ff !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card :is(h2, h3, .event-title, .prop-modal-title, .winner-title) {
+  font-family: var(--f-title) !important;
+  font-size: clamp(14px, 1.5vw, 20px) !important;
+  line-height: 1.4 !important;
+  letter-spacing: 1px !important;
+  color: var(--sun) !important;
+  -webkit-text-fill-color: var(--sun) !important;
+  text-shadow: 3px 3px 0 var(--ink) !important;
+  margin: 6px 0 !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card p { font-size: 20px !important; line-height: 1.15 !important; }
+
+/* papan label kuning: PILIH CARA MAIN, KUIS!, KARTU KEJADIAN, ... */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card :is(.modal-subtitle-tag, .quiz-badge, .event-header-badge, .prop-modal-badge, .winner-subtitle) {
+  display: inline-flex !important;
+  width: fit-content !important;
+  align-self: flex-start;
+  background: var(--sun) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -3px 0 0 #e3a842 !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  font-size: 18px !important;
+  letter-spacing: 1px !important;
+  padding: 1px 12px 4px !important;
+  margin: 3px 3px 6px !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card :is(.event-header-badge, .prop-modal-badge, .winner-subtitle) { align-self: center; }
+
+/* teks di atas kertas = tinta gelap */
+#monopoly-screen.px-flow:not(#_):not(#__) :is(.mono-mode-card, .guide-box, .prop-stat-box, .ws-box, .mono-quiz-feedback, .guide-kisi-alert, .event-effect-box) :is(h3, h4, p, span, div, b, strong) {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  text-shadow: none !important;
+}
+
+/* ---------- Pilih mode ---------- */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-setup-options { gap: 18px !important; margin-top: 12px !important; padding: 4px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-mode-card { padding: 14px 14px 16px !important; transition: transform 0.12s steps(2) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-mode-card:hover { transform: translateY(-4px) !important; border: none !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-start-ai { background: #eaf6ff !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-start-pass { background: #e8fbef !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mode-icon-wrap {
+  width: 56px; height: 56px; margin: 4px auto 10px !important;
+  display: flex !important; align-items: center; justify-content: center;
+  background: #fff !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -4px 0 0 #dfe9fb !important;
+  border-radius: 0 !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mode-icon-wrap svg { stroke: #2d5596 !important; width: 32px; height: 32px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mode-icon-wrap svg circle { fill: #2d5596 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card .mono-mode-card h3 {
+  font-family: var(--f-title) !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  text-shadow: none !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-mode-card .mode-sub { color: #2d5596 !important; -webkit-text-fill-color: #2d5596 !important; font-size: 19px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-mode-card p { color: var(--text-soft) !important; -webkit-text-fill-color: var(--text-soft) !important; font-size: 18px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-start-pass .btn-secondary { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-start-pass .btn-secondary,
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-start-pass .btn-secondary * { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 2px 2px 0 rgba(15, 25, 70, 0.55) !important; }
+
+/* ---------- Kuis ---------- */
+#monopoly-screen.px-flow:not(#_):not(#__) .quiz-card { max-width: 640px !important; align-items: stretch !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .quiz-head-left { display: flex; flex-direction: column; gap: 4px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .quiz-category { color: #d6e8ff !important; font-size: 18px !important; letter-spacing: 1px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .quiz-timer-badge {
+  background: #ff9dbc !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px var(--ink), inset 0 -3px 0 #e0507f !important;
+  padding: 2px 10px 4px !important;
+  display: inline-flex !important; align-items: center; gap: 6px;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .quiz-timer-badge,
+#monopoly-screen.px-flow:not(#_):not(#__) .quiz-timer-badge * { color: var(--ink) !important; font-size: 20px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-kisi-banner {
+  background: rgba(8, 16, 44, 0.45) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--navy-hi) !important;
+  padding: 4px 10px 6px !important;
+  margin: 10px 2px !important;
+  display: flex; align-items: center; gap: 8px;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-kisi-banner svg { stroke: var(--sun) !important; flex: 0 0 auto; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-kisi-banner span { color: #d6e8ff !important; font-size: 17px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-kisi-banner b { color: var(--sun) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card .quiz-question-text {
+  font-family: var(--f) !important;
+  font-size: 26px !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.5px !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 2px 2px 0 var(--ink) !important;
+  margin: 6px 2px 14px !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-options-grid { gap: 14px !important; padding: 4px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn {
+  background: var(--paper) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 -4px 0 var(--paper-2), 0 0 0 3px var(--ink), 0 6px 0 1px rgba(8, 14, 40, 0.45) !important;
+  padding: 8px 12px 10px !important;
+  display: flex !important; align-items: center; justify-content: flex-start !important; gap: 10px;
+  text-align: left !important;
+  transition: transform 0.1s steps(2) !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn:not(:disabled):hover { transform: translateY(-3px); background: #fff4cf !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn:not(:disabled):active { transform: translateY(3px); }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn .opt-label { color: var(--ink) !important; font-size: 20px !important; line-height: 1.05 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn .opt-key {
+  flex: 0 0 auto;
+  width: 28px !important; height: 28px !important;
+  display: inline-flex !important; align-items: center; justify-content: center;
+  background: var(--navy-2) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  color: #fff !important;
+  font-family: var(--f-title) !important;
+  font-size: 11px !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn.correct { background: #b4f5c9 !important; box-shadow: inset 0 -4px 0 #4fd68a, 0 0 0 3px var(--ink), 0 6px 0 1px rgba(8, 14, 40, 0.45) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn.correct .opt-key { background: #1d8f53 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn.wrong { background: #ffc0d3 !important; box-shadow: inset 0 -4px 0 #ff7aa3, 0 0 0 3px var(--ink), 0 6px 0 1px rgba(8, 14, 40, 0.45) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn.wrong .opt-key { background: #c22f60 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn:disabled:not(.correct):not(.wrong) { opacity: 0.6; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-feedback { padding: 10px 12px 12px !important; margin: 16px 4px 4px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-feedback .feedback-badge {
+  display: inline-block !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 1px 10px 3px !important;
+  margin: 2px 2px 8px !important;
+  font-size: 18px !important;
+  letter-spacing: 1px !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-feedback .feedback-badge.correct { background: #b4f5c9 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-feedback .feedback-badge.wrong { background: #ffc0d3 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .feedback-kisi-ref {
+  background: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink), inset 5px 0 0 var(--navy-hi) !important;
+  padding: 4px 10px 6px 14px !important;
+  margin: 2px 2px 8px !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .feedback-kisi-ref .fk-tag { color: #2d5596 !important; -webkit-text-fill-color: #2d5596 !important; font-size: 15px !important; letter-spacing: 1px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .feedback-kisi-ref .fk-val { font-size: 17px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .feedback-explanation,
+#monopoly-screen.px-flow:not(#_):not(#__) .feedback-explanation * { font-size: 18px !important; line-height: 1.12 !important; color: var(--text-soft) !important; -webkit-text-fill-color: var(--text-soft) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .feedback-explanation b { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-quiz-continue { margin-top: 12px !important; }
+
+/* ---------- Kartu kejadian ---------- */
+#monopoly-screen.px-flow:not(#_):not(#__) .event-card { text-align: center; max-width: 460px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .event-icon-circle {
+  width: 64px !important; height: 64px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #ffe4ec !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), inset 0 -5px 0 0 #ffc0d3 !important;
+  display: flex !important; align-items: center; justify-content: center;
+  margin: 4px auto 10px !important;
+  animation: none !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .event-icon-circle,
+#monopoly-screen.px-flow:not(#_):not(#__) .event-icon-circle * { color: #c22f60 !important; stroke: #c22f60; filter: none !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .event-icon-circle svg { width: 36px; height: 36px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .event-effect-box { padding: 8px 12px 10px !important; margin: 10px 4px 4px !important; align-self: stretch; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-event-effect-pill {
+  display: inline-block !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: #b4f5c9 !important;
+  box-shadow: 0 0 0 2px var(--ink) !important;
+  padding: 1px 12px 3px !important;
+  font-family: var(--f-title) !important;
+  font-size: 12px !important;
+  line-height: 1.8 !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-event-effect-pill.negative { background: #ffc0d3 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-event-effect-pill.neutral { background: #a9dcff !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-event-ok { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; margin-top: 20px !important; }
+
+/* ---------- Beli pos organ ---------- */
+#monopoly-screen.px-flow:not(#_):not(#__) .prop-card { text-align: center; max-width: 480px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .prop-stats-row { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px !important; width: 100%; margin: 10px 0 6px !important; padding: 4px; box-sizing: border-box; }
+#monopoly-screen.px-flow:not(#_):not(#__) .prop-stat-box { padding: 8px 10px 10px !important; display: flex !important; flex-direction: column; gap: 4px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .prop-stat-box .ps-label { color: #2d5596 !important; -webkit-text-fill-color: #2d5596 !important; font-size: 16px !important; letter-spacing: 1px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .prop-stat-box .ps-val { font-family: var(--f-title) !important; font-size: 13px !important; line-height: 1.6 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .prop-modal-actions { display: flex; gap: 16px !important; justify-content: center; flex-wrap: wrap; margin-top: 16px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-prop-buy { --b1: #ffe79a; --b2: #ffd36b; --b3: #f7bf45; --b4: #d99a22; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-prop-buy,
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-prop-buy * { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; text-shadow: none !important; }
+
+/* ---------- Pemenang ---------- */
+#monopoly-screen.px-flow:not(#_):not(#__) .winner-card { text-align: center; max-width: 480px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .winner-trophy {
+  width: 76px; height: 76px;
+  display: flex !important; align-items: center; justify-content: center;
+  margin: 4px auto 10px !important;
+  background: var(--sun) !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: 0 -4px 0 0 var(--ink), 0 4px 0 0 var(--ink), -4px 0 0 0 var(--ink), 4px 0 0 0 var(--ink), inset 0 -6px 0 0 #d99a22 !important;
+  filter: none !important;
+  animation: monoPawnHop 0.9s steps(2) infinite !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .winner-trophy svg { stroke: var(--ink) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .winner-title { color: var(--sun) !important; -webkit-text-fill-color: var(--sun) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .winner-stats-summary { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px !important; width: 100%; margin: 12px 0 4px !important; padding: 4px; box-sizing: border-box; }
+#monopoly-screen.px-flow:not(#_):not(#__) .ws-box { padding: 8px 10px 10px !important; display: flex !important; flex-direction: column; gap: 4px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .ws-box .ws-label { color: #2d5596 !important; -webkit-text-fill-color: #2d5596 !important; font-size: 16px !important; letter-spacing: 1px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .ws-box .ws-val { font-family: var(--f-title) !important; font-size: 12px !important; line-height: 1.6 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .winner-actions-row { display: flex; gap: 16px !important; justify-content: center; flex-wrap: wrap; margin-top: 16px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-winner-again { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+
+/* ---------- Panduan ---------- */
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-card { max-width: 860px !important; align-items: stretch !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mgh-left { display: flex; flex-direction: column; align-items: flex-start; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-head .btn-icon-close { width: 42px !important; height: 42px !important; padding: 0 !important; flex: 0 0 auto; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-body { padding: 4px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert { background: #fff4cf !important; padding: 8px 12px 10px !important; margin: 6px 0 16px !important; display: flex; gap: 10px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert svg { stroke: #a86a00 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert > div > b { color: #a86a00 !important; -webkit-text-fill-color: #a86a00 !important; font-size: 18px !important; letter-spacing: 0.8px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert p,
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert p b { font-size: 17px !important; line-height: 1.12 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-section-grid { gap: 16px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-box { padding: 10px 12px 12px !important; display: flex; gap: 10px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .gb-icon {
+  flex: 0 0 auto;
+  width: 40px !important; height: 40px !important;
+  display: flex !important; align-items: center; justify-content: center;
+  background: #fff !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 2px var(--ink), inset 0 -4px 0 #dfe9fb !important;
+}
+#monopoly-screen.px-flow:not(#_):not(#__) .gb-icon svg { width: 22px; height: 22px; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-box h4 { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; font-size: 20px !important; line-height: 1 !important; margin: 0 0 4px !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-box p,
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-box p * { color: var(--text-soft) !important; -webkit-text-fill-color: var(--text-soft) !important; font-size: 17px !important; line-height: 1.12 !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .guide-box p b { color: var(--ink) !important; -webkit-text-fill-color: var(--ink) !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-foot { display: flex; justify-content: center; padding-top: 16px !important; border: none !important; }
+#monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-guide-ok { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+
+/* ---------- Pesan melayang (ditempel ke body oleh JS) ---------- */
+.mono-toast-pop:not(#_):not(#__) {
+  background: #fff !important;
+  border: 0 solid !important;            /* warna garis diisi dari JS (inline border-color) */
+  border-left-width: 10px !important;
+  border-radius: 0 !important;
+  box-shadow: 0 0 0 3px #1b1f3b, 0 7px 0 3px rgba(8, 14, 40, 0.45) !important;
+  color: #1b1f3b !important;
+  font-family: 'Jersey 10', 'Fredoka', monospace !important;
+  font-weight: 400 !important;
+  font-size: 22px !important;
+  letter-spacing: 0.8px !important;
+  text-shadow: none !important;
+  padding: 6px 16px 8px 12px !important;
+  backdrop-filter: none !important;
+}
+
+/* ==========================================================================
+   LAYAR KECIL / HP
+   ========================================================================== */
+@media (max-height: 600px), (max-width: 860px) {
+  #monopoly-screen.px-flow:not(#_):not(#__) .monopoly-container { padding: 6px 10px 8px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .monopoly-topbar { padding: 5px 8px !important; margin: 3px 3px 9px !important; gap: 8px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-icon { width: 28px; height: 28px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-icon svg { width: 18px; height: 18px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-titles h2 { font-size: 11px !important; text-shadow: 2px 2px 0 var(--ink) !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-titles span { display: none !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-turn-banner { padding: 2px 10px 4px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-turn-banner span { font-size: 16px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn { padding: 3px 10px 5px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn,
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn * { font-size: 15px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn svg { width: 14px; height: 14px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .monopoly-topbar .btn-icon-close { width: 32px !important; height: 32px !important; }
+
+  #monopoly-screen.px-flow:not(#_):not(#__) .monopoly-sidebar { width: 190px; gap: 10px !important; padding: 3px 3px 6px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-sidebar-block { padding: 6px 8px 8px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-block-head,
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-block-head * { font-size: 14px !important; margin-bottom: 5px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-players-list { gap: 7px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-player-card { padding: 4px 6px 4px 10px !important; gap: 7px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-player-pawn-avatar { width: 32px !important; height: 32px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-player-name { font-size: 15px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-atp-label { font-size: 13px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-atp-val { font-size: 9px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-player-atp-row { margin: 1px 0; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-player-props-row span { font-size: 12px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-log-entry,
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-log-entry :is(span, b) { font-size: 13px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-log-tag { font-size: 11px !important; padding: 0 3px !important; margin: 1px 4px 1px 2px !important; }
+
+  #monopoly-screen.px-flow:not(#_):not(#__) .monopoly-board { gap: 4px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile { box-shadow: inset 0 -3px 0 0 var(--paper-2), 0 0 0 2px var(--ink), 0 3px 0 0 rgba(8, 14, 40, 0.45) !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-bar { padding: 1px 2px 3px !important; box-shadow: inset 0 -2px 0 0 var(--ink) !important; justify-content: center; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-bar span { font-size: 10px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-bar .tile-lvl-badge { display: none !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-name { font-size: 11px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-sub { display: none !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-pawn-token { width: 20px !important; height: 20px !important; box-shadow: 0 0 0 2px var(--ink), inset 0 -3px 0 0 var(--pc) !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-pawn-sprite { padding: 0 0 3px; }
+
+  #monopoly-screen.px-flow:not(#_):not(#__) .monopoly-center-hub { padding: 8px !important; box-shadow: inset 0 0 0 2px var(--navy-hi), inset 0 0 0 4px var(--navy-2), 0 0 0 3px var(--ink), 0 5px 0 2px rgba(8, 14, 40, 0.5) !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .hub-tag { font-size: 12px !important; padding: 0 8px 2px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-hub-step-callout { font-size: 12px !important; padding: 3px 6px 5px !important; margin: 6px 0 2px !important; box-shadow: 0 0 0 2px var(--ink), inset 0 -3px 0 var(--paper-2) !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-stage { margin: 6px 0 9px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube { width: 40px !important; height: 40px !important; padding: 5px 5px 8px !important; box-shadow: inset 0 -4px 0 0 #dbe6fa, 0 0 0 3px var(--ink), 0 5px 0 2px rgba(8, 14, 40, 0.5) !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube i { width: 6px; height: 6px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-dice-cube i.on { box-shadow: inset -2px -2px 0 #3c4a72; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .btn-roll-dice { font-size: 14px !important; padding: 3px 10px 6px !important; margin: 0 0 4px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .btn-roll-dice svg { width: 12px; height: 12px; }
+
+  /* modal */
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-overlay-modal { padding: 8px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card { padding: 12px 16px 14px !important; max-height: calc(100dvh - 20px) !important; max-width: min(640px, 94vw) !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card :is(h2, h3, .event-title, .prop-modal-title, .winner-title) { font-size: 12px !important; text-shadow: 2px 2px 0 var(--ink) !important; margin: 3px 0 !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card p { font-size: 16px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card :is(.modal-subtitle-tag, .quiz-badge, .event-header-badge, .prop-modal-badge, .winner-subtitle) { font-size: 14px !important; padding: 0 8px 2px !important; margin: 3px 3px 4px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card :is(.btn-primary, .btn-secondary, .glow-btn) { font-size: 16px !important; padding: 4px 14px 7px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-setup-options { gap: 12px !important; margin-top: 6px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-mode-card { padding: 8px 10px 10px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mode-icon-wrap { width: 36px; height: 36px; margin: 2px auto 6px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mode-icon-wrap svg { width: 22px; height: 22px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card .mono-mode-card h3 { font-size: 9px !important; margin: 2px 0 !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-mode-card .mode-sub { font-size: 14px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-mode-card p { font-size: 13px !important; margin: 2px 0 4px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .quiz-category { font-size: 14px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .quiz-timer-badge,
+  #monopoly-screen.px-flow:not(#_):not(#__) .quiz-timer-badge * { font-size: 15px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-kisi-banner { margin: 6px 2px !important; padding: 2px 8px 4px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-kisi-banner span { font-size: 13px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-modal-card .quiz-question-text { font-size: 18px !important; margin: 2px 2px 8px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-options-grid { gap: 9px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn { padding: 4px 8px 6px !important; gap: 6px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn .opt-label { font-size: 15px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-opt-btn .opt-key { width: 20px !important; height: 20px !important; font-size: 8px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-feedback { padding: 6px 8px 8px !important; margin: 10px 3px 3px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-feedback .feedback-badge { font-size: 14px !important; margin-bottom: 5px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .feedback-kisi-ref { margin-bottom: 5px !important; padding: 2px 8px 4px 12px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .feedback-kisi-ref .fk-tag { font-size: 12px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .feedback-kisi-ref .fk-val { font-size: 13px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .feedback-explanation,
+  #monopoly-screen.px-flow:not(#_):not(#__) .feedback-explanation * { font-size: 14px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-quiz-continue { margin-top: 8px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .event-icon-circle { width: 44px !important; height: 44px !important; margin: 2px auto 6px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .event-icon-circle svg { width: 26px; height: 26px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) #btn-mono-event-ok { margin-top: 12px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .prop-stat-box .ps-label,
+  #monopoly-screen.px-flow:not(#_):not(#__) .ws-box .ws-label { font-size: 13px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .prop-stat-box .ps-val,
+  #monopoly-screen.px-flow:not(#_):not(#__) .ws-box .ws-val { font-size: 10px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) :is(.prop-modal-actions, .winner-actions-row) { margin-top: 10px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .winner-trophy { width: 52px; height: 52px; margin: 2px auto 6px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .winner-trophy svg { width: 32px; height: 32px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert { margin: 4px 0 10px !important; padding: 5px 8px 7px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert > div > b { font-size: 14px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert p,
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-kisi-alert p b { font-size: 13px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-section-grid { gap: 10px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-box { padding: 6px 8px 8px !important; gap: 7px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .gb-icon { width: 30px !important; height: 30px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .gb-icon svg { width: 16px; height: 16px; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-box h4 { font-size: 15px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-box p,
+  #monopoly-screen.px-flow:not(#_):not(#__) .guide-box p * { font-size: 13px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-foot { padding-top: 10px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-head .btn-icon-close { width: 32px !important; height: 32px !important; }
+  .mono-toast-pop:not(#_):not(#__) { font-size: 17px !important; padding: 3px 12px 5px 10px !important; }
+}
+
+/* HP mendatar: papan harus muat penuh di sisa tinggi layar */
+@media (max-height: 600px), (max-width: 860px) {
+  #monopoly-screen.px-flow:not(#_):not(#__) .monopoly-board-wrapper {
+    width: min(calc(100dvh - 86px), calc(100vw - 232px), 420px) !important;
+    max-height: none !important;
+  }
+  #monopoly-screen.px-flow:not(#_):not(#__) .monopoly-board-viewport { padding: 3px !important; overflow: visible !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-player-props-row span:last-child { display: none !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-content { padding: 1px 2px !important; gap: 0 !important; justify-content: center !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-icon { width: 16px !important; height: 16px !important; margin: 0 auto !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-icon svg { width: 16px !important; height: 16px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-tile-name { -webkit-line-clamp: 1; line-clamp: 1; font-size: 11px !important; line-height: 1 !important; text-align: center; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .tile-type-property .mono-tile-name { display: none !important; }
+}
+@media (max-height: 600px), (max-width: 860px) {
+  /* kuis lebih ringkas: kategori sebaris dengan label, kisi-kisi tidak diulang di umpan balik */
+  #monopoly-screen.px-flow:not(#_):not(#__) .quiz-head-left { flex-direction: row !important; align-items: center !important; gap: 10px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .feedback-kisi-ref { display: none !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-quiz-feedback .feedback-badge { margin: 0 2px 4px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-titles h2 { white-space: nowrap; }
+}
+/* layar sempit: tombol panduan cukup ikon */
+@media (max-width: 720px) {
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn span { display: none !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn { padding: 5px 8px 7px !important; }
+  #monopoly-screen.px-flow:not(#_):not(#__) .mono-guide-btn svg { width: 18px; height: 18px; }
+}

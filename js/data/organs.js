@@ -337,8 +337,7 @@ export const SUBJECT_DATA = [
     internalScale: { x: 0.65, y: 0.86, z: 0.65 },
     organs: [
       { id: 'brain', cx: 150, cy: 65 },
-      { id: 'stomach', cx: 165, cy: 230 },
-      { id: 'lungs', cx: 150, cy: 175 }
+      { id: 'stomach', cx: 165, cy: 230 }
     ]
   }
 ];
