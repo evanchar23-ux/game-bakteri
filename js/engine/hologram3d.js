@@ -529,6 +529,63 @@ export class Hologram3DViewer {
     }
   }
 
+  /**
+   * Label titik organ yang berdekatan bisa saling tumpuk (mis. "DARAH" & "PARU").
+   * Label yang bertabrakan dipindah ke sisi seberang; bila masih tabrakan, digeser naik/turun.
+   */
+  resolveLabelCollisions(width) {
+    const items = [];
+    Object.keys(this.organs).forEach((organKey) => {
+      const node = document.getElementById(`hotspot-${organKey}`);
+      const label = node && node.querySelector('.hotspot-label');
+      if (!label) return;
+      const m = /translate\(([-\d.]+),\s*([-\d.]+)\)/.exec(node.getAttribute('transform') || '');
+      if (!m) return;
+      let w = 60;
+      try { w = label.getComputedTextLength() || w; } catch (e) { /* belum dirender */ }
+      label.setAttribute('y', '0');
+      items.push({ label, x: +m[1], y: +m[2], w, side: label.getAttribute('text-anchor') === 'end' ? -1 : 1, dy: 0 });
+    });
+
+    const box = (it) => {
+      const x0 = it.side > 0 ? it.x + 24 : it.x - 24 - it.w;
+      return { x0, x1: x0 + it.w, y0: it.y + it.dy - 11, y1: it.y + it.dy + 11 };
+    };
+    const hits = (a, b) => {
+      const p = box(a);
+      const q = box(b);
+      return p.x0 < q.x1 + 4 && q.x0 < p.x1 + 4 && p.y0 < q.y1 && q.y0 < p.y1;
+    };
+    const fits = (it) => { const b = box(it); return b.x0 >= 0 && b.x1 <= width; };
+    // label juga tidak boleh menutupi titik organ lain (lingkaran ±16px)
+    const onPin = (it) => {
+      const b = box(it);
+      return items.some((o) => o !== it && b.x0 < o.x + 16 && o.x - 16 < b.x1 && b.y0 < o.y + 16 && o.y - 16 < b.y1);
+    };
+    const bad = (it, placed) => onPin(it) || placed.some((p) => hits(it, p));
+
+    items.sort((a, b) => a.y - b.y);
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const placed = items.slice(0, i);
+      if (!bad(it, placed)) continue;
+      // 1) coba sisi seberang
+      it.side = -it.side;
+      if (fits(it) && !bad(it, placed)) continue;
+      it.side = -it.side;
+      // 2) geser naik/turun sampai bebas
+      const tries = [-22, 22, -36, 36];
+      const free = tries.find((d) => { it.dy = d; return !bad(it, placed); });
+      if (free === undefined) it.dy = 0;
+    }
+
+    items.forEach((it) => {
+      it.label.setAttribute('x', it.side > 0 ? '24' : '-24');
+      it.label.setAttribute('text-anchor', it.side > 0 ? 'start' : 'end');
+      it.label.setAttribute('y', String(it.dy));
+    });
+  }
+
   updateHotspotsProjection() {
     if (!this.camera || !this.container) return;
     const width = this.container.clientWidth || 340;
@@ -579,6 +636,8 @@ export class Hologram3DViewer {
         node.style.filter = 'none';
       }
     });
+
+    this.resolveLabelCollisions(width);
 
     // Update telemetry angle readout
     if (this.angleDisplay && this.controls) {

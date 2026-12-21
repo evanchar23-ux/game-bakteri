@@ -6,7 +6,7 @@
 
 import { IMMUNE_CELLS } from './data/cells.js';
 import { PATHOGENS } from './data/pathogens.js';
-import { ORGAN_STAGES, SUBJECT_DATA } from './data/organs.js';
+import { ORGAN_STAGES, SUBJECT_DATA, ORGAN_SHORT_NAMES } from './data/organs.js';
 import { CYTOKINE_UPGRADES } from './data/upgrades.js';
 import { PICKUP_TYPES } from './data/items.js';
 import { IMMUNOPEDIA_DATA } from './data/immunopediaData.js';
@@ -1527,7 +1527,7 @@ export class Game {
           svgIcon = `<path d="M7 6c0-2.2 1.8-4 4-4s4 1.8 4 4c0 3.3-2 6-4 9-2-3-4-5.7-4-9z" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>`;
         }
 
-        const labelText = organData.name.split(' ')[0].toUpperCase();
+        const labelText = (ORGAN_SHORT_NAMES[organKey] || organData.name.split(' ')[0]).toUpperCase();
         const alignLeft = orgDef.cx < 160;
 
         const nodeHtml = `
@@ -1704,6 +1704,7 @@ export class Game {
         <div class="chip-icon-box" style="color: ${organ.colorTheme}">${organ.icon}</div>
         <div class="chip-text-wrap">
           <span class="chip-organ-name">${organ.name}</span>
+          <span class="chip-organ-short">${ORGAN_SHORT_NAMES[organ.id] || organ.name}</span>
           <span class="chip-organ-sub">${organ.subtitle}</span>
         </div>
       `;

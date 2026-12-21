@@ -49,6 +49,8 @@ export class MonopolyEngine {
     this.guideModal = document.getElementById('monopoly-guide-modal');
 
     this.timerInterval = null;
+    // Nomor sesi: naik setiap papan direset/ditutup, sehingga timer dari permainan lama berhenti sendiri
+    this.session = 0;
     this.setupListeners();
   }
 
@@ -198,7 +200,26 @@ export class MonopolyEngine {
     this.updateTurnUI();
   }
 
+  /** setTimeout yang otomatis batal bila sesi papan sudah berganti (ditutup / mulai ulang). */
+  later(fn, ms) {
+    const sid = this.session;
+    return setTimeout(() => { if (sid === this.session) fn(); }, ms);
+  }
+
+  /** Hentikan semua proses giliran yang masih berjalan & tutup semua popup permainan. */
+  cancelPending() {
+    this.session++;
+    if (this.timerInterval) { clearInterval(this.timerInterval); this.timerInterval = null; }
+    this.isRolling = false;
+    this.isTurnProcessing = false;
+    if (this.diceEl) this.diceEl.classList.remove('rolling');
+    [this.quizModal, this.eventModal, this.propertyModal, this.winnerModal, this.guideModal].forEach((m) => {
+      if (m) m.classList.add('hidden');
+    });
+  }
+
   resetBoardState() {
+    this.cancelPending();
     this.tiles = JSON.parse(JSON.stringify(BOARD_TILES));
     this.usedQuestions.clear();
     this.usedEvents.clear();
@@ -347,7 +368,7 @@ export class MonopolyEngine {
         this.btnRoll.disabled = true;
         this.btnRoll.innerHTML = `<span>MEMPROSES GILIRAN AI...</span>`;
         this.setStepHint(`GILIRAN ${player.name.toUpperCase()}: SEDANG MENGHITUNG STRATEGI...`);
-        setTimeout(() => this.handleAIRoll(), 900);
+        this.later(() => this.handleAIRoll(), 900);
       } else {
         this.btnRoll.disabled = false;
         this.btnRoll.innerHTML = `
@@ -385,7 +406,7 @@ export class MonopolyEngine {
       this.addLog(`<span class="mono-log-tag tag-jail">ISOLASI</span> ${player.name} menjalani masa karantina dan istirahat di petak isolasi.`);
       this.setStepHint(`ISOLASI MEDIS: ${player.name} menyelesaikan masa karantina.`);
       this.isRolling = false;
-      setTimeout(() => this.nextTurn(), 1200);
+      this.later(() => this.nextTurn(), 1200);
       return;
     }
 
@@ -403,7 +424,7 @@ export class MonopolyEngine {
     // Random roll 1..6
     const rollValue = Math.floor(Math.random() * 6) + 1;
 
-    setTimeout(() => {
+    this.later(() => {
       if (this.diceEl) {
         this.diceEl.classList.remove('rolling');
         this.setDiceFace(rollValue);
@@ -426,7 +447,9 @@ export class MonopolyEngine {
 
   movePlayerSteps(player, steps) {
     let stepsLeft = steps;
+    const sid = this.session;
     const stepInterval = setInterval(() => {
+      if (sid !== this.session) { clearInterval(stepInterval); return; }
       if (stepsLeft > 0) {
         player.position = (player.position + 1) % this.tiles.length;
         stepsLeft--;
@@ -447,7 +470,7 @@ export class MonopolyEngine {
       } else {
         clearInterval(stepInterval);
         this.isRolling = false;
-        setTimeout(() => this.handleTileLanding(player), 500);
+        this.later(() => this.handleTileLanding(player), 500);
       }
     }, 480);
   }
@@ -463,7 +486,7 @@ export class MonopolyEngine {
         this.addLog(`<span class="mono-log-tag tag-start">BONUS</span> ${player.name} mendarat tepat di Base Sumsum Tulang (+100 ATP)!`);
         this.showToast(`Bonus Tepat Start +100 ATP!`, '#1683e0');
         this.setStepHint(`BONUS TEPAT START: +100 ATP!`);
-        setTimeout(() => this.finishTileAction(), 1000);
+        this.later(() => this.finishTileAction(), 1000);
         break;
 
       case 'property':
@@ -483,7 +506,7 @@ export class MonopolyEngine {
         this.addLog(`<span class="mono-log-tag tag-start">DETOKS</span> ${player.name} menikmati relaksasi detoksifikasi hati (+50 ATP).`);
         this.showToast(`Detoksifikasi Hepar +50 ATP!`, '#00ffcc');
         this.setStepHint(`DETOKSIFIKASI HEPAR: +50 ATP`);
-        setTimeout(() => this.finishTileAction(), 1000);
+        this.later(() => this.finishTileAction(), 1000);
         break;
 
       case 'go_to_jail':
@@ -493,13 +516,13 @@ export class MonopolyEngine {
         player.position = 5; // Jail tile
         player.inJailTurns = 1;
         this.renderPawns();
-        setTimeout(() => this.finishTileAction(), 1200);
+        this.later(() => this.finishTileAction(), 1200);
         break;
 
       case 'jail':
         this.addLog(`<span class="mono-log-tag tag-jail">SINGGAH</span> ${player.name} sedang singgah di pos pengawasan isolasi.`);
         this.setStepHint(`SINGGAH AMAN: Pos Isolasi`);
-        setTimeout(() => this.finishTileAction(), 800);
+        this.later(() => this.finishTileAction(), 800);
         break;
 
       case 'booster':
@@ -507,11 +530,11 @@ export class MonopolyEngine {
         this.addLog(`<span class="mono-log-tag tag-start">KLINIK</span> ${player.name} menerima booster klinik imunisasi (+100 ATP)!`);
         this.showToast(`Klinik Vaksinasi +100 ATP!`, '#4cc9f0');
         this.setStepHint(`KLINIK VAKSINASI: +100 ATP`);
-        setTimeout(() => this.finishTileAction(), 1000);
+        this.later(() => this.finishTileAction(), 1000);
         break;
 
       default:
-        setTimeout(() => this.finishTileAction(), 600);
+        this.later(() => this.finishTileAction(), 600);
     }
   }
 
@@ -529,7 +552,7 @@ export class MonopolyEngine {
         } else {
           this.addLog(`<span class="mono-log-tag tag-prop">LEWATI</span> AI ${player.name} melewati kesempatan pos di ${tile.name}.`);
         }
-        setTimeout(() => this.finishTileAction(), 1000);
+        this.later(() => this.finishTileAction(), 1000);
       } else {
         // Human player: Show Buy Modal
         this.setStepHint(`KEPUTUSAN: DIRIKAN POS PERTAHANAN ATAU LEWATI`);
@@ -546,7 +569,7 @@ export class MonopolyEngine {
           this.addLog(`<span class="mono-log-tag tag-prop">UPGRADE</span> AI ${player.name} meningkatkan Pos ${tile.name} ke Level ${tile.level} (Sewa: ${tile.rent} ATP).`);
           this.renderBoard();
         }
-        setTimeout(() => this.finishTileAction(), 1000);
+        this.later(() => this.finishTileAction(), 1000);
       } else {
         this.setStepHint(`UPGRADE ORGAN: PERKUAT BENTENG PERTAHANAN ANDA`);
         this.showPropertyUpgradeModal(player, tile);
@@ -568,13 +591,13 @@ export class MonopolyEngine {
       }
 
       this.updateHUD();
-      setTimeout(() => this.finishTileAction(), 1200);
+      this.later(() => this.finishTileAction(), 1200);
     }
   }
 
   showPropertyBuyModal(player, tile) {
     if (!this.propertyModal) {
-      setTimeout(() => this.finishTileAction(), 600);
+      this.later(() => this.finishTileAction(), 600);
       return;
     }
 
@@ -621,7 +644,7 @@ export class MonopolyEngine {
 
   showPropertyUpgradeModal(player, tile) {
     if (!this.propertyModal) {
-      setTimeout(() => this.finishTileAction(), 600);
+      this.later(() => this.finishTileAction(), 600);
       return;
     }
 
@@ -683,7 +706,7 @@ export class MonopolyEngine {
     if (player.isAI) {
       // AI solves question with 75% accuracy
       const isCorrect = Math.random() < 0.75;
-      setTimeout(() => {
+      this.later(() => {
         if (isCorrect) {
           player.atp += question.rewardATP;
           this.addLog(`<span class="mono-log-tag tag-quiz">KUIS</span> AI ${player.name} menjawab kuis dengan benar (+${question.rewardATP} ATP).`);
@@ -706,7 +729,7 @@ export class MonopolyEngine {
 
   showQuizModal(player, question) {
     if (!this.quizModal) {
-      setTimeout(() => this.finishTileAction(), 600);
+      this.later(() => this.finishTileAction(), 600);
       return;
     }
 
@@ -831,7 +854,7 @@ export class MonopolyEngine {
         this.renderPawns();
       }
       this.updateHUD();
-      setTimeout(() => this.finishTileAction(), 1000);
+      this.later(() => this.finishTileAction(), 1000);
       return;
     }
 
@@ -842,7 +865,7 @@ export class MonopolyEngine {
 
   showEventModal(player, event) {
     if (!this.eventModal) {
-      setTimeout(() => this.finishTileAction(), 600);
+      this.later(() => this.finishTileAction(), 600);
       return;
     }
 
@@ -978,6 +1001,7 @@ export class MonopolyEngine {
   }
 
   exitMonopoly() {
+    this.cancelPending();
     if (this.screen) {
       this.screen.classList.add('hidden');
       this.screen.classList.remove('active');

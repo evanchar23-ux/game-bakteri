@@ -342,3 +342,13 @@ export const SUBJECT_DATA = [
   }
 ];
 
+
+/** Nama pendek organ untuk tombol pilihan & label hologram (supaya tidak terpotong di layar kecil). */
+export const ORGAN_SHORT_NAMES = {
+  lungs: 'Paru-paru',
+  bloodstream: 'Darah',
+  gut: 'Usus',
+  skin: 'Kulit',
+  brain: 'Otak',
+  stomach: 'Lambung'
+};

@@ -1493,3 +1493,32 @@ body:has(.screen-overlay:not(.hidden):is(#upgrade-modal, #victory-modal, #gameov
   #victory-modal.px-flow:not(#_):not(#__) .victory-actions :is(#btn-victory-retry, #btn-victory-home) { font-size: 15px !important; padding: 6px 14px !important; min-height: 0 !important; white-space: nowrap !important; }
   #victory-modal.px-flow:not(#_):not(#__) .victory-actions :is(#btn-victory-retry, #btn-victory-home) svg { width: 14px !important; height: 14px !important; }
 }
+
+/* ---------- Pilih organ: tombol organ selalu muat (tidak terpotong) ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) .organ-quick-chips {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  overflow: visible !important;
+  padding: 4px 4px 8px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content .organ-chip-btn {
+  min-width: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+  overflow: hidden;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .organ-chip-btn .chip-text-wrap { min-width: 0 !important; overflow: hidden; }
+.screen-overlay.px-flow:not(#_):not(#__) .organ-chip-btn :is(.chip-organ-name, .chip-organ-short, .chip-organ-sub) {
+  display: block;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .organ-chip-btn .chip-organ-short { display: none !important; }
+/* layar kecil / HP: pakai nama pendek */
+@media (max-width: 1100px), (max-height: 600px) {
+  .screen-overlay.px-flow:not(#_):not(#__) .organ-chip-btn :is(.chip-organ-name, .chip-organ-sub) { display: none !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .organ-chip-btn .chip-organ-short { display: block !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content .organ-chip-btn { justify-content: center !important; }
+}
