@@ -2307,6 +2307,8 @@ export class Game {
     this.state = 'UPGRADE';
     this.uiUpgrade.classList.remove('hidden');
     this.updateMutationBadge();
+    // Sembunyikan joystick & tombol sentuh supaya tidak menutupi kartu upgrade (HP)
+    if (this.touch) this.touch.updateControlsVisibility();
 
     const tagEl = document.getElementById('upgrade-modal-tag');
     if (tagEl) {
@@ -2352,6 +2354,7 @@ export class Game {
       this.uiUpgrade.classList.add('hidden');
       this.state = 'PLAYING';
       this.updateMutationBadge();
+      if (this.touch) this.touch.updateControlsVisibility();
     }
   }
 
@@ -2359,6 +2362,7 @@ export class Game {
     this.uiUpgrade.classList.add('hidden');
     this.state = 'PLAYING';
     this.updateMutationBadge();
+    if (this.touch) this.touch.updateControlsVisibility();
     this.postTelemetry(`[MUTASI DITUNDA] ${this.pendingUpgrades}x Mutasi tersimpan. Tekan [B] atau klik badge saat aman.`);
   }
 
@@ -2543,6 +2547,7 @@ export class Game {
     if (this.isVictorySequenceActive) return;
     this.isVictorySequenceActive = true;
     this.state = 'VICTORY_CINEMATIC';
+    if (this.touch) this.touch.updateControlsVisibility();
 
     // 1. Play Triumphant Fanfare Sound SFX
     sound.playVictoryFanfare();
