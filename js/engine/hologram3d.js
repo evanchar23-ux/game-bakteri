@@ -24,6 +24,7 @@ export class Hologram3DViewer {
     this.isAutoOrbit = true;
     this.lastWidth = 0;
     this.lastHeight = 0;
+    this.bodyScale = 1; // tinggi badan / 1.75
 
     this.init();
   }
@@ -46,7 +47,7 @@ export class Hologram3DViewer {
 
     // 2. Camera
     this.camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
-    this.camera.position.set(0, 0.88, 2.30);
+    this.camera.position.set(0, 1.15, 1.7);
 
     // 3. WebGL Renderer with 100% Transparent Alpha
     this.renderer = new THREE.WebGLRenderer({
@@ -96,9 +97,9 @@ export class Hologram3DViewer {
       this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
       this.controls.enableDamping = true;
       this.controls.dampingFactor = 0.08;
-      this.controls.target.set(0, 0.88, 0);
-      this.controls.minDistance = 1.0;
-      this.controls.maxDistance = 4.2;
+      this.controls.target.set(0, 1.15, 0);
+      this.controls.minDistance = 0.9;
+      this.controls.maxDistance = 3.0;
       this.controls.minPolarAngle = Math.PI * 0.10; // Pitch up (inspect from top)
       this.controls.maxPolarAngle = Math.PI * 0.90; // Pitch down (inspect from bottom)
       this.controls.autoRotate = this.isAutoOrbit;
@@ -129,16 +130,8 @@ export class Hologram3DViewer {
 
     this.camera.aspect = width / height;
 
-    // Dynamically adjust FOV and camera distance so full body is prominent and never cut off
-    if (height < 320) {
-      this.camera.fov = 42;
-      this.camera.position.set(0, 0.88, 2.25);
-      if (this.controls) this.controls.target.set(0, 0.88, 0);
-    } else {
-      this.camera.fov = 40;
-      this.camera.position.set(0, 0.88, 2.45);
-      if (this.controls) this.controls.target.set(0, 0.88, 0);
-    }
+    this.camera.fov = 40;
+    this.frameCamera();
 
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(width, height, false);
@@ -152,7 +145,36 @@ export class Hologram3DViewer {
     }
   }
 
+  /**
+   * Kamera difokuskan ke badan (kepala sampai pinggul) karena kaki tidak ditampilkan.
+   * Jarak kamera diperbesar bila wadahnya sempit supaya lengan tidak terpotong.
+   */
+  frameCamera() {
+    const k = this.bodyScale || 1;
+    const w = (this.container && this.container.clientWidth) || 340;
+    const h = (this.container && this.container.clientHeight) || 460;
+    const aspect = w / h;
+    const halfFov = (this.camera.fov * Math.PI) / 360;
+    const needH = 1.24 * k;           // tinggi area yang harus kelihatan
+    const needW = 0.78 * k;           // lebar area (lengan kiri-kanan)
+    const distH = needH / (2 * Math.tan(halfFov));
+    const distW = needW / (2 * Math.tan(halfFov) * aspect);
+    const dist = Math.max(distH, distW);
+    const ty = 1.23 * k;
+    this.camera.position.set(0, ty, dist);
+    if (this.controls) {
+      this.controls.target.set(0, ty, 0);
+      this.controls.update();
+    }
+  }
+
   createHoloPedestal() {
+    // Pedestal diletakkan tepat di bawah pinggul (badan tanpa kaki)
+    const pedestal = new THREE.Group();
+    pedestal.position.y = 0.80;
+    pedestal.scale.setScalar(0.55);
+    this.humanGroup.add(pedestal);
+
     // Holographic Circular Platform Rings
     const ringGeom1 = new THREE.RingGeometry(0.55, 0.58, 48);
     const ringMat1 = new THREE.MeshBasicMaterial({
@@ -164,7 +186,7 @@ export class Hologram3DViewer {
     const ring1 = new THREE.Mesh(ringGeom1, ringMat1);
     ring1.rotation.x = -Math.PI / 2;
     ring1.position.y = 0.02;
-    this.humanGroup.add(ring1);
+    pedestal.add(ring1);
     this.pedestalRing1 = ring1;
 
     const ringGeom2 = new THREE.RingGeometry(0.72, 0.74, 48);
@@ -177,13 +199,13 @@ export class Hologram3DViewer {
     const ring2 = new THREE.Mesh(ringGeom2, ringMat2);
     ring2.rotation.x = -Math.PI / 2;
     ring2.position.y = 0.01;
-    this.humanGroup.add(ring2);
+    pedestal.add(ring2);
     this.pedestalRing2 = ring2;
 
     // Polar Grid Disc under feet
     const gridHelper = new THREE.PolarGridHelper(0.75, 8, 4, 32, 0x00f2fe, 0x005577);
     gridHelper.position.y = 0.015;
-    this.humanGroup.add(gridHelper);
+    pedestal.add(gridHelper);
 
     // Sleek Holographic Laser Scanning Ring (Sweeps up and down the body)
     const scanRingGeom = new THREE.RingGeometry(0.38, 0.41, 48);
@@ -203,7 +225,8 @@ export class Hologram3DViewer {
   createInternalOrgans() {
     // 1. PULMO / LUNGS (Two anatomical lobes in thorax)
     const lungGroup = new THREE.Group();
-    lungGroup.position.set(0, 1.22, 0.02);
+    // Titik hotspot paru di paru kiri layar, jantung di kanan, supaya tidak numpuk
+    lungGroup.position.set(-0.07, 1.22, 0.02);
 
     const lungMat = new THREE.MeshStandardMaterial({
       color: 0x00e5ff,
@@ -217,14 +240,14 @@ export class Hologram3DViewer {
     const leftLungGeom = new THREE.SphereGeometry(0.08, 16, 16);
     leftLungGeom.scale(0.8, 1.45, 0.75);
     const leftLung = new THREE.Mesh(leftLungGeom, lungMat);
-    leftLung.position.set(-0.075, 0, 0);
+    leftLung.position.set(-0.005, 0, 0);
     leftLung.rotation.z = -0.15;
     lungGroup.add(leftLung);
 
     const rightLungGeom = new THREE.SphereGeometry(0.08, 16, 16);
     rightLungGeom.scale(0.8, 1.45, 0.75);
     const rightLung = new THREE.Mesh(rightLungGeom, lungMat);
-    rightLung.position.set(0.075, 0, 0);
+    rightLung.position.set(0.145, 0, 0);
     rightLung.rotation.z = 0.15;
     lungGroup.add(rightLung);
 
@@ -233,7 +256,7 @@ export class Hologram3DViewer {
 
     // 2. VASKULAR / HEART (Pulsing cardiac organ in upper left chest)
     const heartGroup = new THREE.Group();
-    heartGroup.position.set(0.04, 1.23, 0.05);
+    heartGroup.position.set(0.075, 1.27, 0.05);
 
     const heartMat = new THREE.MeshStandardMaterial({
       color: 0xff1744,
@@ -382,6 +405,8 @@ export class Hologram3DViewer {
     
     const ratio = targetHeight / 1.75;
     this.internalOrgansGroup.scale.set(ratio, ratio, ratio);
+    this.bodyScale = ratio;
+    if (this.camera) this.frameCamera();
 
     this.loadHumanModel(modelUrl, targetHeight);
   }
@@ -457,7 +482,7 @@ export class Hologram3DViewer {
 
     // Badan (dibuat dari profil yang diputar)
     const profile = [
-      [0.0, 0.86], [0.12, 0.87], [0.16, 0.92], [0.155, 0.99], [0.13, 1.06],
+      [0.0, 0.83], [0.08, 0.84], [0.135, 0.87], [0.16, 0.92], [0.155, 0.99], [0.13, 1.06],
       [0.14, 1.16], [0.165, 1.27], [0.18, 1.36], [0.17, 1.42], [0.11, 1.46], [0.05, 1.47], [0.0, 1.47]
     ].map(([r, y]) => new THREE.Vector2(r, y));
     const torsoGeom = new THREE.LatheGeometry(profile, 32);
@@ -474,14 +499,7 @@ export class Hologram3DViewer {
       addMesh(hand, side * 0.295, 0.83, 0.035);
     });
 
-    // Kaki
-    [-1, 1].forEach((side) => {
-      limb(side * 0.085, 0.9, 0, side * 0.09, 0.48, 0.01, 0.068, 0.046);
-      limb(side * 0.09, 0.48, 0.01, side * 0.092, 0.08, -0.01, 0.046, 0.032);
-      const foot = new THREE.SphereGeometry(0.04, 16, 12);
-      foot.scale(0.85, 0.5, 1.9);
-      addMesh(foot, side * 0.095, 0.035, 0.04);
-    });
+    // Kaki sengaja tidak dibuat: tampilan fokus ke badan & organ di dalamnya.
 
     body.traverse((c) => { if (c.isMesh) { c.frustumCulled = false; c.renderOrder = 2; } });
     return body;
@@ -510,11 +528,7 @@ export class Hologram3DViewer {
   resetView() {
     if (!this.controls) return;
     this.setAutoOrbit(false);
-    const isShort = (this.container && this.container.clientHeight < 320);
-    const camDist = isShort ? 2.25 : 2.45;
-    this.camera.position.set(0, 0.88, camDist);
-    this.controls.target.set(0, 0.88, 0);
-    this.controls.update();
+    this.frameCamera();
   }
 
   setAutoOrbit(enabled) {
@@ -564,6 +578,13 @@ export class Hologram3DViewer {
     };
     const bad = (it, placed) => onPin(it) || placed.some((p) => hits(it, p));
 
+    // label yang keluar dari kotak dipindah ke sisi seberang
+    items.forEach((it) => {
+      if (fits(it)) return;
+      it.side = -it.side;
+      if (!fits(it)) it.side = -it.side;
+    });
+
     items.sort((a, b) => a.y - b.y);
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
@@ -586,6 +607,36 @@ export class Hologram3DViewer {
     });
   }
 
+  /**
+   * Titik organ yang terlalu dekat di layar (mis. saat diputar ke samping)
+   * didorong menjauh supaya lingkarannya tidak saling tumpuk.
+   */
+  separatePins(pins) {
+    const MIN = 40; // diameter lingkaran pin + jarak
+    for (let iter = 0; iter < 6; iter++) {
+      let moved = false;
+      for (let i = 0; i < pins.length; i++) {
+        for (let j = i + 1; j < pins.length; j++) {
+          const a = pins[i];
+          const b = pins[j];
+          let dx = b.x - a.x;
+          let dy = b.y - a.y;
+          let d = Math.hypot(dx, dy);
+          if (d >= MIN) continue;
+          if (d < 0.01) { dx = 0; dy = 1; d = 1; }
+          const push = (MIN - d) / 2;
+          const ux = dx / d;
+          const uy = dy / d;
+          a.x -= ux * push; a.y -= uy * push;
+          b.x += ux * push; b.y += uy * push;
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+    pins.forEach((p) => p.node.setAttribute('transform', `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`));
+  }
+
   updateHotspotsProjection() {
     if (!this.camera || !this.container) return;
     const width = this.container.clientWidth || 340;
@@ -596,6 +647,7 @@ export class Hologram3DViewer {
     const camDir = new THREE.Vector3();
     this.camera.getWorldDirection(camDir);
 
+    const pins = [];
     Object.entries(this.organs).forEach(([organKey, obj3d]) => {
       const node = document.getElementById(`hotspot-${organKey}`);
       if (!node) return;
@@ -613,6 +665,7 @@ export class Hologram3DViewer {
       const screenX = (tempV.x * 0.5 + 0.5) * width;
       const screenY = (-tempV.y * 0.5 + 0.5) * height;
 
+      if (obj3d.visible !== false) pins.push({ node, x: screenX, y: screenY });
       node.setAttribute('transform', `translate(${screenX.toFixed(1)}, ${screenY.toFixed(1)})`);
 
       // Dynamic label alignment to avoid overlapping the central pin
@@ -637,6 +690,7 @@ export class Hologram3DViewer {
       }
     });
 
+    this.separatePins(pins);
     this.resolveLabelCollisions(width);
 
     // Update telemetry angle readout
@@ -697,7 +751,7 @@ export class Hologram3DViewer {
 
     // 4. Subtle Laser Scan Ring Sweep (No thick horizontal plank)
     if (this.scanRing) {
-      this.scanRing.position.y = 0.15 + (Math.sin(time * 1.8) * 0.5 + 0.5) * 1.55;
+      this.scanRing.position.y = 0.86 + (Math.sin(time * 1.8) * 0.5 + 0.5) * 0.86;
     }
 
     // 5. Pulsing Dermis Beacon

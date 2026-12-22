@@ -1522,3 +1522,147 @@ body:has(.screen-overlay:not(.hidden):is(#upgrade-modal, #victory-modal, #gameov
   .screen-overlay.px-flow:not(#_):not(#__) .organ-chip-btn .chip-organ-short { display: block !important; }
   .screen-overlay.px-flow:not(#_):not(#__) .modal-content .organ-chip-btn { justify-content: center !important; }
 }
+
+/* ==========================================================================
+   ENSIKLOPEDIA di HP landscape (2026-12-22)
+   style.css mengunci header 26px & dock 36px; dengan font pixel isinya
+   terpotong (judul hilang, filter tak terlihat, kartu daftar isi kosong,
+   panah menempel ke gambar). Di sini tata letak disusun ulang agar muat.
+   ========================================================================== */
+@media (max-height: 600px) {
+  #immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper {
+    width: calc(100vw - 16px) !important;
+    max-width: calc(100vw - 16px) !important;
+    height: calc(100dvh - 12px) !important;
+    max-height: calc(100dvh - 12px) !important;
+    margin: 6px auto !important;
+    padding: 8px 10px 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    overflow: hidden !important;
+  }
+
+  /* header: judul + filter (geser samping) + tombol tutup, satu baris */
+  #immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-header {
+    position: relative !important;
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    padding: 2px 52px 8px 4px !important;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-title-group { margin: 0 !important; padding: 0 !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-badge { display: none !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-wrapper .terminal-title {
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filters {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    padding: 4px 4px 8px !important;
+    margin: 0 !important;
+    scrollbar-width: none;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filters::-webkit-scrollbar { display: none; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    font-size: 14px !important;
+    padding: 2px 8px 4px !important;
+    margin: 0 3px !important;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-filter-btn svg { display: none !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-close-btn {
+    position: absolute !important;
+    top: 2px !important;
+    right: 4px !important;
+    width: 38px !important;
+    height: 38px !important;
+    margin: 0 !important;
+  }
+
+  /* isi: tabung spesimen kiri + penjelasan kanan, mengisi sisa tinggi */
+  #immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-deck {
+    flex: 1 1 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    display: grid !important;
+    grid-template-columns: minmax(150px, 26%) 1fr !important;
+    gap: 12px !important;
+    padding: 4px !important;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .specimen-pod-container { height: 100% !important; min-height: 0 !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .pod-glass-chamber { height: 100% !important; min-height: 0 !important; }
+  #immunopedia-modal .px-specimen-stage { width: min(68%, 150px) !important; }
+  /* panah di dalam tabung, tidak menutupi gambar/panel kanan */
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle {
+    top: auto !important;
+    bottom: 10px !important;
+    transform: none !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle:hover:not(:disabled) { transform: translateY(-2px) !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle.paddle-prev { left: 10px !important; right: auto !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle.paddle-next { right: 10px !important; left: auto !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-paddle svg { width: 18px !important; height: 18px !important; min-width: 18px !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel {
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow-y: auto !important;
+    padding: 10px 14px !important;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-category-tag { font-size: 15px !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-spec-name { font-size: 14px !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .dossier-latin-name { font-size: 16px !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .terminal-dossier-panel .mc-label { font-size: 13px !important; }
+
+  /* daftar isi: kartu kecil berisi nama, digeser ke samping */
+  #immunopedia-modal.px-flow:not(#_):not(#__) .bio-terminal-dock {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 6px 0 0 !important;
+    display: block !important;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .dock-header-bar { display: none !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .dock-cards-scroller {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    padding: 4px 4px 2px !important;
+    scrollbar-width: none;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .dock-cards-scroller::-webkit-scrollbar { display: none; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .dock-card {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 4px 10px 6px !important;
+    margin: 0 4px 8px !important;
+  }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .dock-card .dock-card-icon { display: inline-flex !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .dock-card .dock-card-icon svg { width: 14px !important; height: 14px !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .dock-card .dock-card-name { display: block !important; font-size: 15px !important; white-space: nowrap !important; }
+  #immunopedia-modal.px-flow:not(#_):not(#__) .dock-card .dock-card-tag { display: none !important; }
+}
