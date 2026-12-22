@@ -1097,3 +1097,6 @@ body.mobile-controls-active #hud.hud-overlay .stat-pill { box-shadow: 0 0 0 2px 
 body.mobile-controls-active #hud.hud-overlay .organ-integrity-wrap .bar-label.bar-label { font-size: 0 !important; }
 body.mobile-controls-active #hud.hud-overlay .organ-integrity-wrap .bar-label.bar-label span { font-size: 12px !important; }
 body.mobile-controls-active #hud.hud-overlay :is(.cytokine-exp-container) { box-shadow: 0 0 0 1px #1b1f3b !important; }
+
+/* Layar game tidak boleh ikut scroll/zoom saat disentuh (scroll panel info tetap jalan) */
+#gameCanvas { touch-action: none; }

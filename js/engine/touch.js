@@ -137,11 +137,14 @@ export class TouchControls {
       this.updateJoystick(touch.clientX, touch.clientY);
     };
 
+    // Dipasang di window: hanya blokir scroll saat jari sedang memegang joystick.
+    // Dulu selalu preventDefault, sehingga panel info/ensiklopedia/upgrade di HP tidak bisa di-scroll.
     const handleTouchMove = (e) => {
-      e.preventDefault();
+      if (this.joystickTouchId === null) return;
       for (let i = 0; i < e.changedTouches.length; i++) {
         const touch = e.changedTouches[i];
         if (touch.identifier === this.joystickTouchId) {
+          if (e.cancelable) e.preventDefault();
           this.updateJoystick(touch.clientX, touch.clientY);
           break;
         }
