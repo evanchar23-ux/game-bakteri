@@ -1265,15 +1265,18 @@ body:has(.screen-overlay:not(.hidden):is(#upgrade-modal, #victory-modal, #gameov
   #upgrade-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-title { font-size: 10px !important; line-height: 1.5 !important; margin: 2px 0 0 !important; min-height: 0 !important; }
   #upgrade-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-effect { font-size: 16px !important; line-height: 1.1 !important; margin: 0 !important; min-height: 0 !important; }
   #upgrade-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-card .upgrade-bio-lore {
+    /* keterangan ditampilkan utuh, tepat di bawah efek (dulu dipotong 2 baris) */
     font-size: 14px !important;
-    line-height: 1.1 !important;
-    margin: auto 0 0 !important;
+    line-height: 1.15 !important;
+    margin: 4px 0 0 !important;
     padding-top: 6px !important;
-    display: -webkit-box !important;
-    -webkit-line-clamp: 2 !important;
-    line-clamp: 2 !important;
-    -webkit-box-orient: vertical !important;
-    overflow: hidden !important;
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+    max-height: none !important;
   }
   #upgrade-modal.px-flow:not(#_):not(#__) .modal-content.glass-card .upgrade-modal-footer { display: none !important; }
 
