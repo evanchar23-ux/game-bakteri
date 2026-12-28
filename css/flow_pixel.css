@@ -251,7 +251,7 @@
 }
 /* warna per tombol */
 .screen-overlay.px-flow:not(#_):not(#__) :is(#btn-launch-action-mode) { --b1: #ffc0d3; --b2: #ff7aa3; --b3: #f2507f; --b4: #c22f60; }
-.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-deploy-mission, #btn-start-from-briefing, #btn-proceed-to-organ) { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-launch-monopoly-mode, #btn-deploy-mission, #btn-start-from-briefing, #btn-proceed-to-organ) { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
 .screen-overlay.px-flow:not(#_):not(#__) :is(.btn-outline, .btn-secondary, #btn-back-to-main, #btn-back-to-char, #btn-close-gamemode, .holo-orbit-btn) { --b1: #ffffff; --b2: #eef4ff; --b3: #dbe6fa; --b4: #b3c4e6; }
 .screen-overlay.px-flow:not(#_):not(#__) :is(.btn-outline, .btn-secondary, #btn-back-to-main, #btn-back-to-char, #btn-close-gamemode, .holo-orbit-btn),
 .screen-overlay.px-flow:not(#_):not(#__) :is(.btn-outline, .btn-secondary, #btn-back-to-main, #btn-back-to-char, #btn-close-gamemode, .holo-orbit-btn) * {
@@ -2021,3 +2021,70 @@ body:has(.screen-overlay:not(.hidden):is(#upgrade-modal, #victory-modal, #gameov
 /* isi modal tidak boleh dipadatkan (bikin kartu menumpuk); kalau tidak muat, modal di-scroll */
 #device-mode-modal.px-flow:not(#_):not(#__) .device-mode-card > * { flex-shrink: 0 !important; }
 #device-mode-modal.px-flow:not(#_):not(#__) .btn-mode-action { font-weight: 400 !important; }
+
+/* ==========================================================================
+   TINGKAT KESULITAN (Penjelasan Misi & Pengaturan) — 2026-12-22
+   ========================================================================== */
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-picker {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 10px 16px !important;
+  margin: 4px 0 14px !important;
+  padding: 10px 14px !important;
+  background: rgba(10, 20, 50, 0.35) !important;
+  box-shadow: inset 0 0 0 3px rgba(111, 182, 255, 0.35) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .difficulty-picker-title {
+  color: var(--sun) !important;
+  text-shadow: 2px 2px 0 var(--ink) !important;
+  font-size: 20px !important;
+  letter-spacing: 1.2px !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-options {
+  display: inline-flex !important;
+  gap: 12px !important;
+  padding: 4px !important;
+  flex: 0 0 auto;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn {
+  --b1: #ffffff; --b2: #eef4ff; --b3: #dbe6fa; --b4: #b3c4e6;
+  background: linear-gradient(180deg, var(--b1) 0 3px, var(--b2) 3px 50%, var(--b3) 50% calc(100% - 4px), var(--b4) calc(100% - 4px) 100%) !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 6px 0 0 rgba(8, 14, 40, 0.45) !important;
+  color: var(--ink) !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  font-family: var(--f) !important;
+  font-weight: 400 !important;
+  font-size: 20px !important;
+  letter-spacing: 1px !important;
+  padding: 3px 14px 6px !important;
+  min-width: 84px;
+  cursor: pointer;
+  text-shadow: none !important;
+  transition: transform 0.1s steps(2) !important;
+}
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn:hover { transform: translateY(-2px) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn:focus-visible { outline: 3px dashed #fff6b0 !important; outline-offset: 5px !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn.active { transform: translateY(2px) !important; box-shadow: 0 -3px 0 0 var(--ink), 0 3px 0 0 var(--ink), -3px 0 0 0 var(--ink), 3px 0 0 0 var(--ink), 0 0 0 6px #fff6b0 !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn.easy.active { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn.medium.active { --b1: #ffe79a; --b2: #ffd36b; --b3: #f7bf45; --b4: #d99a22; }
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn.hard.active { --b1: #ffc0d3; --b2: #ff7aa3; --b3: #f2507f; --b4: #c22f60; }
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn.easy.active,
+.screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn.hard.active { color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: 2px 2px 0 rgba(15, 25, 70, 0.55) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .difficulty-picker .difficulty-desc {
+  flex: 1 1 200px;
+  margin: 0 !important;
+  color: #d6e8ff !important;
+  font-size: 19px !important;
+  line-height: 1.1 !important;
+}
+
+@media (max-height: 600px) {
+  .screen-overlay.px-flow:not(#_):not(#__) .difficulty-picker { gap: 6px 12px !important; margin: 0 0 8px !important; padding: 6px 10px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .difficulty-picker-title { font-size: 16px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .difficulty-options { gap: 10px !important; }
+  .screen-overlay.px-flow:not(#_):not(#__) .difficulty-btn { font-size: 16px !important; padding: 1px 10px 4px !important; min-width: 66px; }
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .difficulty-picker .difficulty-desc { font-size: 15px !important; }
+}

@@ -19,6 +19,7 @@ export class InputHandler {
     this.spacePressed = false;
     this.qPressed = false;
     this.ePressed = false;
+    this.rPressed = false;
 
     this.initListeners();
   }
@@ -32,6 +33,7 @@ export class InputHandler {
       }
       if (e.code === 'KeyQ') this.qPressed = true;
       if (e.code === 'KeyE') this.ePressed = true;
+      if (e.code === 'KeyR') this.rPressed = true;
     });
 
     window.addEventListener('keyup', (e) => {
@@ -39,6 +41,7 @@ export class InputHandler {
       if (e.code === 'Space') this.spacePressed = false;
       if (e.code === 'KeyQ') this.qPressed = false;
       if (e.code === 'KeyE') this.ePressed = false;
+      if (e.code === 'KeyR') this.rPressed = false;
     });
 
     window.addEventListener('mousemove', (e) => {
@@ -106,10 +109,21 @@ export class InputHandler {
     return p;
   }
 
-  consumeQorE() {
-    const p = this.qPressed || this.ePressed;
+  consumeQ() {
+    const p = this.qPressed;
     this.qPressed = false;
+    return p;
+  }
+
+  consumeE() {
+    const p = this.ePressed;
     this.ePressed = false;
+    return p;
+  }
+
+  consumeR() {
+    const p = this.rPressed;
+    this.rPressed = false;
     return p;
   }
 }

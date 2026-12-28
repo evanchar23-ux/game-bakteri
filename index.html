@@ -12,9 +12,12 @@
   <link rel="stylesheet" href="css/main_menu.css?v=20261219_3">
   <link rel="stylesheet" href="css/friendly-theme.css?v=20261219_3">
   <link rel="stylesheet" href="css/menu_redesign.css?v=20261220_9">
-  <link rel="stylesheet" href="css/hud_redesign.css?v=20261222_1">
-  <link rel="stylesheet" href="css/flow_pixel.css?v=20261222_5">
+  <link rel="stylesheet" href="css/hud_redesign.css?v=20261222_2">
+  <link rel="stylesheet" href="css/flow_pixel.css?v=20261224_1">
   <link rel="stylesheet" href="css/monopoly_pixel.css?v=20261222_1">
+  <link rel="stylesheet" href="css/arcade.css?v=20261225_3">
+  <link rel="stylesheet" href="css/mobile_fit.css?v=20261228_1">
+  <link rel="stylesheet" href="css/credits.css?v=20261228_1">
   <script src="js/libs/three.min.js"></script>
   <script src="js/libs/GLTFLoader.js"></script>
   <script src="js/libs/OrbitControls.js"></script>
@@ -251,7 +254,7 @@
           <span class="bar-label">Kesehatan Organ: <span id="hud-organ-text">100%</span></span>
         </div>
         <div class="wave-info-badge">
-          <span class="wave-label">GELOMBANG <span id="hud-wave-num">1</span>/3</span>
+          <span class="wave-label">GELOMBANG <span id="hud-wave-num">1</span>/<span id="hud-wave-total">3</span> <span class="hud-difficulty" id="hud-difficulty" data-level="medium">SEDANG</span></span>
           <span class="pathogen-count">Kuman Tersisa: <span id="hud-enemy-count">0</span></span>
         </div>
 
@@ -284,6 +287,13 @@
 
       <!-- Top Right: Score & Telemetry Feed -->
       <div class="hud-panel telemetry-panel">
+        <!-- Skor arcade: skor, rekor, nyawa, pengali combo -->
+        <div class="hud-arcade-strip" id="hud-arcade-strip">
+          <div class="ar-score"><small>SKOR</small><b id="hud-score">000000</b></div>
+          <div class="ar-hi"><small>HI</small><b id="hud-hiscore">000000</b></div>
+          <div class="ar-lives" id="hud-lives" role="img" aria-label="Nyawa: 3"></div>
+          <div class="ar-mult" id="hud-combo-mult">x1</div>
+        </div>
         <div class="stats-counter">
           <div class="stat-pill">
             <span class="stat-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M12 22A10 10 0 1 0 12 2a10 10 0 0 0 0 20z"/><path d="M12 6v1"/><path d="M12 17v1"/><path d="M6 12h1"/><path d="M17 12h1"/><path d="M7.75 7.75l.75.75"/><path d="M15.5 15.5l.75.75"/><path d="M7.75 16.25l.75-.75"/><path d="M15.5 8.5l.75-.75"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
@@ -352,11 +362,33 @@
           <div class="skill-cooldown-overlay" id="cd-ultimate"></div>
           <div class="skill-icon" id="skill-ultimate-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <div class="skill-meta">
-            <span class="skill-key">Q / E</span>
+            <span class="skill-key">Q</span>
             <span class="skill-title" id="skill-ultimate-name">Jurus Pamungkas</span>
           </div>
         </div>
+
+        <!-- Skill pendukung (E) -->
+        <div class="skill-slot support" id="slot-support">
+          <div class="skill-cooldown-overlay" id="cd-support"></div>
+          <div class="skill-icon" id="skill-support-icon"></div>
+          <div class="skill-meta">
+            <span class="skill-key">E</span>
+            <span class="skill-title" id="skill-support-name">Pendukung</span>
+          </div>
+        </div>
+
+        <!-- ULTIMATE: berubah wujud (R), siap setelah waktu tunggu habis -->
+        <div class="skill-slot super" id="slot-super" data-state="locked">
+          <div class="skill-icon" id="skill-super-icon"></div>
+          <div class="skill-meta">
+            <span class="skill-key">R ULTIMATE</span>
+            <span class="skill-title" id="skill-super-name">Tunggu 20</span>
+          </div>
+        </div>
       </div>
+
+      <!-- Pengumuman perubahan wujud (ultimate) -->
+      <div id="hud-super-banner" class="hud-super-banner hidden" role="status"><small>ULTIMATE</small><b id="hud-super-name"></b></div>
 
       <!-- Active Buffs / Vitamins Bar -->
       <div class="buffs-dock" id="hud-buffs-dock"></div>
@@ -397,7 +429,7 @@
           </div>
           <div class="onboarding-step" id="step-skill">
             <span class="step-check"><svg class="inline-icon ic-unchecked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/></svg><svg class="inline-icon ic-checked" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2.5" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg></span>
-            <span class="step-text">Pakai skill khusus <kbd>SPASI</kbd> / <kbd>Q</kbd></span>
+            <span class="step-text">Skill <kbd>SPASI</kbd> <kbd>Q</kbd> <kbd>E</kbd> <kbd>R</kbd></span>
           </div>
           <div class="onboarding-step" id="step-hide-ui">
             <span class="step-check"><svg class="inline-icon ic-checked" viewBox="0 0 24 24" fill="none" stroke="#00f2fe" stroke-width="2.5" width="14" height="14"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
@@ -451,13 +483,26 @@
 
       <!-- Right: Action Buttons Cluster -->
       <div class="touch-actions-cluster">
-        <!-- Ultimate Skill Button (Q/E) -->
-        <button type="button" id="btn-touch-ult" class="touch-action-btn ult" title="Respons Sitokin (Ultimate)">
+        <!-- Ultimate perubahan wujud (R) -->
+        <button type="button" id="btn-touch-super" class="touch-action-btn super" data-state="locked" title="Ultimate: berubah wujud">
+          <svg class="inline-icon" viewBox="0 0 24 24" width="22" height="22"><path d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11H5z" fill="currentColor"/></svg>
+          <span class="touch-btn-label" id="touch-super-label">Tunggu 20</span>
+        </button>
+
+        <!-- Skill pendukung (E) -->
+        <button type="button" id="btn-touch-support" class="touch-action-btn support" title="Skill pendukung">
+          <div class="touch-cd-overlay" id="touch-cd-support"></div>
+          <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="touch-btn-label">BANTU</span>
+        </button>
+
+        <!-- Jurus (Q) -->
+        <button type="button" id="btn-touch-ult" class="touch-action-btn ult" title="Jurus pamungkas">
           <div class="touch-cd-overlay" id="touch-cd-ult"></div>
           <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="22" height="22">
             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
           </svg>
-          <span class="touch-btn-label">ULT</span>
+          <span class="touch-btn-label">JURUS</span>
         </button>
 
         <!-- Tactical Skill Button (Dash/Space) -->
@@ -483,6 +528,11 @@
           <span class="touch-btn-label">TEMBAK</span>
         </button>
       </div>
+    </div>
+
+    <!-- LAYAR KAMPUS & TIM (5,5 detik sebelum video intro) -->
+    <div id="credits-splash" class="credits-splash">
+      <img src="assets/credits.jpg" onload="this.dataset.at = performance.now()" alt="Universitas Jenderal Achmad Yani, D4 Teknologi Laboratorium Medis. Dosen Pembimbing: Dr. Patricia Gita Naully, M.Si. Tim: Agnes Cantika Wulandari, Nayla Dwi Fitriani, Muhammad Rafly Prasetyo, Raissa Salma Fitria P, Haura Ismah Sajidah, Nabil Jihan Athala M">
     </div>
 
     <!-- SAVAGE 3D CINEMATIC BIOSKOP DIVE INTRO (FULL 60 FPS CANVAS MOVIE) -->
@@ -585,23 +635,26 @@
           <span>MULAI MAIN</span>
         </button>
 
+        <div class="mr-coin" aria-hidden="true">INSERT COIN</div>
+        <div class="mr-hiscore">HI-SCORE <b id="menu-hi-score">000000</b> <i class="ar-star on"></i> <b id="menu-stars">0/36</b></div>
+
         <!-- Maskot pixel (di belakang kartu): sel imun & patogen dari game -->
         <img class="mr-mascot mr-mascot-blue mr-mascot-px" src="assets/characters/t_cell/happy.png" alt="" aria-hidden="true">
         <canvas class="mr-mascot mr-mascot-orange mr-mascot-px mr-pixel-pathogen" data-pathogen="staph_aureus" data-grid="36" aria-hidden="true"></canvas>
         <canvas class="mr-mascot mr-mascot-purple mr-mascot-px mr-pixel-pathogen" data-pathogen="sars_cov_2" data-grid="40" aria-hidden="true"></canvas>
 
         <!-- Kartu besar -->
-        <button type="button" id="btn-open-monopoly" class="mr-card mr-big mr-grape" style="--x:41.64%; --y:18.17%;">
-          <img class="mr-art" data-pixelate="64" src="assets/images/menu_redesign/monopoly.png" alt="" style="--ax:18.3%; --ay:-29.7%; --aw:64%;">
-          <span class="mr-label">Monopoli Imun</span><span class="mr-desc">Main papan + kuis</span>
+        <button type="button" id="btn-menu-char-select" class="mr-card mr-big mr-mint" style="--x:41.64%; --y:18.17%;">
+          <img class="mr-art mr-art-px" src="assets/characters/neutrophil/main.png" alt="" style="--ax:30%; --ay:-30%; --aw:40%;">
+          <span class="mr-label">Pilih Sel Imun</span><span class="mr-desc">Kenali jagoanmu</span>
         </button>
         <button type="button" id="btn-menu-edu-video" class="mr-card mr-big mr-pink" style="--x:68.53%; --y:18.17%;">
           <img class="mr-art" data-pixelate="44" src="assets/images/menu_redesign/clapper.png" alt="" style="--ax:31.1%; --ay:-27.3%; --aw:42.2%;">
           <span class="mr-label">Video Belajar</span><span class="mr-desc">Nonton animasi</span>
         </button>
-        <button type="button" id="btn-menu-char-select" class="mr-card mr-big mr-mint" style="--x:41.64%; --y:51.64%;">
-          <img class="mr-art mr-art-px" src="assets/characters/neutrophil/main.png" alt="" style="--ax:30%; --ay:-30%; --aw:40%;">
-          <span class="mr-label">Pilih Sel Imun</span><span class="mr-desc">Kenali jagoanmu</span>
+        <button type="button" id="btn-open-monopoly" class="mr-card mr-big mr-mint" style="--x:41.64%; --y:51.64%;">
+          <img class="mr-art" data-pixelate="64" src="assets/images/menu_redesign/monopoly.png" alt="" style="--ax:18.3%; --ay:-29.7%; --aw:64%;">
+          <span class="mr-label">Monopoli Imun</span><span class="mr-desc">Mini game papan + kuis</span>
         </button>
         <button type="button" id="btn-open-immunopedia" class="mr-card mr-big mr-sky" style="--x:68.53%; --y:51.64%;">
           <img class="mr-art" data-pixelate="40" src="assets/images/menu_redesign/book.png" alt="" style="--ax:29.7%; --ay:-20.9%; --aw:40.7%;">
@@ -611,7 +664,7 @@
         <!-- Kartu kecil -->
         <button type="button" id="btn-open-howtoplay" class="mr-card mr-small mr-sun" style="--x:41.64%; --y:78.8%;">
           <img class="mr-art" data-pixelate="30" src="assets/images/menu_redesign/question.png" alt="" style="--ax:3.2%; --ay:6.8%; --aw:27.3%;">
-          <span class="mr-label">Cara Bermain</span><span class="mr-desc">Tombol &amp; aturan</span>
+          <span class="mr-label">Cara Bermain</span><span class="mr-desc">Latihan langsung</span>
         </button>
         <button type="button" id="btn-menu-settings" class="mr-card mr-small mr-ink" style="--x:68.53%; --y:78.8%;">
           <img class="mr-art" data-pixelate="26" src="assets/images/menu_redesign/gear.png" alt="" style="--ax:5.5%; --ay:16.5%; --aw:23.3%;">
@@ -654,7 +707,7 @@
             </button>
 
             <!-- Audio Mute/Unmute Button -->
-            <button type="button" id="btn-menu-audio-toggle" class="top-icon-btn menu-audio-toggle" title="Nyalakan / Matikan Suara">
+            <button type="button" id="btn-menu-audio-toggle" class="top-icon-btn menu-audio-toggle" title="Nyalakan / Matikan Musik">
               <svg class="audio-on-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"/>
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -918,7 +971,7 @@
                   </svg>
                 </div>
                 <div class="skill-info">
-                  <span class="skill-key">Q / E</span>
+                  <span class="skill-key">Q</span>
                   <span class="skill-name">Ledakan Enzim Pembasmi</span>
                 </div>
               </div>
@@ -930,60 +983,52 @@
       </div>
     </div>
 
-    <!-- GAME MODE SELECTION MODAL (POPUP SAAT KLIK MULAI GAME) -->
-    <div id="modal-select-gamemode" class="screen-overlay px-flow hidden">
-      <div class="modal-content glass-card gamemode-select-card">
-        <div class="gamemode-modal-header">
-          <div class="gamemode-badge-top">MISI PERTAHANAN IMUN</div>
-          <h2>PILIH MODE PERMAINAN</h2>
-          <p>Mau main yang mana?</p>
-        </div>
-
-        <div class="gamemode-cards-grid">
-          <!-- Mode 1: Aksi Survival (Original Viral Slayer) -->
-          <div class="gamemode-card-item card-action" id="card-mode-action">
-            <div class="gm-tag action">AKSI</div>
-            <div class="gm-icon-box">
-              <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#ff3d78" stroke-width="2">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 8v8M8 12h8"/>
-              </svg>
-            </div>
-            <h3>MODE PERTEMPURAN</h3>
-            <span class="gm-sub">Tembak-tembakan melawan kuman</span>
-            <p>Kendalikan Makrofag, Sel T, Sel B, atau Neutrofil secara langsung. Hadapi gelombang patogen virus & bakteri di 4 organ tubuh!</p>
-            <button type="button" id="btn-launch-action-mode" class="btn-primary glow-btn gm-launch-btn">
-              <span>MAINKAN AKSI</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </button>
+    <!-- PETA LEVEL (MODE ARCADE) -->
+    <div id="level-select" class="screen-overlay px-flow hidden">
+      <div class="modal-content glass-card level-card">
+        <header class="ar-head">
+          <button type="button" id="btn-level-back" class="btn-secondary">MENU</button>
+          <h2>PILIH LEVEL</h2>
+          <div class="ar-totals">
+            <span><i class="ar-star on"></i> <b id="ar-total-stars">0/36</b></span>
+            <span>HI <b id="ar-hi-score">000000</b></span>
           </div>
-
-          <!-- Mode 2: Monopoli Imun (Board Game) -->
-          <div class="gamemode-card-item card-monopoly" id="card-mode-monopoly">
-            <div class="gm-tag monopoly">KUIS & PAPAN</div>
-            <div class="gm-icon-box">
-              <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#00f2fe" stroke-width="2">
-                <rect x="3" y="3" width="18" height="18" rx="3"/>
-                <circle cx="8" cy="8" r="1.5" fill="#00f2fe"/>
-                <circle cx="16" cy="8" r="1.5" fill="#00f2fe"/>
-                <circle cx="12" cy="12" r="1.5" fill="#00f2fe"/>
-                <circle cx="8" cy="16" r="1.5" fill="#00f2fe"/>
-                <circle cx="16" cy="16" r="1.5" fill="#00f2fe"/>
-              </svg>
+        </header>
+        <div class="ar-body">
+          <div id="ar-map" class="ar-map"></div>
+          <aside class="ar-side">
+            <div id="ar-detail" class="ar-detail"></div>
+            <div id="ar-heroes" class="ar-heroes" role="group" aria-label="Pilih sel imun"></div>
+            <div class="difficulty-options" role="group" aria-label="Tingkat kesulitan">
+              <button type="button" class="difficulty-btn easy" data-difficulty="easy">MUDAH</button>
+              <button type="button" class="difficulty-btn medium" data-difficulty="medium">SEDANG</button>
+              <button type="button" class="difficulty-btn hard" data-difficulty="hard">SULIT</button>
             </div>
-            <h3>MONOPOLI IMUN</h3>
-            <span class="gm-sub">Main papan sambil jawab kuis</span>
-            <p>Lempar dadu di sirkulasi darah, bangun pos pertahanan, dan kuasai 21 soal kuis ujian yang bersumber 100% dari Ensiklopedia Imun!</p>
-            <button type="button" id="btn-launch-monopoly-mode" class="btn-primary glow-btn gm-launch-btn btn-monopoly-launch">
-              <span>MAIN MONOPOLI</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-            </button>
-          </div>
+            <button type="button" id="btn-level-start" class="btn-primary glow-btn ar-start"><span>START</span></button>
+            <button type="button" id="btn-level-free" class="btn-secondary ar-free">Main Bebas (pilih organ sendiri)</button>
+          </aside>
         </div>
+      </div>
+    </div>
 
-        <button type="button" id="btn-close-gamemode" class="btn-secondary gm-back-btn">
-          Kembali ke Menu
-        </button>
+    <!-- LAB IMUN: PELAJARAN SETELAH MENANG LEVEL -->
+    <div id="lesson-modal" class="screen-overlay px-flow hidden" role="dialog" aria-modal="true" aria-labelledby="lesson-title">
+      <div class="modal-content glass-card lesson-card">
+        <div class="ls-head">
+          <span id="lesson-stage"></span>
+          <button type="button" id="btn-lesson-skip" class="btn-secondary">Lewati</button>
+        </div>
+        <h2 id="lesson-title"></h2>
+        <div id="lesson-scene" class="ls-scene"></div>
+        <div aria-live="polite">
+          <small id="lesson-step"></small>
+          <p id="lesson-text"></p>
+        </div>
+        <div id="lesson-real-box" class="ls-real"><b>DI KEHIDUPAN NYATA</b><span id="lesson-real"></span></div>
+        <div class="ls-actions">
+          <button type="button" id="btn-lesson-prev" class="btn-secondary">KEMBALI</button>
+          <button type="button" id="btn-lesson-next" class="btn-primary glow-btn">LANJUT</button>
+        </div>
       </div>
     </div>
 
@@ -1166,6 +1211,17 @@
             </div>
           </div>
 
+          <!-- Pilih tingkat kesulitan -->
+          <div class="difficulty-picker" id="briefing-difficulty">
+            <span class="difficulty-picker-title">TINGKAT KESULITAN</span>
+            <div class="difficulty-options" role="group" aria-label="Tingkat kesulitan">
+              <button type="button" class="difficulty-btn easy" data-difficulty="easy">MUDAH</button>
+              <button type="button" class="difficulty-btn medium" data-difficulty="medium">SEDANG</button>
+              <button type="button" class="difficulty-btn hard" data-difficulty="hard">SULIT</button>
+            </div>
+            <p class="difficulty-desc">Tantangan seimbang seperti biasa.</p>
+          </div>
+
           <!-- 3 Tactical Columns: Objectives, Win/Lose, Controls -->
           <div class="briefing-grid">
             <!-- Col 1: Sasaran Operasi -->
@@ -1213,7 +1269,8 @@
                 <div class="ctrl-item"><div class="kbds"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div> <span>Gerakkan Sel Imun</span></div>
                 <div class="ctrl-item"><div class="kbds"><kbd>L-CLICK</kbd></div> <span>Bidik &amp; Tembak Kuman</span></div>
                 <div class="ctrl-item"><div class="kbds"><kbd>SPASI</kbd> / <kbd>R-CLICK</kbd></div> <span>Skill Khusus</span></div>
-                <div class="ctrl-item"><div class="kbds"><kbd>Q</kbd> / <kbd>E</kbd></div> <span>Jurus Pamungkas</span></div>
+                <div class="ctrl-item"><div class="kbds"><kbd>Q</kbd> / <kbd>E</kbd></div> <span>Jurus / Skill Pendukung</span></div>
+                <div class="ctrl-item"><div class="kbds"><kbd>R</kbd></div> <span>Ultimate: Berubah Wujud</span></div>
               </div>
               <div class="briefing-tip">
                 <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="#ffd700" stroke-width="2" width="14" height="14"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -1274,6 +1331,13 @@
             </div>
             <button id="btn-close-victory" class="btn-icon-close" title="Tutup & Kembali ke Menu"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
           </div>
+        </div>
+
+        <!-- Hasil level (hanya Mode Arcade) -->
+        <div class="ar-result">
+          <div id="ar-result-stars" class="ar-stars"></div>
+          <div class="ar-result-score"><small>SKOR</small> <b id="ar-result-score">000000</b> <em id="ar-result-record">REKOR BARU!</em></div>
+          <p id="ar-result-bonus"></p>
         </div>
 
         <!-- Two-Column Responsive Content Wrapper -->
@@ -1361,9 +1425,10 @@
         </div>
 
         <div class="modal-actions victory-actions">
-          <button id="btn-victory-retry" class="btn-outline">MAIN ULANG ORGAN INI <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+          <button id="btn-victory-retry" class="btn-outline"><span class="btn-text">MAIN ULANG ORGAN INI</span> <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
+          <button type="button" id="btn-victory-next" class="btn-primary glow-btn">LEVEL BERIKUTNYA</button>
           <button id="btn-victory-home" class="btn-primary glow-btn btn-claim-rewards">
-            <span><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> AMBIL HADIAH & KE MENU
+            <span><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span> <span class="btn-text">AMBIL HADIAH & KE MENU</span>
           </button>
         </div>
       </div>
@@ -1376,7 +1441,8 @@
           <div class="header-split">
             <div class="header-split-text">
               <span class="debrief-badge alert-badge">MISI GAGAL</span>
-              <h2>SISTEM IMUN KEWALAHAN</h2>
+              <h2 id="gameover-heading">SISTEM IMUN KEWALAHAN</h2>
+              <div class="ar-result-score"><small>SKOR</small> <b id="gameover-score">000000</b></div>
               <p id="gameover-cause">Kumannya berkembang biak terlalu cepat. Coba lagi ya!</p>
             </div>
             <button id="btn-close-gameover" class="btn-icon-close" title="Tutup & Kembali ke Menu"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
@@ -1544,6 +1610,40 @@
       </div>
     </div>
 
+    <!-- LATIHAN BERMAIN (demo langsung, js/engine/Tutorial.js) -->
+    <div id="tutorial-coach" class="tutorial-coach hidden" role="status" data-phase="demo">
+      <img id="tut-face" class="tut-face" alt="">
+      <div class="tut-body">
+        <div class="tut-top"><span id="tut-step"></span><span id="tut-dots" class="tut-dots" aria-hidden="true"></span><button type="button" id="btn-tutorial-skip">LEWATI</button></div>
+        <h3 id="tut-title"></h3>
+        <p id="tut-text"></p>
+        <div class="tut-foot"><b id="tut-status"></b><button type="button" id="btn-tutorial-next">LANJUT</button><span id="tut-keys" class="tut-keys"></span></div>
+      </div>
+    </div>
+    <div id="tut-arrow" class="tut-arrow hidden" aria-hidden="true"></div>
+
+    <div id="tutorial-done" class="tutorial-done hidden" role="dialog" aria-modal="true" aria-labelledby="tut-done-title">
+      <div class="tut-done-card">
+        <img id="tut-done-face" alt="">
+        <h2 id="tut-done-title">KAMU SIAP BERTARUNG!</h2>
+        <p id="tut-done-text"></p>
+        <button type="button" id="btn-tutorial-play" class="tut-btn main"><span id="btn-tutorial-play-label">MAIN LEVEL 1</span></button>
+        <div class="tut-done-row">
+          <button type="button" id="btn-tutorial-again" class="tut-btn">LATIHAN SEL LAIN</button>
+          <button type="button" id="btn-tutorial-map" class="tut-btn">PETA LEVEL</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tutorial-pick" class="tutorial-done hidden" role="dialog" aria-modal="true" aria-labelledby="tut-pick-title">
+      <div class="tut-done-card tut-pick-card">
+        <h2 id="tut-pick-title">MAU LATIHAN PAKAI SIAPA?</h2>
+        <p>Tiap sel punya cara bertarung dan kombo sendiri.</p>
+        <div id="tut-pick-list" class="tut-pick-list"></div>
+        <button type="button" id="btn-pick-close" class="tut-btn">KEMBALI</button>
+      </div>
+    </div>
+
     <!-- HOW TO PLAY / PANDUAN MODAL -->
     <div id="howtoplay-modal" class="screen-overlay px-flow hidden">
       <div class="modal-content glass-card modal-standard guide-card">
@@ -1565,7 +1665,8 @@
               <li><kbd>Mouse Aim</kbd>: Arahkan serangan.</li>
               <li><kbd>Klik Kiri</kbd>: Serangan biasa.</li>
               <li><kbd>Spasi</kbd> / <kbd>Klik Kanan</kbd>: Skill khusus (beda-beda tiap sel).</li>
-              <li><kbd>Q</kbd> atau <kbd>E</kbd>: Jurus pamungkas (memakai energi/ATP).</li>
+              <li><kbd>Q</kbd>: Jurus pamungkas. <kbd>E</kbd>: Skill pendukung. Keduanya memakai energi/ATP.</li>
+              <li><kbd>R</kbd>: ULTIMATE, berubah menjadi wujud terkuat. Siap dipakai tiap 20 detik.</li>
             </ul>
           </div>
           <div class="guide-col">
@@ -1578,7 +1679,8 @@
           </div>
         </div>
         <div class="modal-actions">
-          <button id="btn-ok-howtoplay" class="btn-primary glow-btn">SAYA MENGERTI!</button>
+          <button id="btn-ok-howtoplay" class="btn-secondary">TUTUP</button>
+          <button type="button" id="btn-start-tutorial" class="btn-primary glow-btn">COBA LATIHAN LANGSUNG</button>
         </div>
       </div>
     </div>
@@ -1686,6 +1788,17 @@
           </div>
         </div>
         <div style="display: flex; flex-direction: column; gap: 16px; margin: 20px 0;">
+          <div class="settings-difficulty-row" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div>
+              <span style="display: block; font-weight: 600;">Tingkat Kesulitan</span>
+              <small class="difficulty-desc" style="color: var(--text-muted); font-size: 11px;">Tantangan seimbang seperti biasa.</small>
+            </div>
+            <div class="difficulty-options" role="group" aria-label="Tingkat kesulitan">
+              <button type="button" class="difficulty-btn easy" data-difficulty="easy">MUDAH</button>
+              <button type="button" class="difficulty-btn medium" data-difficulty="medium">SEDANG</button>
+              <button type="button" class="difficulty-btn hard" data-difficulty="hard">SULIT</button>
+            </div>
+          </div>
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span>Efek Suara</span>
             <button id="btn-toggle-sound-settings" class="btn-secondary" style="padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px;"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> <span>AKTIF</span></button>
@@ -2059,7 +2172,7 @@
           </svg>
         </span>
       </button>
-      <button id="audio-toggle" class="btn-floating-ctrl" title="Toggle Suara Biologis">
+      <button id="audio-toggle" class="btn-floating-ctrl" title="Nyalakan / Matikan Efek Suara">
         <span id="audio-icon"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></span>
       </button>
     </div>

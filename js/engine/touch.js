@@ -200,6 +200,9 @@ export class TouchControls {
   }
 
   setupActionButtons() {
+    this.bindSkillButton('btn-touch-support', 'ePressed');
+    this.bindSkillButton('btn-touch-super', 'rPressed');
+
     // 1. Primary Fire Button (Touch & Hold to continuously fire)
     if (this.btnFire) {
       const startFire = (e) => {
@@ -230,6 +233,7 @@ export class TouchControls {
       const triggerDash = (e) => {
         e.preventDefault();
         if (this.game && this.game.input) {
+          this.aimAssist(); // skill terarah (mis. Sel T melesat) menuju kuman, bukan bidikan lama
           this.game.input.spacePressed = true;
         }
         this.btnDash.classList.add('pressed');
@@ -252,6 +256,18 @@ export class TouchControls {
 
       this.btnUlt.addEventListener('touchstart', triggerUlt, { passive: false });
     }
+  }
+
+  /** Tombol sentuh sekali tekan yang meniru tombol keyboard */
+  bindSkillButton(id, inputFlag) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      if (this.game && this.game.input) this.game.input[inputFlag] = true;
+      btn.classList.add('pressed');
+      setTimeout(() => btn.classList.remove('pressed'), 200);
+    }, { passive: false });
   }
 
   setupCanvasTouchAim() {
@@ -298,22 +314,27 @@ export class TouchControls {
     }
 
     // Handle Auto-Aiming or Joystick Aiming when Firing on Mobile
-    if (this.isFiring && player && this.game.input && this.game.camera) {
-      const target = this.autoAimEnabled ? this.findBestTarget(player) : null;
-      if (target) {
-        this.game.input.mouse.worldX = target.x;
-        this.game.input.mouse.worldY = target.y;
-        this.game.input.mouse.x = target.x - this.game.camera.x;
-        this.game.input.mouse.y = target.y - this.game.camera.y;
-      } else if (Math.hypot(this.joystickVector.dx, this.joystickVector.dy) > 0.05) {
-        const aimAngle = Math.atan2(this.joystickVector.dy, this.joystickVector.dx);
-        const aimDist = 260;
-        this.game.input.mouse.worldX = player.x + Math.cos(aimAngle) * aimDist;
-        this.game.input.mouse.worldY = player.y + Math.sin(aimAngle) * aimDist;
-        this.game.input.mouse.x = this.game.input.mouse.worldX - this.game.camera.x;
-        this.game.input.mouse.y = this.game.input.mouse.worldY - this.game.camera.y;
-      }
+    if (this.isFiring) this.aimAssist();
+  }
+
+  /** Arahkan bidikan ke kuman terdekat (bidik otomatis), atau ke arah joystick */
+  aimAssist() {
+    const { player, input, camera } = this.game;
+    if (!player || !input || !camera) return;
+    const target = this.autoAimEnabled ? this.findBestTarget(player) : null;
+    const { dx, dy } = this.joystickVector;
+    if (target) {
+      input.mouse.worldX = target.x;
+      input.mouse.worldY = target.y;
+    } else if (Math.hypot(dx, dy) > 0.05) {
+      const aimAngle = Math.atan2(dy, dx);
+      input.mouse.worldX = player.x + Math.cos(aimAngle) * 260;
+      input.mouse.worldY = player.y + Math.sin(aimAngle) * 260;
+    } else {
+      return;
     }
+    input.mouse.x = input.mouse.worldX - camera.x;
+    input.mouse.y = input.mouse.worldY - camera.y;
   }
 
   findBestTarget(player) {

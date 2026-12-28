@@ -9,6 +9,7 @@ import { PATHOGENS } from './data/pathogens.js';
 import { ORGAN_STAGES, SUBJECT_DATA, ORGAN_SHORT_NAMES } from './data/organs.js';
 import { CYTOKINE_UPGRADES } from './data/upgrades.js';
 import { PICKUP_TYPES } from './data/items.js';
+import { DIFFICULTIES, loadDifficulty, saveDifficulty, scaledEnemyCount, applyDifficultyToPathogen } from './data/difficulty.js';
 import { IMMUNOPEDIA_DATA } from './data/immunopediaData.js';
 import { getSpecimenIllustrationSVG } from './engine/specimenVisualizer.js';
 import { renderPixelSpecimen } from './engine/pixelSpecimen.js';
@@ -33,6 +34,9 @@ import { initMenuPixelPathogens } from './engine/menuPixelPathogens.js';
 import { pixelateImages } from './engine/pixelate.js';
 import { TouchControls } from './engine/touch.js';
 import { MonopolyEngine } from './engine/MonopolyEngine.js';
+import { CELL_SKILLS, SUPER_COOLDOWN, SUPER_ICON } from './data/skills.js';
+import { Tutorial } from './engine/Tutorial.js';
+import { ArcadeMode } from './engine/ArcadeMode.js';
 
 export class Game {
   constructor(canvas) {
@@ -73,6 +77,9 @@ export class Game {
     this.antigenTiter = 0;
     this.organIntegrity = 100; // 0 - 100%
     this.missionStartTime = 0;
+
+    // Tingkat kesulitan (easy / medium / hard), disimpan di localStorage
+    this.difficulty = loadDifficulty();
 
     // Dynamic Swarm Events & Biological Pulse
     this.swarmEventTimer = 22;
@@ -152,11 +159,14 @@ export class Game {
       }
 
       // Fallback: auto launch after 2 seconds if user doesn't click prompt
-      this.autoLaunchTimer = setTimeout(() => {
-        if (!this.isPrologueFinished && (!this.cinematicIntro || !this.cinematicIntro.isPlaying)) {
-          launchCinematic();
-        }
-      }, 2200);
+      // (dihitung setelah layar kampus & tim selesai)
+      this.showCredits(() => {
+        this.autoLaunchTimer = setTimeout(() => {
+          if (!this.isPrologueFinished && (!this.cinematicIntro || !this.cinematicIntro.isPlaying)) {
+            launchCinematic();
+          }
+        }, 2200);
+      });
     }
 
     if (this.btnSkipPrologue) {
@@ -304,6 +314,9 @@ export class Game {
     // Setup interactive buttons
     this.monopoly = new MonopolyEngine(this);
     this.setupButtonEvents();
+    this.setupDifficultyUI();
+    this.arcade = new ArcadeMode(this);
+    this.tutorial = new Tutorial(this);
     this.renderCharacterSelectionCards();
     this.renderOrganSelectionCards();
     this.initHologram3DRotator();
@@ -319,6 +332,43 @@ export class Game {
     this.swarmBannerTimeout = setTimeout(() => {
       if (this.hudSwarmBanner) this.hudSwarmBanner.classList.add('hidden');
     }, 3200);
+  }
+
+  get difficultyDef() {
+    return DIFFICULTIES[this.difficulty] || DIFFICULTIES.medium;
+  }
+
+  /** Tombol pilihan tingkat kesulitan (di Penjelasan Misi & Pengaturan) */
+  setupDifficultyUI() {
+    document.querySelectorAll('[data-difficulty]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window.sound && window.sound.playClick) window.sound.playClick();
+        this.setDifficulty(btn.dataset.difficulty);
+      });
+    });
+    this.refreshDifficultyUI();
+  }
+
+  setDifficulty(key) {
+    if (!DIFFICULTIES[key]) return;
+    this.difficulty = key;
+    saveDifficulty(key);
+    this.refreshDifficultyUI();
+  }
+
+  refreshDifficultyUI() {
+    const def = this.difficultyDef;
+    document.querySelectorAll('[data-difficulty]').forEach((btn) => {
+      const on = btn.dataset.difficulty === this.difficulty;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.difficulty-desc').forEach((el) => { el.textContent = def.desc; });
+    const hud = document.getElementById('hud-difficulty');
+    if (hud) {
+      hud.textContent = def.label;
+      hud.dataset.level = def.id;
+    }
   }
 
   setupButtonEvents() {
@@ -344,64 +394,27 @@ export class Game {
       }
     };
 
-    // Game Mode Selection Modal (Aksi vs Monopoli)
-    const modalGameMode = document.getElementById('modal-select-gamemode');
+    // MULAI MAIN: langsung ke peta level
     const btnStartExpedition = document.getElementById('btn-start-expedition');
     if (btnStartExpedition) {
       btnStartExpedition.onclick = () => {
         sound.init();
-        if (window.sound && window.sound.playClick) window.sound.playClick();
-        if (modalGameMode) {
-          this.showScreen(modalGameMode);
-        } else {
-          this.showScreen(this.uiCharSelect);
-          this.renderCharacterSelectionCards();
-          if (this.cell3d) setTimeout(() => this.cell3d.handleResize(), 60);
-        }
+        sound.playClick();
+        this.arcade.open();
       };
     }
 
-    const btnCloseGameMode = document.getElementById('btn-close-gamemode');
-    if (btnCloseGameMode && modalGameMode) {
-      btnCloseGameMode.onclick = () => {
-        if (window.sound && window.sound.playClick) window.sound.playClick();
-        this.hideScreen(modalGameMode);
-      };
-    }
-
-    const launchAction = () => {
-      sound.init();
-      if (window.sound && window.sound.playClick) window.sound.playClick();
-      if (modalGameMode) this.hideScreen(modalGameMode);
-      this.showScreen(this.uiCharSelect);
-      this.renderCharacterSelectionCards();
-      if (this.cell3d) setTimeout(() => this.cell3d.handleResize(), 60);
-    };
-
-    const cardModeAction = document.getElementById('card-mode-action');
-    const btnLaunchAction = document.getElementById('btn-launch-action-mode');
-    if (cardModeAction) cardModeAction.onclick = launchAction;
-    if (btnLaunchAction) btnLaunchAction.onclick = (e) => { e.stopPropagation(); launchAction(); };
-
-    const launchMonopoly = () => {
-      sound.init();
-      if (window.sound && window.sound.playClick) window.sound.playClick();
-      if (modalGameMode) this.hideScreen(modalGameMode);
-      if (this.monopoly && this.monopoly.screen) {
-        this.showScreen(this.monopoly.screen);
-        this.monopoly.openScreen();
-      }
-    };
-
-    const cardModeMonopoly = document.getElementById('card-mode-monopoly');
-    const btnLaunchMonopoly = document.getElementById('btn-launch-monopoly-mode');
-    if (cardModeMonopoly) cardModeMonopoly.onclick = launchMonopoly;
-    if (btnLaunchMonopoly) btnLaunchMonopoly.onclick = (e) => { e.stopPropagation(); launchMonopoly(); };
-
-    // Monopoli Imun Board Game button in main menu (direct fallback)
+    // Monopoli Imun: mini game di menu utama
     const btnOpenMonopoly = document.getElementById('btn-open-monopoly');
     if (btnOpenMonopoly) {
-      btnOpenMonopoly.onclick = launchMonopoly;
+      btnOpenMonopoly.onclick = () => {
+        sound.init();
+        sound.playClick();
+        if (this.monopoly && this.monopoly.screen) {
+          this.showScreen(this.monopoly.screen);
+          this.monopoly.openScreen();
+        }
+      };
     }
 
     // Corner Audio Toggle on Main Menu
@@ -409,8 +422,8 @@ export class Game {
     if (btnMenuAudioToggle) {
       btnMenuAudioToggle.onclick = () => {
         sound.init();
-        const muted = sound.toggleMute();
-        this.updateAudioIcons(muted);
+        sound.toggleMusic();
+        this.updateAudioIcons();
       };
     }
 
@@ -442,8 +455,8 @@ export class Game {
       const btnToggleSoundSettings = document.getElementById('btn-toggle-sound-settings');
       if (btnToggleSoundSettings) {
         btnToggleSoundSettings.onclick = (e) => {
-          const muted = sound.toggleMute();
-          this.updateAudioIcons(muted);
+          sound.toggleMute();
+          this.updateAudioIcons();
         };
       }
       
@@ -451,14 +464,8 @@ export class Game {
       if (volumeSlider) {
         volumeSlider.oninput = (e) => {
           const vol = parseFloat(e.target.value);
-          sound.setVolume(vol);
-          if (vol === 0 && !sound.isMuted) {
-             const muted = sound.toggleMute();
-             this.updateAudioIcons(muted);
-          } else if (vol > 0 && sound.isMuted) {
-             const muted = sound.toggleMute();
-             this.updateAudioIcons(muted);
-          }
+          sound.setMusicVolume(vol);
+          this.updateAudioIcons();
         };
       }
 
@@ -545,7 +552,7 @@ export class Game {
     if (btnMenuEduVideo) btnMenuEduVideo.onclick = launchEduCinema;
 
     const btnTopAksi = document.getElementById('btn-top-aksi');
-    if (btnTopAksi) btnTopAksi.onclick = launchAction;
+    if (btnTopAksi) btnTopAksi.onclick = () => btnStartExpedition.click();
 
     const openCharSelectFromMenu = () => {
       sound.init();
@@ -739,6 +746,13 @@ export class Game {
         this.showScreen(this.uiHowToPlay);
       };
     }
+    const btnStartTutorial = document.getElementById('btn-start-tutorial');
+    if (btnStartTutorial) {
+      btnStartTutorial.onclick = () => {
+        this.hideScreen(this.uiHowToPlay);
+        this.tutorial.openPicker();
+      };
+    }
     const btnCloseHowToPlay = document.getElementById('btn-close-howtoplay');
     if (btnCloseHowToPlay) {
       btnCloseHowToPlay.onclick = () => {
@@ -855,7 +869,7 @@ export class Game {
           }
         }
         if (window.sound) window.sound.playClick();
-        this.startMission();
+        this.tutorial.before('MULAI MAIN', () => this.startMission());
       };
     }
 
@@ -864,7 +878,7 @@ export class Game {
     if (btnVictoryHome) {
       btnVictoryHome.onclick = () => {
         sound.playRewardClaim();
-        this.showScreen(this.uiMenu);
+        this.arcade.exit();
       };
     }
     const btnVictoryRetry = document.getElementById('btn-victory-retry');
@@ -895,7 +909,7 @@ export class Game {
     const btnGameoverHome = document.getElementById('btn-gameover-home');
     if (btnGameoverHome) {
       btnGameoverHome.onclick = () => {
-        this.showScreen(this.uiMenu);
+        this.arcade.exit();
       };
     }
     const btnCloseGameover = document.getElementById('btn-close-gameover');
@@ -943,8 +957,8 @@ export class Game {
     if (audioToggle) {
       audioToggle.onclick = () => {
         sound.init();
-        const muted = sound.toggleMute();
-        this.updateAudioIcons(muted);
+        sound.toggleMute();
+        this.updateAudioIcons();
       };
     }
 
@@ -1126,6 +1140,36 @@ export class Game {
     }
   }
 
+  /** Gambar kampus & tim selama 5,5 detik, lalu lanjut ke intro */
+  showCredits(onDone) {
+    const splash = document.getElementById('credits-splash');
+    if (!splash) return onDone();
+    const img = splash.querySelector('img');
+    const warning = document.getElementById('portrait-warning-overlay');
+    // Waktu memuat game ikut dihitung, karena gambarnya sudah tampil sejak itu
+    const upright = warning && getComputedStyle(warning).display !== 'none';
+    let shown = img.dataset.at && !upright && !document.hidden ? performance.now() - img.dataset.at : 0;
+    let waited = 0;
+    let last = performance.now();
+    const timer = setInterval(() => {
+      const now = performance.now();
+      const dt = Math.min(now - last, 2000);
+      last = now;
+      // Waktu baru berjalan kalau gambarnya benar-benar terlihat
+      const covered = warning && getComputedStyle(warning).display !== 'none';
+      if (img.complete && img.naturalWidth) {
+        if (!covered && !document.hidden) shown += dt;
+      } else {
+        waited += dt; // gambar gagal / terlalu lama dimuat: jangan menahan pemain
+      }
+      if (shown < 5500 && waited < 8000 && !(img.complete && !img.naturalWidth)) return;
+      clearInterval(timer);
+      splash.classList.add('leaving');
+      setTimeout(() => splash.remove(), 700);
+      onDone();
+    }, 100);
+  }
+
   finishPrologue() {
     if (this.isPrologueFinished) return;
     this.isPrologueFinished = true;
@@ -1179,7 +1223,11 @@ export class Game {
     } catch (e) {}
   }
 
-  updateAudioIcons(muted) {
+  updateAudioIcons() {
+    const muted = sound.isMuted;            // efek suara: tombol di dalam game & Pengaturan
+    const musicOff = sound.musicMuted;      // musik: tombol di main menu & slider
+    const slider = document.getElementById('settings-volume-slider');
+    if (slider) slider.value = musicOff ? 0 : sound.musicVolume;
     const volOnSvg = `<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
     const volMuteSvg = `<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
     const soundBtn = document.getElementById('btn-toggle-sound-settings');
@@ -1195,15 +1243,15 @@ export class Game {
       const iconOn = btnMenuAudioToggle.querySelector('.audio-on-icon');
       const iconOff = btnMenuAudioToggle.querySelector('.audio-off-icon');
       if (iconOn && iconOff) {
-        iconOn.classList.toggle('hidden', muted);
-        iconOff.classList.toggle('hidden', !muted);
+        iconOn.classList.toggle('hidden', musicOff);
+        iconOff.classList.toggle('hidden', !musicOff);
       }
     }
   }
 
   showScreen(targetOverlay) {
-    const fullScreens = [this.uiPrologue, this.uiMenu, this.uiCharSelect, this.uiOrganSelect, this.uiVictory, this.uiGameOver, this.uiTeaser, this.uiBriefing, this.monopoly?.screen];
-    const isModal = (targetOverlay === this.uiHowToPlay || targetOverlay === this.uiImmunopedia || targetOverlay === this.uiUpgrade || (targetOverlay && (targetOverlay.id === 'settings-modal' || targetOverlay.id === 'device-mode-modal' || targetOverlay.id === 'modal-select-gamemode')));
+    const fullScreens = [this.uiPrologue, this.uiMenu, this.uiCharSelect, this.uiOrganSelect, this.uiVictory, this.uiGameOver, this.uiTeaser, this.uiBriefing, this.monopoly?.screen, this.arcade?.screen];
+    const isModal = (targetOverlay === this.uiHowToPlay || targetOverlay === this.uiImmunopedia || targetOverlay === this.uiUpgrade || (targetOverlay && (targetOverlay.id === 'settings-modal' || targetOverlay.id === 'device-mode-modal')));
 
     if (!isModal && (targetOverlay === null || fullScreens.includes(targetOverlay))) {
       this.currentScreen = targetOverlay;
@@ -1231,7 +1279,7 @@ export class Game {
     }
 
     // Manage Menu Music based on target screen
-    if (targetOverlay === this.uiMenu || targetOverlay === this.uiCharSelect || targetOverlay === this.uiOrganSelect || targetOverlay === this.uiBriefing || (this.monopoly && targetOverlay === this.monopoly.screen)) {
+    if (targetOverlay === this.uiMenu || targetOverlay === this.uiCharSelect || targetOverlay === this.uiOrganSelect || targetOverlay === this.uiBriefing || (this.arcade && targetOverlay === this.arcade.screen) || (this.monopoly && targetOverlay === this.monopoly.screen)) {
       if (sound) sound.startMenuMusic();
     } else if (targetOverlay === this.uiTeaser || targetOverlay === this.uiVictory || targetOverlay === this.uiGameOver) {
       if (sound) sound.stopMenuMusic();
@@ -1424,8 +1472,16 @@ export class Game {
               <span class="cell-skill-desc">${cell.tacticalSkill.description || ''}</span>
             </div>
             <div class="cell-skill-row">
-              <span class="cell-skill-tag"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> <strong>Bio-Ult:</strong> ${cell.ultimateSkill.name}</span>
+              <span class="cell-skill-tag"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg> <strong>Jurus:</strong> ${cell.ultimateSkill.name}</span>
               <span class="cell-skill-desc">${cell.ultimateSkill.description || ''}</span>
+            </div>
+            <div class="cell-skill-row">
+              <span class="cell-skill-tag">${CELL_SKILLS[cell.id].support.icon} <strong>Pendukung:</strong> ${CELL_SKILLS[cell.id].support.name} [E]</span>
+              <span class="cell-skill-desc">${CELL_SKILLS[cell.id].support.description}</span>
+            </div>
+            <div class="cell-skill-row">
+              <span class="cell-skill-tag">${SUPER_ICON} <strong>ULTIMATE:</strong> ${CELL_SKILLS[cell.id].super.name} [R]</span>
+              <span class="cell-skill-desc">${CELL_SKILLS[cell.id].super.description} Siap dipakai tiap ${SUPER_COOLDOWN} detik.</span>
             </div>
           </div>
         </div>
@@ -1977,6 +2033,7 @@ export class Game {
   }
 
   openMissionBriefing() {
+    this.arcade.leaveLevel(); // jalur Main Bebas
     let skipBriefing = false;
     try {
       skipBriefing = localStorage.getItem('viral_slayer_skip_briefing') === 'true';
@@ -1985,7 +2042,7 @@ export class Game {
     }
     
     if (skipBriefing) {
-      this.startMission();
+      this.tutorial.before('MULAI MAIN', () => this.startMission());
       return;
     }
 
@@ -2003,7 +2060,7 @@ export class Game {
   }
 
   startMission() {
-    this.organDef = ORGAN_STAGES[this.selectedOrganKey] || ORGAN_STAGES.lungs;
+    this.organDef = this.tutorial.active ? this.tutorial.organDef() : this.arcade.organDef(this.selectedOrganKey);
     const cellDef = IMMUNE_CELLS[this.selectedCellKey] || IMMUNE_CELLS.macrophage;
 
     // Instantiate Player at center of arena
@@ -2018,6 +2075,7 @@ export class Game {
     this.antigenTiter = 0;
     this.organIntegrity = 100;
     this.missionStartTime = Date.now();
+    this.refreshDifficultyUI();
     this.activeBuffs = [];
     this.telemetryQueue = [];
 
@@ -2026,7 +2084,7 @@ export class Game {
     if (this.organDef.waves) {
       this.organDef.waves.forEach((w) => {
         if (w.enemies) {
-          w.enemies.forEach((e) => { totalMissionCount += e.count; });
+          w.enemies.forEach((e) => { totalMissionCount += scaledEnemyCount(this.difficultyDef, e.type, e.count); });
         }
         if (w.boss) totalMissionCount += 1;
       });
@@ -2082,12 +2140,19 @@ export class Game {
     this.hudAvatar.innerHTML = cellDef.avatar;
     this.hudOrganName.innerText = this.organDef.name;
     this.hudOrganIcon.innerHTML = this.organDef.icon;
-    this.skillBasicName.innerText = cellDef.basicAttack.name;
+    const extra = CELL_SKILLS[cellDef.id];
+    this.skillBasicName.innerText = extra.short.basic;
     this.skillBasicIcon.innerHTML = cellDef.basicAttack.icon;
-    this.skillTacticalName.innerText = cellDef.tacticalSkill.name;
+    this.skillTacticalName.innerText = extra.short.tactical;
     this.skillTacticalIcon.innerHTML = cellDef.tacticalSkill.icon;
-    this.skillUltimateName.innerText = cellDef.ultimateSkill.name;
+    this.skillUltimateName.innerText = extra.short.ultimate;
+    document.getElementById('skill-support-name').innerText = extra.support.short;
+    document.getElementById('skill-support-icon').innerHTML = extra.support.icon;
+    document.getElementById('skill-super-icon').innerHTML = SUPER_ICON;
+    document.getElementById('slot-super').title = `${extra.super.name}: ${extra.super.description}`;
     this.skillUltimateIcon.innerHTML = cellDef.ultimateSkill.icon;
+
+    this.arcade.onMissionStart();
 
     // Load initial wave
     this.prepareWave(0);
@@ -2117,6 +2182,8 @@ export class Game {
       else if (this.selectedOrganKey === 'gut') threat = 'RACUN KUMAN DI USUS';
       this.entranceThreatLevel.innerText = threat;
     }
+
+    this.arcade.applyEntrance();
 
     // Set camera to player location with wide dive zoom
     this.camera.x = this.player.x - this.camera.viewportWidth / 2;
@@ -2183,8 +2250,10 @@ export class Game {
     }
 
     this.enemiesRemainingToSpawn = [];
+    // Jumlah tiap jenis kuman disesuaikan tingkat kesulitan (Mudah: kuman kuat lebih sedikit, Sulit: lebih banyak)
     waveData.enemies.forEach((group) => {
-      for (let i = 0; i < group.count; i++) {
+      const count = scaledEnemyCount(this.difficultyDef, group.type, group.count);
+      for (let i = 0; i < count; i++) {
         this.enemiesRemainingToSpawn.push(group.type);
       }
     });
@@ -2230,6 +2299,7 @@ export class Game {
       const py = Math.max(50, Math.min(this.worldHeight - 50, baseY + offsetY));
 
       const enemy = new Pathogen(px, py, typeKey, isBoss);
+      this.applyDifficultyToEnemy(enemy);
       this.pathogens.push(enemy);
 
       if (isBoss) {
@@ -2242,6 +2312,12 @@ export class Game {
     }
   }
 
+  /** Sesuaikan kuman dengan tingkat kesulitan, menurut sifatnya (virus / bakteri / bos) */
+  applyDifficultyToEnemy(enemy) {
+    applyDifficultyToPathogen(this.difficultyDef, enemy);
+    this.arcade.applyToEnemy(enemy);
+  }
+
   triggerSwarmEvent() {
     if (this.state !== 'PLAYING' || !this.player) return;
     sound.playAlarm();
@@ -2250,9 +2326,17 @@ export class Game {
     const flankAngle = Math.random() * Math.PI * 2;
     const waveConfig = this.organDef.waves[this.currentWaveIdx];
     const swarmEnemies = (waveConfig && waveConfig.enemies) ? waveConfig.enemies : [{ type: 'rhinovirus' }];
-    const chosenType = swarmEnemies[Math.floor(Math.random() * swarmEnemies.length)].type;
+    // Jenis kuman serbuan dipilih acak berbobot: Mudah condong ke kuman lemah, Sulit ke kuman kuat
+    const weights = swarmEnemies.map((e) => scaledEnemyCount(this.difficultyDef, e.type, e.count || 1));
+    let roll = Math.random() * weights.reduce((a, b) => a + b, 0);
+    let chosenType = swarmEnemies[0].type;
+    for (let i = 0; i < swarmEnemies.length; i++) {
+      roll -= weights[i];
+      if (roll <= 0) { chosenType = swarmEnemies[i].type; break; }
+    }
 
-    const count = 3 + Math.floor(Math.random() * 2); // 3 to 4 units
+    const d = this.difficultyDef;
+    const count = d.swarmMin + Math.floor(Math.random() * (d.swarmMax - d.swarmMin + 1));
     for (let i = 0; i < count; i++) {
       const scatterAngle = flankAngle + (Math.random() - 0.5) * 0.45;
       const dist = 600 + Math.random() * 120;
@@ -2430,6 +2514,58 @@ export class Game {
     }
   }
 
+  /** Skill pendukung tombol E, berbeda tiap sel (js/data/skills.js) */
+  performSupportSkill(skill) {
+    const p = this.player;
+    if (skill.id === 'repair') {
+      const heal = Math.round(p.stats.maxHp * 0.3);
+      p.hp = Math.min(p.stats.maxHp, p.hp + heal);
+      this.organIntegrity = Math.min(100, this.organIntegrity + 8);
+      this.spawnFloatingText(p.x, p.y - 50, `+${heal} HP`, '#2ff3a0', 20, true);
+    } else if (skill.id === 'haste') {
+      p.hasteTimer = skill.duration;
+      this.activeBuffs.push({ id: 'haste', label: skill.short, duration: skill.duration });
+    } else if (skill.id === 'shield') {
+      p.shield = Math.max(p.shield, skill.amount);
+      this.spawnFloatingText(p.x, p.y - 50, `PERISAI +${skill.amount}`, '#27e8ff', 20, true);
+    } else if (skill.id === 'signal') {
+      this.triggerMHCWave(p.x, p.y, skill.radius);
+      this.triggerRadialBlast(p.x, p.y, skill.radius, skill.damage);
+    }
+    this.particles.spawnDeploymentShockwave(p.x, p.y, p.def.color);
+    sound.playPickup('buff');
+    this.postTelemetry(`Skill: ${skill.name}`);
+  }
+
+  /** Waktu tunggu ultimate habis */
+  onSuperReady() {
+    sound.playLevelUp();
+    this.spawnFloatingText(this.player.x, this.player.y - 60, 'ULTIMATE SIAP!', '#ffd23f', 24, true);
+    this.postTelemetry('Ultimate siap! Tekan [R] untuk berubah wujud.');
+  }
+
+  /** Ultimate: sel berubah menjadi wujud terkuatnya */
+  onSuperForm(form) {
+    const p = this.player;
+    this.activeBuffs.push({ id: 'super', label: form.name, duration: form.duration });
+    p.hp = Math.min(p.stats.maxHp, p.hp + p.stats.maxHp * 0.4);
+    p.atp = p.stats.atpMax;
+    sound.playCinematicBassDrop();
+    this.camera.shake(16, 0.6);
+    this.particles.spawnDeploymentShockwave(p.x, p.y, form.color);
+    this.particles.spawnVictorySterilizationPulse(p.x, p.y);
+    this.triggerRadialBlast(p.x, p.y, 260, 150);
+    this.postTelemetry(`ULTIMATE: berubah menjadi ${form.name}!`);
+    this.showCommanderMessage(form.fact, 7000);
+
+    const banner = document.getElementById('hud-super-banner');
+    document.getElementById('hud-super-name').textContent = form.name;
+    banner.style.setProperty('--form', form.color);
+    banner.classList.remove('hidden');
+    clearTimeout(this.superBannerTimeout);
+    this.superBannerTimeout = setTimeout(() => banner.classList.add('hidden'), 1800);
+  }
+
   triggerMHCWave(x, y, radius) {
     for (let p of this.pathogens) {
       if (p.dead) continue;
@@ -2521,7 +2657,8 @@ export class Game {
     }
 
     // Floating text on kill
-    this.spawnFloatingText(enemy.x, enemy.y, enemy.isBoss ? 'BOSS LISIS!' : '+1 CFU', enemy.isBoss ? '#ffd700' : '#2fe7c8', enemy.isBoss ? 20 : 14, enemy.isBoss);
+    const points = this.arcade.onKill(enemy);
+    this.spawnFloatingText(enemy.x, enemy.y, enemy.isBoss ? `BOS KALAH! +${points}` : `+${points}`, enemy.isBoss ? '#ffd700' : '#2fe7c8', enemy.isBoss ? 20 : 14, enemy.isBoss);
 
     // Cleansing pathogens restores organ health
     this.organIntegrity = Math.min(100, this.organIntegrity + 0.35);
@@ -2547,6 +2684,7 @@ export class Game {
   triggerVictory() {
     if (this.isVictorySequenceActive) return;
     this.isVictorySequenceActive = true;
+    this.arcade.finish(true);
     this.state = 'VICTORY_CINEMATIC';
     if (this.touch) this.touch.updateControlsVisibility();
 
@@ -2651,10 +2789,15 @@ export class Game {
         const nextOrgans = { lungs: 'Usus (Gut)', gut: 'Vaskular (Bloodstream)', bloodstream: 'Dermis (Kulit)', skin: 'Semua Organ Terlindungi' };
         this.debRewardUnlock.innerText = `Organ Berikutnya: ${nextOrgans[this.selectedOrganKey] || 'Tingkat Mahir'} Terbuka!`;
       }
+      this.arcade.showVictory();
     }, 2400);
   }
 
   triggerGameOver(cause) {
+    if (this.state === 'GAMEOVER' || this.tutorial.active || this.arcade.tryRespawn()) return;
+    sound.playPlayerDeath(true);
+    this.arcade.finish(false);
+    this.arcade.showGameOver();
     this.state = 'GAMEOVER';
     this.uiHUD.classList.add('hidden');
     this.showScreen(this.uiGameOver);
@@ -2717,6 +2860,8 @@ export class Game {
       return;
     }
 
+    this.arcade.tick(dt);
+
     // 1. Update Buffs
     for (let i = this.activeBuffs.length - 1; i >= 0; i--) {
       const b = this.activeBuffs[i];
@@ -2736,7 +2881,7 @@ export class Game {
 
     this.swarmEventTimer -= dt;
     if (this.swarmEventTimer <= 0) {
-      this.swarmEventTimer = 45 + Math.random() * 15;
+      this.swarmEventTimer = (45 + Math.random() * 15) * (this.difficultyDef.swarmEvery || 1);
       this.triggerSwarmEvent();
     }
 
@@ -2746,8 +2891,8 @@ export class Game {
       this.spawnTimer -= dt;
 
       // Active safety cap: if already 14 active enemies on screen, hold spawn so it never gets chaotic
-      if (this.pathogens.length < 14) {
-        const targetInterval = waveConfig.spawnInterval || 0.95;
+      if (this.pathogens.length < this.difficultyDef.activeCap) {
+        const targetInterval = (waveConfig.spawnInterval || 0.95) * this.difficultyDef.spawnInterval;
 
         if (this.spawnTimer <= 0) {
           this.spawnTimer = targetInterval;
@@ -2764,13 +2909,13 @@ export class Game {
           this.spawnSingleEnemy(enemyType, packSize);
         }
       }
-    } else if (this.pathogens.length === 0) {
+    } else if (this.pathogens.length === 0 && !this.tutorial.active) {
       // Wave Cleared! Move to next wave
       this.prepareWave(this.currentWaveIdx + 1);
     }
 
     // 3. Update Player
-    this.player.update(dt, this.input, this.camera, this.projectiles, sound, this);
+    this.player.update(dt, this.tutorial.active ? this.tutorial.input(this.input) : this.input, this.camera, this.projectiles, sound, this);
     this.camera.follow(this.player);
     this.camera.update(dt);
 
@@ -2795,10 +2940,12 @@ export class Game {
         if (dist < this.player.radius + proj.radius) {
           proj.dead = true;
           const hit = this.player.takeDamage(proj.damage);
-          this.camera.shake(6, 0.2);
-          sound.playHit();
-          this.particles.spawnDamageText(this.player.x, this.player.y, hit.damage, false, false);
-          this.spawnFloatingText(this.player.x, this.player.y, `-${hit.damage}`, '#ff3d78', 16, true);
+          if (hit.damage > 0) {
+            this.camera.shake(6, 0.2);
+            sound.playHit();
+            this.particles.spawnDamageText(this.player.x, this.player.y, hit.damage, false, false);
+            this.spawnFloatingText(this.player.x, this.player.y, `-${hit.damage}`, '#ff3d78', 16, true);
+          }
           if (hit.dead) {
             this.triggerGameOver('Sel imun mengalami kerusakan membran parah akibat toksin virus.');
           }
@@ -2895,9 +3042,10 @@ export class Game {
 
     // 8. Organ Integrity Mechanics
     // Sepsis risk triggers only if massive outbreak exceeds 35 active pathogens
-    if (this.pathogens.length > 35) {
-      const overload = this.pathogens.length - 35;
-      this.organIntegrity -= overload * 0.12 * dt;
+    const sepsisAt = this.difficultyDef.sepsisAt || 35;
+    if (this.pathogens.length > sepsisAt) {
+      const overload = this.pathogens.length - sepsisAt;
+      this.organIntegrity -= overload * 0.12 * this.difficultyDef.organDamage * dt;
       if (this.organIntegrity <= 0) {
         this.organIntegrity = 0;
         this.triggerGameOver('Integritas organ kolaps akibat kegagalan eliminasi patogen masif (Sepsis).');
@@ -2922,7 +3070,7 @@ export class Game {
         }
       }
       if (!this.onboarding.usedSkill && this.input) {
-        if (this.input.spacePressed || this.input.qPressed || this.input.ePressed) {
+        if (this.input.spacePressed || this.input.qPressed || this.input.ePressed || this.input.rPressed) {
           this.onboarding.usedSkill = true;
           if (this.stepSkill) this.stepSkill.classList.add('completed');
           sound.playLevelUp();
@@ -2935,6 +3083,11 @@ export class Game {
           if (this.hudOnboardingCard) this.hudOnboardingCard.classList.add('hidden');
         }, 1800);
       }
+    }
+
+    if (this.tutorial.active) {
+      this.tutorial.tick(dt);
+      if (!this.tutorial.active) return; // latihan baru saja selesai
     }
 
     // 9. Sync HUD Elements
@@ -2971,6 +3124,7 @@ export class Game {
     this.hudEnemyCount.innerText = this.pathogens.length;
     this.hudCfu.innerText = this.cfuCleared;
     this.hudTiter.innerText = this.antigenTiter;
+    this.arcade.updateHUD();
 
     // Skill Cooldowns
     const cdFactor = 1 - (this.player.cooldownReduction || 0);
@@ -2981,6 +3135,8 @@ export class Game {
     const maxUltCd = this.player.def.ultimateSkill.cooldown * cdFactor;
     const ultPct = Math.max(0, (this.player.cooldowns.ultimate / maxUltCd) * 100);
     this.cdUltimate.style.height = `${ultPct}%`;
+
+    this.updateSuperHUD(cdFactor);
 
     // Mission Sterilization Clearance Progress Bar & Impending Victory Countdown
     if (this.hudClearancePercent && this.hudClearanceBar) {
@@ -3027,6 +3183,28 @@ export class Game {
     });
   }
 
+  /** Tombol E (waktu tunggu) dan tombol ULTIMATE, untuk PC & HP */
+  updateSuperHUD(cdFactor) {
+    const p = this.player;
+    const cd = `${Math.max(0, p.cooldowns.support / (p.skills.support.cooldown * cdFactor)) * 100}%`;
+    const form = p.skills.super;
+    const wait = Math.max(0, p.cooldowns.super);
+    const pct = Math.floor(p.isSuper ? (p.superTimer / form.duration) * 100 : Math.max(0, 1 - wait / (SUPER_COOLDOWN * cdFactor)) * 100);
+    const state = p.isSuper ? 'on' : (wait === 0 ? 'ready' : 'locked');
+    const label = { on: `${Math.ceil(p.superTimer)} detik`, ready: 'BERUBAH!', locked: `Tunggu ${Math.ceil(wait)}` }[state];
+    this.superEls = this.superEls || {
+      cds: ['cd-support', 'touch-cd-support'].map((id) => document.getElementById(id)),
+      slots: ['slot-super', 'btn-touch-super'].map((id) => document.getElementById(id)),
+      labels: ['skill-super-name', 'touch-super-label'].map((id) => document.getElementById(id))
+    };
+    this.superEls.cds.forEach((el) => { el.style.height = cd; });
+    this.superEls.slots.forEach((el) => {
+      el.style.setProperty('--fill', `${pct}%`);
+      if (el.dataset.state !== state) el.dataset.state = state;
+    });
+    this.superEls.labels.forEach((el) => { if (el.textContent !== label) el.textContent = label; });
+  }
+
   render() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
@@ -3064,7 +3242,8 @@ export class Game {
       }
 
       // 5. Player Cell
-      if (this.player) {
+      // (berkedip selama kebal setelah hidup lagi)
+      if (this.player && !(this.player.invulnTimer > 0 && Math.floor(this.player.invulnTimer * 8) % 2)) {
         this.player.render(this.ctx, this.camera);
       }
 
@@ -3076,6 +3255,7 @@ export class Game {
       // 7. Off-Screen Threat Radar & Floating Combat Texts (Rendered on Canvas HUD overlay)
       if (this.state === 'PLAYING') {
         this.renderOffScreenRadar(this.ctx);
+        if (this.tutorial.active) this.tutorial.render(this.ctx, this.camera);
         this.renderFloatingCombatTexts(this.ctx, this.camera);
       }
     }

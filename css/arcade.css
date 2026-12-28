@@ -1,0 +1,486 @@
+/* ==========================================================================
+   TEMA ARCADE (dimuat paling akhir)
+   Mengubah tema pixel biru menjadi mesin dingdong: malam ungu, lampu neon,
+   layar tabung (garis pindai), skor & nyawa ala arcade.
+   Hanya menimpa variabel warna dari flow_pixel.css / hud_redesign.css /
+   menu_redesign.css, ditambah gaya peta level (js/engine/ArcadeMode.js).
+   ========================================================================== */
+:root {
+  --ar-ink: #0b0524;
+  --ar-night: #1a0b45;
+  --ar-night-2: #3a1c86;
+  --ar-cyan: #27e8ff;
+  --ar-pink: #ff3fa4;
+  --ar-sun: #ffd23f;
+  --ar-green: #2ff3a0;
+  --ar-grid:
+    linear-gradient(rgba(255, 63, 164, 0.2) 2px, transparent 2px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(39, 232, 255, 0.16) 2px, transparent 2px) 0 0 / 48px 48px;
+}
+
+/* ---------- Layar tabung ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(5, 0, 25, 0.1) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(8, 2, 35, 0.38) 100%);
+}
+
+/* ---------- Warna modal ---------- */
+.screen-overlay.px-flow:not(#_):not(#__) {
+  --ink: var(--ar-ink);
+  --navy: var(--ar-night);
+  --navy-2: var(--ar-night-2);
+  --navy-hi: var(--ar-cyan);
+  --sun: var(--ar-sun);
+  background: var(--ar-grid), linear-gradient(180deg, #0d0530 0%, #2b0d66 60%, #6b1477 100%) !important;
+}
+#modal-select-gamemode.px-flow:not(#_):not(#__),
+.screen-overlay.px-ingame.px-flow:not(#_):not(#__) { background: var(--ar-grid), rgba(13, 5, 48, 0.8) !important; }
+#gameover-modal.px-flow:not(#_):not(#__) { background: var(--ar-grid), rgba(62, 4, 38, 0.82) !important; }
+#entrance-cinematic:not(#_) {
+  --ink: var(--ar-ink);
+  --navy: var(--ar-night);
+  --navy-2: var(--ar-night-2);
+  --navy-hi: var(--ar-cyan);
+  --sun: var(--ar-sun);
+}
+#entrance-cinematic:not(#_) .letterbox-bar { background: #0d0530 !important; }
+
+/* ---------- HUD ---------- */
+body #hud.hud-overlay#hud {
+  --px-ink: var(--ar-ink);
+  --px-navy: rgba(26, 11, 69, 0.94);
+  --px-hi: var(--ar-cyan);
+  --px-mid: var(--ar-night-2);
+  --hud-navy: rgba(26, 11, 69, 0.92);
+  --hud-navy-solid: #1a0b45;
+  --hud-navy-deep: #0d0530;
+  --hud-edge: var(--ar-cyan);
+  --hud-drop: var(--ar-ink);
+  --hud-track: #0d0530;
+  --hud-soft: #cdbcff;
+}
+#hud .hud-arcade-strip {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  align-items: end;
+  padding: 4px 6px 8px;
+  font-family: 'Press Start 2P', monospace;
+}
+#hud .hud-arcade-strip b { font-weight: 400; }
+#hud .hud-arcade-strip small { margin-right: 8px; font: 400 18px 'Jersey 10', monospace !important; color: var(--ar-pink) !important; }
+#hud .hud-arcade-strip .ar-score b { font-size: 18px !important; color: #fff !important; }
+#hud .hud-arcade-strip .ar-hi b { font-size: 11px !important; color: var(--ar-sun) !important; }
+#hud .hud-arcade-strip .ar-hi small { color: var(--ar-sun) !important; }
+#hud .hud-arcade-strip .ar-lives { display: flex; gap: 5px; }
+#hud .hud-arcade-strip .ar-mult { font-size: 13px !important; color: var(--ar-green) !important; text-align: right; }
+#hud .hud-arcade-strip.free .ar-lives { visibility: hidden; }
+body.mobile-controls-active #hud .hud-arcade-strip { padding: 2px 4px 4px; gap: 2px 8px; }
+body.mobile-controls-active #hud .hud-arcade-strip small { font-size: 12px !important; margin-right: 4px; }
+body.mobile-controls-active #hud .hud-arcade-strip .ar-score b { font-size: 10px !important; }
+body.mobile-controls-active #hud .hud-arcade-strip :is(.ar-hi b, .ar-mult) { font-size: 8px !important; }
+body.mobile-controls-active #hud .hud-arcade-strip .ar-heart { width: 11px; height: 10px; }
+
+/* pita atas HP: label kesulitan disingkat supaya "Kuman Tersisa" tidak keluar panel */
+body.mobile-controls-active #hud #hud-difficulty.hud-difficulty { display: none; }
+
+/* ---------- Ikon pixel: bintang, hati, gembok ---------- */
+.ar-star, .ar-heart, .ar-lock { display: inline-block; flex: none; }
+.ar-star {
+  width: 14px; height: 14px;
+  background: #57468c;
+  clip-path: polygon(50% 0, 63% 33%, 100% 37%, 72% 61%, 81% 98%, 50% 78%, 19% 98%, 28% 61%, 0 37%, 37% 33%);
+}
+.ar-star.on { background: var(--ar-sun); }
+.ar-heart {
+  width: 18px; height: 16px;
+  background: #57468c;
+  clip-path: polygon(14% 0, 43% 0, 43% 17%, 57% 17%, 57% 0, 86% 0, 86% 17%, 100% 17%, 100% 50%, 86% 50%, 86% 67%, 71% 67%, 71% 83%, 57% 83%, 57% 100%, 43% 100%, 43% 83%, 29% 83%, 29% 67%, 14% 67%, 14% 50%, 0 50%, 0 17%, 14% 17%);
+}
+.ar-heart.on { background: #ff4f7e; }
+.ar-lock {
+  width: 20px; height: 22px;
+  background: currentColor;
+  clip-path: polygon(evenodd, 20% 0, 80% 0, 80% 45%, 100% 45%, 100% 100%, 0 100%, 0 45%, 20% 45%, 20% 0, 38% 18%, 38% 45%, 62% 45%, 62% 18%, 38% 18%);
+}
+
+/* ---------- Menu utama ---------- */
+#main-menu.menu-redesign#main-menu {
+  --px-ink: var(--ar-ink);
+  background: linear-gradient(180deg, #0d0530 0%, #2b0d66 55%, #8a1a7d 100%) !important;
+}
+#main-menu.menu-redesign#main-menu .menu-video-wrapper::before { background: var(--ar-grid) !important; }
+#main-menu.menu-redesign#main-menu .mr-band {
+  background: #1a0b45;
+  box-shadow:
+    inset var(--px) 0 0 var(--ar-pink), inset calc(var(--px) * -1) 0 0 var(--ar-pink),
+    inset calc(var(--px) * 2) 0 0 var(--ar-night-2), inset calc(var(--px) * -2) 0 0 var(--ar-night-2);
+}
+#main-menu.menu-redesign .mr-stage > .mr-coin {
+  left: 8.72%; width: 23.6%; top: 95%;
+  text-align: center;
+  font: 400 1.25cqw 'Press Start 2P', monospace;
+  color: var(--ar-sun);
+  pointer-events: none;
+  animation: arBlink 1.2s steps(1) infinite;
+}
+#main-menu.menu-redesign .mr-stage > .mr-hiscore {
+  left: 41.64%; top: 3.4%;
+  font: 400 0.9cqw 'Press Start 2P', monospace;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.mr-hiscore b { font-weight: 400; color: var(--ar-sun); }
+.mr-hiscore .ar-star { width: 1.4cqw; height: 1.4cqw; margin-left: 1.2cqw; vertical-align: -0.15cqw; }
+@keyframes arBlink { 50% { opacity: 0; } }
+
+/* ---------- Peta level ---------- */
+#level-select.px-flow:not(#_):not(#__) .level-card {
+  width: min(1180px, 96vw) !important;
+  max-width: none !important;
+  max-height: 96dvh !important;
+  padding: 20px 24px 24px !important;
+  overflow-y: auto !important;
+  display: block !important;
+}
+#level-select.px-flow:not(#_):not(#__) :is(p, span, b, small, li, em, i, h3) { color: inherit !important; -webkit-text-fill-color: currentColor !important; font-family: var(--f); font-weight: 400; letter-spacing: 0.3px; }
+#level-select.px-flow:not(#_):not(#__) .ar-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+#level-select.px-flow:not(#_):not(#__) .ar-head h2 { margin: 0 !important; font: 400 clamp(16px, 2.2vw, 28px) var(--f-title) !important; color: var(--ar-sun) !important; text-shadow: 3px 3px 0 var(--ar-ink) !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-totals { display: flex; gap: 16px; font-size: 22px !important; color: #fff !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(290px, 1fr); gap: 24px; align-items: start; }
+#level-select.px-flow:not(#_):not(#__) .ar-map { display: grid; gap: 16px; }
+#level-select.px-flow:not(#_):not(#__) .ar-world h3 { margin: 0 0 8px; font-size: 22px !important; color: var(--world) !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-world h3 span { color: #fff !important; margin-left: 6px; }
+#level-select.px-flow:not(#_):not(#__) .ar-nodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 4px; }
+#level-select.px-flow:not(#_):not(#__) .ar-node {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  min-height: 118px;
+  padding: 8px 4px;
+  border: 0; border-radius: 0;
+  background: #28126a;
+  color: #fff !important;
+  cursor: pointer;
+  box-shadow: 0 -4px 0 0 var(--world), 0 4px 0 0 var(--world), -4px 0 0 0 var(--world), 4px 0 0 0 var(--world), inset 0 -6px 0 0 rgba(0, 0, 0, 0.3);
+}
+#level-select.px-flow:not(#_):not(#__) .ar-node b { min-height: 30px; font: 400 24px/30px var(--f-title) !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-node small { font-size: 19px !important; line-height: 1; color: #e2d8ff !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-node .ar-stars { display: flex; gap: 4px; }
+#level-select.px-flow:not(#_):not(#__) .ar-node em { position: absolute; top: -4px; right: -4px; padding: 0 7px; font-size: 17px !important; font-style: normal; background: var(--ar-pink); color: #fff !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-node.cleared { background: #44209c; }
+#level-select.px-flow:not(#_):not(#__) .ar-node.locked { color: #9a8bc9 !important; background: #170a3d; box-shadow: 0 -4px 0 0 #4a3a80, 0 4px 0 0 #4a3a80, -4px 0 0 0 #4a3a80, 4px 0 0 0 #4a3a80; }
+#level-select.px-flow:not(#_):not(#__) .ar-node.locked small { color: #a99bd6 !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-node:hover { filter: brightness(1.15); }
+#level-select.px-flow:not(#_):not(#__) .ar-node.active { background: var(--world); color: var(--ar-ink) !important; box-shadow: 0 -4px 0 0 #fff, 0 4px 0 0 #fff, -4px 0 0 0 #fff, 4px 0 0 0 #fff; }
+#level-select.px-flow:not(#_):not(#__) .ar-node.active small { color: var(--ar-ink) !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-node.active .ar-star { background: rgba(11, 5, 36, 0.35); }
+#level-select.px-flow:not(#_):not(#__) .ar-node.active .ar-star.on { background: #fff; }
+#level-select.px-flow:not(#_):not(#__) :is(.ar-node, .ar-hero, .difficulty-btn):focus-visible { outline: 3px dashed #fff6b0; outline-offset: 6px; }
+
+#level-select.px-flow:not(#_):not(#__) .ar-side { display: grid; gap: 14px; }
+#level-select.px-flow:not(#_):not(#__) .ar-detail { min-height: 268px; color: #fff !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-detail-head span { font-size: 20px !important; color: var(--ar-cyan) !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-detail-head h3 { margin: 0; font-size: 32px !important; line-height: 1; color: #fff !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-detail p { margin: 8px 0; font-size: 20px !important; line-height: 1.1; color: #e2d8ff !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-facts { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 19px !important; color: var(--ar-sun) !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-enemies { display: flex; gap: 8px; margin: 8px 0 4px; }
+#level-select.px-flow:not(#_):not(#__) .ar-enemies canvas { width: 45px; height: 45px; image-rendering: pixelated; }
+#level-select.px-flow:not(#_):not(#__) .ar-boss-line { font: 400 19px/1.1 var(--f) !important; color: #ff8cc6 !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-goals { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; }
+#level-select.px-flow:not(#_):not(#__) .ar-goals li { display: flex; align-items: center; gap: 8px; font-size: 19px !important; line-height: 1.1; color: #e2d8ff !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-goals li.done { color: var(--ar-sun) !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-heroes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+#level-select.px-flow:not(#_):not(#__) .ar-hero { display: grid; justify-items: center; padding: 4px 2px; border: 0; border-radius: 0; background: #28126a; color: #fff !important; cursor: pointer; box-shadow: inset 0 0 0 2px #57468c; }
+#level-select.px-flow:not(#_):not(#__) .ar-hero img { width: 42px; height: 42px; object-fit: contain; }
+#level-select.px-flow:not(#_):not(#__) .ar-hero span { font-size: 17px !important; line-height: 1; }
+#level-select.px-flow:not(#_):not(#__) .ar-hero.active { background: #57309f; box-shadow: inset 0 0 0 3px var(--ar-green); }
+#level-select.px-flow:not(#_):not(#__) .difficulty-options { justify-content: stretch; }
+#level-select.px-flow:not(#_):not(#__) .difficulty-options > * { flex: 1; }
+#level-select.px-flow:not(#_):not(#__) .ar-start {
+  --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53;
+  width: calc(100% - 8px); margin: 4px 4px 0; min-height: 52px; padding: 8px 8px 12px !important;
+  font-size: 26px !important;
+}
+#level-select.px-flow:not(#_):not(#__) .ar-start:disabled { font-size: 20px !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-free { width: calc(100% - 8px); margin: 6px 4px 8px; padding: 4px 8px 8px !important; font-size: 19px !important; }
+#level-select.px-flow:not(#_):not(#__) #btn-level-back { padding: 4px 14px 8px !important; margin: 4px; }
+
+/* HP mendatar: peta dan detail digulir masing-masing, tombol START selalu terlihat */
+@media (max-height: 560px) and (min-width: 600px) {
+  #level-select.px-flow:not(#_):not(#__) .level-card { height: 97dvh !important; padding: 8px 14px 10px !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-head { width: 100%; margin-bottom: 4px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-totals { font-size: 18px !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-body { flex: 1; min-height: 0; width: 100%; gap: 14px; align-items: stretch; grid-template-rows: minmax(0, 1fr); }
+  #level-select.px-flow:not(#_):not(#__) .ar-map { overflow-y: auto; align-content: start; gap: 8px; padding-right: 4px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-world h3 { font-size: 17px !important; margin-bottom: 4px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-nodes { gap: 12px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-node { min-height: 66px; padding: 4px 2px; gap: 1px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-node b { min-height: 20px; font-size: 15px !important; line-height: 20px !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-node small { font-size: 16px !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-side { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-side > * { flex: none; }
+  #level-select.px-flow:not(#_):not(#__) .ar-detail p { line-height: 1 !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-detail { min-height: 0; }
+  #level-select.px-flow:not(#_):not(#__) .ar-detail-head h3 { font-size: 24px !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-detail p { font-size: 17px !important; margin: 3px 0; }
+  #level-select.px-flow:not(#_):not(#__) .ar-enemies canvas { width: 30px; height: 30px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-hero img { width: 30px; height: 30px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-start { position: sticky; bottom: 4px; z-index: 2; min-height: 44px; font-size: 22px !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-start:disabled { font-size: 17px !important; }
+}
+/* HP tegak: satu kolom */
+@media (max-width: 760px) and (min-height: 561px) {
+  #level-select.px-flow:not(#_):not(#__) .level-card { padding: 14px !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-body { grid-template-columns: minmax(0, 1fr); }
+  #level-select.px-flow:not(#_):not(#__) .ar-node { min-height: 92px; }
+  #level-select.px-flow:not(#_):not(#__) .ar-head { flex-wrap: wrap; }
+}
+
+#level-select.px-flow:not(#_):not(#__) { overflow: hidden !important; }
+#level-select.px-flow:not(#_):not(#__) .level-card { margin: 0 !important; }
+
+/* ---------- Hasil level ---------- */
+.ar-result { display: none; }
+#victory-modal.arcade-level .ar-result { display: grid; justify-items: center; gap: 10px; margin: 4px 0 16px; }
+#victory-modal.arcade-level.px-flow:not(#_):not(#__) .modal-content :is(.victory-honor-section, .victory-rewards-container) { display: none !important; }
+#victory-modal:not(.arcade-level) #btn-victory-next { display: none !important; }
+.ar-result .ar-stars { display: flex; gap: 14px; }
+.ar-result .ar-star { width: 56px; height: 56px; }
+.ar-result .ar-star.on { animation: arPop 0.5s steps(4) backwards; }
+.ar-result .ar-star:nth-child(2) { animation-delay: 0.25s; }
+.ar-result .ar-star:nth-child(3) { animation-delay: 0.5s; }
+@keyframes arPop { from { transform: scale(0); } 70% { transform: scale(1.3); } }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .ar-result-score small { font: 400 22px 'Jersey 10', monospace !important; color: var(--ar-pink) !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .ar-result-score b { font: 400 24px 'Press Start 2P', monospace !important; color: #fff !important; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .ar-result-score em { margin-left: 10px; font: 400 22px 'Jersey 10', monospace !important; color: var(--ar-green) !important; animation: arBlink 0.8s steps(1) infinite; }
+.screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .ar-result p { margin: 0; font: 400 20px 'Jersey 10', monospace !important; color: #e2d8ff !important; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  #main-menu.menu-redesign .mr-stage > .mr-coin, .ar-result .ar-star.on, .ar-result-score em { animation: none; }
+}
+
+@media (max-height: 560px) {
+  .ar-result .ar-star { width: 30px; height: 30px; }
+  #victory-modal.arcade-level .ar-result { gap: 4px; margin: 0 0 6px; }
+}
+@media (max-height: 560px) {
+  .screen-overlay.px-flow:not(#_):not(#__) .modal-content.glass-card .ar-result-score b { font-size: 16px !important; }
+  #level-select.px-flow:not(#_):not(#__) .ar-goals li { font-size: 17px !important; }
+}
+#level-select.px-flow:not(#_):not(#__) .ar-goals li { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-lesson-hint { margin-top: 8px; font: 400 18px/1.1 var(--f) !important; color: var(--ar-cyan) !important; }
+#level-select.px-flow:not(#_):not(#__) .ar-read { margin-top: 8px; padding: 5px 10px 7px; border: 0; background: var(--ar-cyan); color: var(--ar-ink) !important; font: 400 18px/1.1 var(--f) !important; text-align: left; cursor: pointer; }
+#level-select.px-flow:not(#_):not(#__) .ar-read:focus-visible { outline: 3px dashed #fff6b0; outline-offset: 3px; }
+
+/* ---------- Lab Imun (pelajaran setelah menang) ---------- */
+#lesson-modal.px-flow:not(#_):not(#__) { z-index: 1100; overflow: hidden !important; }
+#lesson-modal.px-flow:not(#_):not(#__) .lesson-card { width: min(820px, 95vw) !important; max-width: none !important; max-height: 96dvh !important; padding: 20px 26px 24px !important; margin: 0 !important; overflow-y: auto !important; display: grid !important; gap: 12px; }
+#lesson-modal.px-flow:not(#_):not(#__) .ls-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; }
+#lesson-modal.px-flow:not(#_):not(#__) #lesson-stage { font: 400 20px/1.1 var(--f) !important; color: var(--ar-cyan) !important; }
+#lesson-modal.px-flow:not(#_):not(#__) #lesson-title { margin: 0 !important; font: 400 clamp(15px, 2.1vw, 24px)/1.35 var(--f-title) !important; color: var(--ar-sun) !important; text-shadow: 3px 3px 0 var(--ar-ink) !important; }
+#lesson-modal.px-flow:not(#_):not(#__) .ls-scene { display: flex; justify-content: space-evenly; align-items: center; gap: 12px; min-height: 170px; padding: 14px; background: linear-gradient(180deg, #cfeaff 0 72%, #a9cdf5 72% 100%); box-shadow: 0 0 0 4px var(--ar-ink); }
+#lesson-modal.px-flow:not(#_):not(#__) figure { margin: 0; display: grid; justify-items: center; gap: 8px; min-width: 0; animation: lsIn 0.35s steps(4) backwards; }
+#lesson-modal.px-flow:not(#_):not(#__) figure:nth-child(2) { animation-delay: 0.15s; }
+#lesson-modal.px-flow:not(#_):not(#__) figure:nth-child(3) { animation-delay: 0.3s; }
+#lesson-modal.px-flow:not(#_):not(#__) figure:nth-child(4) { animation-delay: 0.45s; }
+@keyframes lsIn { from { transform: translateY(16px); opacity: 0; } }
+#lesson-modal.px-flow:not(#_):not(#__) figure :is(img, canvas, svg) { width: 104px; height: 104px; object-fit: contain; image-rendering: pixelated; }
+#lesson-modal.px-flow:not(#_):not(#__) figure svg { width: 88px; height: 88px; margin: 8px; }
+#lesson-modal.px-flow:not(#_):not(#__) figcaption { font: 400 19px/1 var(--f) !important; color: var(--ar-ink) !important; text-align: center; }
+#lesson-modal.px-flow:not(#_):not(#__) #lesson-step { font: 400 18px/1 var(--f) !important; color: #ff8cc6 !important; }
+#lesson-modal.px-flow:not(#_):not(#__) #lesson-text { margin: 4px 0 0; min-height: 3.6em; font: 400 23px/1.2 var(--f) !important; color: #fff !important; }
+#lesson-modal.px-flow:not(#_):not(#__) .ls-real { display: grid; gap: 2px; padding: 10px 14px; background: #fff4cf; }
+#lesson-modal.px-flow:not(#_):not(#__) .ls-real.not-yet { visibility: hidden; }
+#lesson-modal.px-flow:not(#_):not(#__) .ls-real b { font: 400 18px/1 var(--f) !important; color: #8a4b00 !important; }
+#lesson-modal.px-flow:not(#_):not(#__) .ls-real span { font: 400 20px/1.15 var(--f) !important; color: var(--ar-ink) !important; }
+#lesson-modal.px-flow:not(#_):not(#__) .ls-actions { display: flex; justify-content: space-between; gap: 16px; padding: 4px; }
+#lesson-modal.px-flow:not(#_):not(#__) .ls-actions button { min-width: 150px; padding: 6px 18px 10px !important; }
+#lesson-modal.px-flow:not(#_):not(#__) #btn-lesson-next { --b1: #b4f5c9; --b2: #4fd68a; --b3: #2fbf72; --b4: #1d8f53; }
+#lesson-modal.px-flow:not(#_):not(#__) #btn-lesson-skip { padding: 2px 12px 6px !important; font-size: 18px !important; }
+@media (max-height: 560px) {
+  #lesson-modal.px-flow:not(#_):not(#__) .lesson-card { padding: 10px 18px 12px !important; gap: 6px; }
+  #lesson-modal.px-flow:not(#_):not(#__) .ls-head { min-height: 32px; }
+  #lesson-modal.px-flow:not(#_):not(#__) .ls-scene { min-height: 0; padding: 6px; }
+  #lesson-modal.px-flow:not(#_):not(#__) figure { gap: 2px; }
+  #lesson-modal.px-flow:not(#_):not(#__) figure :is(img, canvas) { width: 58px; height: 58px; }
+  #lesson-modal.px-flow:not(#_):not(#__) figure svg { width: 50px; height: 50px; margin: 4px; }
+  #lesson-modal.px-flow:not(#_):not(#__) figcaption { font-size: 16px !important; }
+  #lesson-modal.px-flow:not(#_):not(#__) #lesson-text { font-size: 18px !important; line-height: 1.1 !important; min-height: 0; }
+  #lesson-modal.px-flow:not(#_):not(#__) .ls-real.not-yet { display: none; }
+  #lesson-modal.px-flow:not(#_):not(#__) .ls-real { padding: 5px 10px; }
+  #lesson-modal.px-flow:not(#_):not(#__) .ls-real b { font-size: 15px !important; }
+  #lesson-modal.px-flow:not(#_):not(#__) .ls-real span { font-size: 16px !important; }
+  #lesson-modal.px-flow:not(#_):not(#__) .ls-actions { position: sticky; bottom: 0; }
+}
+@media (max-width: 600px) { #lesson-modal.px-flow:not(#_):not(#__) figure :is(img, canvas, svg) { width: 64px; height: 64px; } }
+@media (prefers-reduced-motion: reduce) { #lesson-modal.px-flow:not(#_):not(#__) figure { animation: none; } }
+.screen-overlay.px-flow:not(#_):not(#__) :is(#btn-lesson-skip, #btn-victory-next, #ar-result-record).hidden { display: none !important; }
+
+/* ---------- Skill pendukung (E) & ultimate perubahan wujud (R) ---------- */
+body #hud.hud-overlay .skills-hotbar { gap: 8px !important; }
+body #hud.hud-overlay .skill-slot { width: clamp(128px, 12.2vw, 200px) !important; gap: 8px !important; padding: 8px 6px 8px 8px !important; }
+body #hud.hud-overlay .skill-slot.support { --slot-color: #a98bff; }
+body #hud.hud-overlay .skill-slot.super { --slot-color: var(--ar-sun); --fill: 0%; }
+body #hud.hud-overlay .skill-slot.super::before {
+  content: ""; position: absolute; inset: 4px 0 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, #a35b00 0 var(--fill), transparent var(--fill));
+}
+body #hud.hud-overlay .skill-slot.super[data-state="locked"] .skill-icon { background: #57468c !important; }
+body #hud.hud-overlay .skill-slot.super .skill-icon svg { color: var(--ar-ink) !important; }
+body #hud.hud-overlay .skill-slot.super[data-state="locked"] .skill-icon svg { color: #cdbcff !important; }
+#slot-super[data-state="ready"], #btn-touch-super[data-state="ready"] { animation: arReady 0.7s steps(2) infinite; }
+@keyframes arReady { 50% { filter: brightness(1.45); transform: translateY(-4px); } }
+/* layar sempit tanpa kontrol sentuh: judul skill disembunyikan, kecuali status ultimate */
+@media (max-width: 1050px), (max-height: 640px) {
+  body #hud.hud-overlay .skill-slot { width: auto !important; }
+  body #hud.hud-overlay #skill-super-name { display: block !important; }
+}
+
+.hud-super-banner {
+  position: absolute; left: 50%; top: 32%; z-index: 30;
+  display: grid; justify-items: center; gap: 10px;
+  transform: translateX(-50%);
+  padding: 14px 32px 18px;
+  background: var(--ar-ink);
+  box-shadow: 0 0 0 4px var(--form, var(--ar-sun));
+  pointer-events: none;
+  animation: arPop 0.35s steps(4);
+}
+.hud-super-banner.hidden { display: none !important; }
+#hud .hud-super-banner small { font: 400 24px/1 'Jersey 10', monospace !important; color: #fff !important; }
+#hud .hud-super-banner b { font: 400 clamp(14px, 2.2vw, 28px)/1.3 'Press Start 2P', monospace !important; color: var(--form, var(--ar-sun)) !important; white-space: nowrap; }
+
+body.mobile-controls-active #mobile-controls .touch-action-btn.support {
+  width: 50px; height: 50px; margin: 0 -26px 4px 0;
+  background: linear-gradient(180deg, #c4adff, #8a63e8) !important;
+}
+body.mobile-controls-active #mobile-controls .touch-action-btn.super {
+  --fill: 0%;
+  position: absolute; right: 0; bottom: 92px;
+  width: 64px; height: 64px;
+  background: linear-gradient(0deg, #d98a00 0 var(--fill), #2a1560 var(--fill)) !important;
+}
+body.mobile-controls-active #mobile-controls .touch-action-btn.super[data-state="ready"] { border-color: #fff !important; background: #e59a00 !important; }
+@media (max-height: 380px) { body.mobile-controls-active #mobile-controls .touch-action-btn.super { bottom: 80px; width: 58px; height: 58px; } }
+@media (prefers-reduced-motion: reduce) { #slot-super, #btn-touch-super, .hud-super-banner { animation: none !important; } }
+/* spanduk ultimate di bawah karakter, supaya perubahan wujudnya kelihatan */
+.hud-super-banner { top: 61%; }
+@media (max-height: 640px) { .hud-super-banner { top: 64%; padding: 6px 20px 9px; gap: 4px; } }
+/* kartu Cara Bermain naik supaya tidak menutupi tombol skill */
+@media (min-width: 1051px) and (max-width: 1700px) {
+  body #hud.hud-overlay .hud-onboarding-card { bottom: calc(var(--hud-bottom) + 84px) !important; }
+}
+
+/* Spanduk upgrade hanya tampil kalau memang ada upgrade */
+body #hud.hud-overlay .hud-mutation-badge.hidden { display: none !important; }
+
+/* ---------- Latihan bermain (demo) ---------- */
+body.tutorial-on #hud.hud-overlay :is(.organ-panel, .telemetry-panel, .hud-onboarding-card, .hud-commander-comms, .hud-super-banner) { display: none !important; }
+.tutorial-coach {
+  position: fixed; left: 50%; top: 16px; z-index: 60;
+  display: flex; align-items: center; gap: 16px;
+  width: min(620px, calc(100vw - 690px)); min-width: 430px;
+  transform: translateX(-50%);
+  padding: 14px 18px;
+  background: var(--ar-ink); color: #fff;
+  box-shadow: 0 0 0 4px var(--tut, var(--ar-cyan)), 0 10px 0 rgba(0, 0, 0, 0.35);
+  font: 400 22px/1.2 'Jersey 10', monospace;
+}
+.tutorial-coach[data-phase="try"] { --tut: var(--ar-sun); }
+.tutorial-coach[data-phase="ok"] { --tut: var(--ar-green); }
+.tutorial-coach.hidden, .tut-arrow.hidden, .tutorial-done.hidden { display: none !important; }
+.tut-face { width: 84px; height: 84px; object-fit: contain; image-rendering: pixelated; flex: none; }
+.tut-body { flex: 1; min-width: 0; }
+.tut-top, .tut-foot { display: flex; align-items: center; gap: 12px; }
+.tut-top { font-size: 18px; color: #cdbcff; white-space: nowrap; }
+.tut-dots { display: flex; gap: 5px; flex: 1; }
+.tut-dots i { width: 10px; height: 10px; background: #43308a; }
+.tut-dots i.done { background: var(--ar-green); }
+.tut-dots i.now { background: var(--ar-sun); }
+.tutorial-coach button { padding: 4px 12px; border: 0; background: #43308a; color: #fff; font: inherit; cursor: pointer; }
+.tutorial-coach button:hover, .tutorial-coach button:focus-visible { background: var(--ar-pink); outline: none; }
+.tutorial-coach h3 { margin: 6px 0 4px; font: 400 18px/1.3 'Press Start 2P', monospace; color: var(--tut, var(--ar-cyan)); }
+.tutorial-coach p { margin: 0 0 8px; color: #fff; text-wrap: pretty; }
+.tut-foot { justify-content: space-between; min-height: 38px; }
+.tut-foot b { padding: 3px 12px; background: var(--tut, var(--ar-cyan)); color: var(--ar-ink); font-weight: 400; white-space: nowrap; }
+.tutorial-coach[data-phase="try"] .tut-foot b { animation: arReady 0.8s steps(2) infinite; }
+.tut-keys { display: flex; gap: 6px; }
+.tut-keys kbd {
+  min-width: 34px; padding: 4px 10px; text-align: center; white-space: nowrap;
+  background: #fff; color: var(--ar-ink); font: inherit; box-shadow: 0 5px 0 #8d86b5;
+}
+.tut-keys kbd.on { background: var(--ar-sun); transform: translateY(4px); box-shadow: 0 1px 0 #a35b00; }
+
+.tut-arrow {
+  position: fixed; z-index: 61; width: 48px; height: 46px; margin: -58px 0 0 -24px;
+  pointer-events: none; animation: tutBob 0.6s steps(3) infinite alternate;
+}
+.tut-arrow::before, .tut-arrow::after {
+  content: ""; position: absolute; inset: 0; background: var(--ar-ink);
+  clip-path: polygon(28% 0, 72% 0, 72% 42%, 100% 42%, 50% 100%, 0 42%, 28% 42%);
+}
+.tut-arrow::after { inset: 4px 8px 9px; background: var(--ar-sun); }
+.tut-arrow.press::after { background: #fff; }
+@keyframes tutBob { to { transform: translateY(-12px); } }
+
+.tutorial-done { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 12px; background: rgba(5, 2, 20, 0.82); overflow: auto; }
+.tut-done-card {
+  display: grid; justify-items: center; gap: 14px; width: min(520px, 100%); padding: 24px 28px;
+  background: var(--ar-ink); color: #fff; text-align: center;
+  box-shadow: 0 0 0 4px var(--ar-green), 0 12px 0 rgba(0, 0, 0, 0.4);
+  font: 400 23px/1.25 'Jersey 10', monospace;
+}
+.tut-done-card img { height: 120px; image-rendering: pixelated; }
+.tut-done-card h2 { margin: 0; font: 400 20px/1.4 'Press Start 2P', monospace; color: var(--ar-green); }
+.tut-done-card p { margin: 0; color: #fff; }
+.tut-done-row { display: flex; gap: 12px; width: 100%; }
+.tut-btn { flex: 1; width: 100%; padding: 12px; border: 0; background: #43308a; color: #fff; font: inherit; cursor: pointer; }
+.tut-btn.main { background: var(--ar-green); color: var(--ar-ink); font-size: 28px; }
+.tut-btn:hover, .tut-btn:focus-visible { outline: 3px solid #fff; }
+
+/* HP: kartu di antara panel HP dan tombol sembunyikan HUD */
+@media (max-height: 640px), (max-width: 1050px) {
+  .tutorial-coach { left: 244px; top: 8px; transform: none; width: min(430px, calc(100vw - 384px)); min-width: 0; padding: 7px 10px; gap: 8px; font-size: 17px; line-height: 1.1; }
+  .tut-face { display: none; }
+  .tut-top { font-size: 15px; gap: 8px; }
+  .tut-dots i { width: 7px; height: 7px; }
+  .tutorial-coach button { padding: 5px 12px; }
+  .tutorial-coach h3 { margin: 3px 0 2px; font-size: 11px; }
+  .tutorial-coach p { margin-bottom: 5px; }
+  .tut-foot { min-height: 24px; }
+  .tut-keys kbd { padding: 1px 8px; box-shadow: 0 3px 0 #8d86b5; }
+  .tut-done-card { gap: 8px; padding: 14px 20px; font-size: 19px; }
+  .tut-done-card img { height: 64px; }
+  .tut-done-card h2 { font-size: 15px; }
+  .tut-btn { padding: 8px; }
+  .tut-btn.main { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) { .tut-arrow, .tut-foot b { animation: none !important; } }
+
+/* ---------- Pilih latihan tiap sel ---------- */
+.tut-foot .hidden { display: none !important; }
+.tutorial-coach #btn-tutorial-next { padding: 6px 22px; background: var(--ar-green); color: var(--ar-ink); }
+.tut-pick-card { width: min(860px, 100%); }
+.tut-pick-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; }
+.tut-pick {
+  display: grid; justify-items: center; align-content: start; gap: 6px; padding: 14px 8px;
+  border: 0; background: #2a1560; color: #fff; font: inherit; font-size: 19px; line-height: 1.1; cursor: pointer;
+}
+.tut-pick:hover, .tut-pick:focus-visible { background: #43308a; outline: 3px solid var(--ar-sun); }
+.tut-pick img { height: 92px; }
+.tut-pick b { font-size: 25px; font-weight: 400; color: var(--ar-sun); }
+.tut-pick span { min-height: 2.2em; }
+.tut-pick i { padding: 2px 10px; background: #57468c; font-style: normal; }
+.tut-pick i.ok { background: var(--ar-green); color: var(--ar-ink); }
+@media (max-height: 640px), (max-width: 1050px) {
+  .tut-pick { padding: 8px 6px; font-size: 16px; gap: 3px; }
+  .tut-pick img { height: 60px; }
+  .tut-pick b { font-size: 20px; }
+}

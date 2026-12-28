@@ -9,8 +9,12 @@
  */
 
 import { IMMUNE_CELLS } from '../data/cells.js';
+import { CELL_SKILLS, SUPER_COOLDOWN } from '../data/skills.js';
 import { Projectile } from './Projectile.js';
 import { preloadHeroSprites, getHeroFrame, getEmote, EXPRESSION_PRIORITY } from '../engine/heroSprites.js';
+
+// suara hanya untuk tembakan pertama saat beberapa tembakan dilepas bersamaan
+const SILENT = { playPhagocytosis() {}, playShoot() {} };
 
 export class Player {
   constructor(x, y, cellKey = 'macrophage') {
@@ -28,8 +32,15 @@ export class Player {
     this.cooldowns = {
       basic: 0,
       tactical: 0,
-      ultimate: 0
+      ultimate: 0,
+      support: 0
     };
+
+    // Skill pendukung (E) & ultimate perubahan wujud (R)
+    this.skills = CELL_SKILLS[this.def.id];
+    this.cooldowns.super = SUPER_COOLDOWN;
+    this.superTimer = 0;
+    this.hasteTimer = 0;
 
     this.cooldownReduction = 0;
     this.shield = 0;
@@ -58,6 +69,7 @@ export class Player {
 
     // Tactical Dash state
     this.dashTimer = 0;
+    this.invulnTimer = 0;
     this.dashVx = 0;
     this.dashVy = 0;
 
@@ -69,6 +81,16 @@ export class Player {
     this.emoteTimer = 0;
     this.isMoving = false;
     this.animTime = 0;
+  }
+
+  get isSuper() { return this.superTimer > 0; }
+
+  /** Bayar ATP untuk skill. Gratis selama wujud super. */
+  payAtp(cost) {
+    if (this.isSuper) return true;
+    if (this.atp < cost) return false;
+    this.atp -= cost;
+    return true;
   }
 
   react(expr, duration = 0.4, emote = null) {
@@ -84,6 +106,8 @@ export class Player {
   }
 
   takeDamage(amount) {
+    // kebal sesaat setelah hidup lagi (Mode Arcade)
+    if (this.invulnTimer > 0) return { damage: 0, absorbed: true };
     if (this.shield > 0) {
       this.shield -= amount;
       if (this.shield < 0) {
@@ -94,7 +118,7 @@ export class Player {
       }
     }
 
-    const finalDmg = Math.max(1, amount * (1 - this.stats.armor / 100));
+    const finalDmg = Math.max(1, amount * (1 - Math.min(80, this.stats.armor + (this.isSuper ? this.skills.super.armor : 0)) / 100));
     this.hp -= finalDmg;
     if (this.hp <= 0) this.react('ko', 99);
     else this.react('hurt', 0.35, 'sweat');
@@ -104,6 +128,7 @@ export class Player {
   update(dt, input, camera, outProjectiles, sound, game) {
     this.wobblePhase += dt * this.wobbleSpeed;
     this.animTime += dt;
+    if (this.invulnTimer > 0) this.invulnTimer -= dt;
     if (this.exprTimer > 0) this.exprTimer -= dt;
     if (this.emoteTimer > 0) this.emoteTimer -= dt;
 
@@ -125,6 +150,14 @@ export class Player {
     if (this.cooldowns.basic > 0) this.cooldowns.basic -= dt;
     if (this.cooldowns.tactical > 0) this.cooldowns.tactical -= dt;
     if (this.cooldowns.ultimate > 0) this.cooldowns.ultimate -= dt;
+    if (this.cooldowns.support > 0) this.cooldowns.support -= dt;
+    if (this.superTimer > 0) {
+      this.superTimer -= dt;
+    } else if (this.cooldowns.super > 0) {
+      this.cooldowns.super -= dt;
+      if (this.cooldowns.super <= 0) game.onSuperReady();
+    }
+    if (this.hasteTimer > 0) this.hasteTimer -= dt;
 
     // Dash update
     if (this.dashTimer > 0) {
@@ -134,8 +167,9 @@ export class Player {
     } else {
       const move = input.getMovementVector();
       this.isMoving = Math.abs(move.dx) + Math.abs(move.dy) > 0.05;
-      this.x += move.dx * this.stats.speed * dt;
-      this.y += move.dy * this.stats.speed * dt;
+      const speed = this.stats.speed * (this.isSuper ? this.skills.super.speed : 1) * (this.hasteTimer > 0 ? 1.6 : 1);
+      this.x += move.dx * speed * dt;
+      this.y += move.dy * speed * dt;
     }
 
     // Clamp inside world bounds
@@ -150,33 +184,59 @@ export class Player {
     if (input.mouse.isDown && this.cooldowns.basic <= 0) {
       this.performBasicAttack(outProjectiles, sound, game);
       this.react('attack', 0.22);
-      this.cooldowns.basic = this.def.basicAttack.cooldown * cdFactor;
+      const rate = (this.isSuper ? this.skills.super.attackRate : 1) * (this.hasteTimer > 0 ? 1.4 : 1);
+      this.cooldowns.basic = this.def.basicAttack.cooldown * cdFactor / rate;
     }
 
     // 2. Tactical Skill
     if (input.consumeSpace() && this.cooldowns.tactical <= 0) {
-      if (this.atp >= this.def.tacticalSkill.atpCost) {
-        this.atp -= this.def.tacticalSkill.atpCost;
+      if (this.payAtp(this.def.tacticalSkill.atpCost)) {
         this.performTacticalSkill(sound, game, outProjectiles);
         this.react('skill', 0.7, 'excited');
         this.cooldowns.tactical = this.def.tacticalSkill.cooldown * cdFactor;
       }
     }
 
-    // 3. Ultimate Skill
-    if (input.consumeQorE() && this.cooldowns.ultimate <= 0) {
-      if (this.atp >= this.def.ultimateSkill.atpCost) {
-        this.atp -= this.def.ultimateSkill.atpCost;
+    // 3. Jurus (Q)
+    if (input.consumeQ() && this.cooldowns.ultimate <= 0) {
+      if (this.payAtp(this.def.ultimateSkill.atpCost)) {
         this.performUltimateSkill(sound, game, outProjectiles);
         this.react('ult', 0.9, 'angry');
         this.cooldowns.ultimate = this.def.ultimateSkill.cooldown * cdFactor;
       }
     }
+
+    // 4. Skill pendukung (E)
+    if (input.consumeE() && this.cooldowns.support <= 0 && this.payAtp(this.skills.support.atpCost)) {
+      game.performSupportSkill(this.skills.support);
+      this.react('skill', 0.7, 'sparkle');
+      this.cooldowns.support = this.skills.support.cooldown * cdFactor;
+    }
+
+    // 5. ULTIMATE: berubah wujud (R), waktu tunggu mulai berjalan setelah wujudnya habis
+    if (input.consumeR() && this.cooldowns.super <= 0 && !this.isSuper) {
+      this.cooldowns.super = SUPER_COOLDOWN * cdFactor;
+      this.superTimer = this.skills.super.duration;
+      this.react('ult', 1.2, 'angry');
+      game.onSuperForm(this.skills.super);
+    }
   }
 
+  /** Serangan biasa. Dalam wujud super, serangan dilepas ke beberapa arah sekaligus. */
   performBasicAttack(outProjectiles, sound, game) {
-    const atk = this.def.basicAttack;
-    let baseDmg = atk.damage * (this.damageMultiplier || 1);
+    const aim = this.facingAngle;
+    const spread = this.isSuper ? this.skills.super.spread : [0];
+    spread.forEach((offset, i) => {
+      this.facingAngle = aim + offset;
+      this.attackOnce(outProjectiles, i === 0 ? sound : SILENT, game);
+    });
+    this.facingAngle = aim;
+  }
+
+  attackOnce(outProjectiles, sound, game) {
+    const form = this.isSuper ? this.skills.super : null;
+    const atk = form ? { ...this.def.basicAttack, range: this.def.basicAttack.range * form.reach } : this.def.basicAttack;
+    let baseDmg = atk.damage * (this.damageMultiplier || 1) * (form ? form.damage : 1);
 
     const isCrit = Math.random() < this.stats.critChance;
     if (isCrit) baseDmg *= this.stats.critMult;
@@ -301,6 +361,8 @@ export class Player {
       ctx.stroke();
     }
 
+    if (this.isSuper) this.renderSuperAura(ctx);
+
     // Karakter pixel (kalau gambarnya sudah termuat)
     if (this.renderSprite(ctx)) {
       ctx.restore();
@@ -327,6 +389,41 @@ export class Player {
     ctx.restore();
   }
 
+  /** Cahaya wujud super: sinar pixel berputar. Berkedip saat hampir habis. */
+  renderSuperAura(ctx) {
+    if (this.superTimer < 2.5 && Math.floor(this.superTimer * 6) % 2) return;
+    const color = this.skills.super.color;
+    const step = Math.floor(this.animTime * 10);
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.globalAlpha = 0.22;
+    ctx.beginPath();
+    ctx.arc(0, 0, 72 + (step % 2) * 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.globalAlpha = 0.9;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + step * 0.06;
+      const d = 82 + ((i + step) % 3) * 7;
+      const size = i % 2 ? 6 : 10;
+      ctx.fillStyle = i % 2 ? '#ffffff' : color;
+      ctx.fillRect(Math.round(Math.cos(a) * d) - size / 2, Math.round(Math.sin(a) * d) - size / 2, size, size);
+    }
+    ctx.restore();
+  }
+
+  renderCrown(ctx, top) {
+    const u = 4;
+    const rows = ['x..x..x', 'xx.x.xx', 'xxxxxxx', 'xxxxxxx'];
+    const draw = (color, dx, dy) => {
+      ctx.fillStyle = color;
+      rows.forEach((r, y) => [...r].forEach((c, x) => {
+        if (c === 'x') ctx.fillRect((x - 3.5) * u + dx, top - 12 + y * u + dy, u, u);
+      }));
+    };
+    [[-2, 0], [2, 0], [0, -2], [0, 2]].forEach(([dx, dy]) => draw('#1b1f3b', dx, dy));
+    draw('#ffd23f', 0, 0);
+  }
+
   renderSprite(ctx) {
     const state = this.exprTimer > 0 ? this.expr : (this.isMoving ? 'walk' : 'idle');
     let frame = state;
@@ -335,7 +432,7 @@ export class Player {
     const img = getHeroFrame(this.cellKey, frame);
     if (!img) return false;
 
-    const h = Math.max(78, this.radius * 3.3);
+    const h = Math.max(78, this.radius * 3.3) * (this.isSuper ? 1.45 : 1);
     const w = h * img.naturalWidth / img.naturalHeight;
     const flip = Math.cos(this.facingAngle) < 0;
     let hop = 0, squash = 0, shakeX = 0;
@@ -369,6 +466,8 @@ export class Player {
     if (state === 'hurt') ctx.globalAlpha = 0.85;
     ctx.drawImage(img, -w / 2, -h * 0.6, w, h);
     ctx.restore();
+
+    if (this.isSuper) this.renderCrown(ctx, hop - h * 0.6);
 
     // Ikon emosi di atas kepala
     if (this.emote && this.emoteTimer > 0) {

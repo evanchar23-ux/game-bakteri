@@ -46,6 +46,9 @@ export class Pathogen {
     // AI timing
     this.shootTimer = Math.random() * 2;
     this.bossSpecialTimer = 3;
+    // diatur oleh tingkat kesulitan (js/data/difficulty.js)
+    this.shootIntervalMul = 1;
+    this.bossSkillInterval = 4.5;
     this.hasFissioned = false; // for E. coli boss
 
     // Cache biological structures for bacteria
@@ -172,14 +175,14 @@ export class Pathogen {
     if (this.isBoss) {
       this.bossSpecialTimer -= dt;
       if (this.bossSpecialTimer <= 0) {
-        this.bossSpecialTimer = 4.5;
+        this.bossSpecialTimer = this.bossSkillInterval || 4.5;
         this.triggerBossSkill(player, outProjectiles);
       }
     } else if (this.def.canShoot && outProjectiles) {
       // Normal viral shooters (e.g. SARS-CoV-2 spikes)
       this.shootTimer -= dt;
       if (this.shootTimer <= 0) {
-        this.shootTimer = this.def.shootInterval || 2.5;
+        this.shootTimer = (this.def.shootInterval || 2.5) * (this.shootIntervalMul || 1);
         const ang = Math.atan2(player.y - this.y, player.x - this.x);
         outProjectiles.push(new Projectile({
           x: this.x,

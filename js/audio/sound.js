@@ -10,6 +10,10 @@ class SoundEngine {
     this.isMuted = false;
     this.masterGain = null;
     this.musicGain = null;
+    // Musik punya jalur sendiri, terpisah dari efek suara (masterGain)
+    this.musicBus = null;
+    this.musicMuted = false;
+    this.musicVolume = 1;
     this.isInitialized = false;
     this.isMenuMusicPlaying = false;
     this.droneNodes = null;
@@ -24,6 +28,9 @@ class SoundEngine {
       this.masterGain = this.ctx.createGain();
       this.masterGain.gain.setValueAtTime(0.85, this.ctx.currentTime);
       this.masterGain.connect(this.ctx.destination);
+      this.musicBus = this.ctx.createGain();
+      this.musicBus.connect(this.ctx.destination);
+      this.applyMusicLevel();
       this.isInitialized = true;
     } catch (e) {
       console.warn('Web Audio API not supported', e);
@@ -36,6 +43,27 @@ class SoundEngine {
     }
   }
 
+  applyMusicLevel() {
+    if (!this.musicBus) return;
+    this.musicBus.gain.setValueAtTime(this.musicMuted ? 0 : this.musicVolume * 0.85, this.ctx.currentTime);
+  }
+
+  /** Bisukan / nyalakan musik saja. Efek suara tidak ikut berubah. */
+  toggleMusic() {
+    this.musicMuted = !this.musicMuted;
+    if (!this.musicMuted && this.musicVolume === 0) this.musicVolume = 0.5;
+    this.applyMusicLevel();
+    return this.musicMuted;
+  }
+
+  /** Volume musik saja (0 - 1). 0 = musik mati. */
+  setMusicVolume(vol) {
+    this.musicVolume = vol;
+    this.musicMuted = vol === 0;
+    this.applyMusicLevel();
+  }
+
+  /** Bisukan / nyalakan efek suara (masterGain). Musik tidak ikut berubah. */
   toggleMute() {
     this.isMuted = !this.isMuted;
     if (this.masterGain && this.ctx) {
@@ -237,6 +265,68 @@ class SoundEngine {
     gain.connect(this.masterGain);
     osc.start(t);
     osc.stop(t + 0.25);
+  }
+
+  /**
+   * Karakter mati oleh patogen, gaya arcade: benturan, sel pecah, lalu nada jatuh.
+   * final = false: nyawa masih ada, ditutup nada bangkit.
+   * final = true : game over, ditutup melodi sedih.
+   */
+  playPlayerDeath(final = false) {
+    if (!this.isInitialized || this.isMuted) return;
+    this.resume();
+    const t = this.ctx.currentTime;
+
+    const tone = (type, start, dur, from, to, vol) => {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(from, t + start);
+      if (to !== from) osc.frequency.exponentialRampToValueAtTime(to, t + start + dur);
+      gain.gain.setValueAtTime(vol, t + start);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + start + dur);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(t + start);
+      osc.stop(t + start + dur + 0.02);
+    };
+
+    // 1. Benturan berat
+    tone('sine', 0, 0.35, 170, 38, 0.45);
+
+    // 2. Membran sel pecah (desis yang makin redam)
+    const len = Math.floor(this.ctx.sampleRate * 0.35);
+    const buffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    const noise = this.ctx.createBufferSource();
+    const filter = this.ctx.createBiquadFilter();
+    const noiseGain = this.ctx.createGain();
+    noise.buffer = buffer;
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(3200, t);
+    filter.frequency.exponentialRampToValueAtTime(250, t + 0.35);
+    noiseGain.gain.setValueAtTime(0.3, t);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(this.masterGain);
+    noise.start(t);
+
+    // 3. Nada jatuh berundak khas mesin arcade
+    [880, 740, 622, 523, 440, 370].forEach((f, i) => tone('square', 0.08 + i * 0.075, 0.09, f, f * 0.8, 0.13));
+
+    if (final) {
+      // 4a. Melodi sedih game over
+      [[392, 0.24], [370, 0.24], [349, 0.24], [262, 0.9]].reduce((at, [f, dur]) => {
+        tone('square', at, dur, f, f, 0.12);
+        tone('triangle', at, dur, f / 2, f / 2, 0.25);
+        return at + dur;
+      }, 0.7);
+    } else {
+      // 4b. Nada bangkit
+      [392, 523, 659, 784].forEach((f, i) => tone('square', 0.68 + i * 0.08, 0.14, f, f, 0.11));
+    }
   }
 
   playCinematicBassDrop() {
@@ -846,7 +936,7 @@ class SoundEngine {
     // Music master gain node with balanced, warm presence
     if (!this.musicGain) {
       this.musicGain = this.ctx.createGain();
-      this.musicGain.connect(this.masterGain);
+      this.musicGain.connect(this.musicBus);
     }
 
     this.musicGain.gain.cancelScheduledValues(t);

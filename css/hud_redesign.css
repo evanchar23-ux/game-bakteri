@@ -1100,3 +1100,18 @@ body.mobile-controls-active #hud.hud-overlay :is(.cytokine-exp-container) { box-
 
 /* Layar game tidak boleh ikut scroll/zoom saat disentuh (scroll panel info tetap jalan) */
 #gameCanvas { touch-action: none; }
+
+/* Label tingkat kesulitan di HUD (sebelah GELOMBANG) */
+#hud-difficulty.hud-difficulty {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 6px 1px;
+  font-size: 0.85em;
+  letter-spacing: 1px;
+  color: #1b1f3b;
+  background: #ffd36b;
+  box-shadow: 0 0 0 2px #1b1f3b;
+  vertical-align: 1px;
+}
+#hud-difficulty.hud-difficulty[data-level="easy"] { background: #4fd68a; }
+#hud-difficulty.hud-difficulty[data-level="hard"] { background: #ff7aa3; }

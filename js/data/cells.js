@@ -44,7 +44,7 @@ export const IMMUNE_CELLS = {
     },
     ultimateSkill: {
       name: 'Ledakan Enzim Pembasmi',
-      key: 'Q / E',
+      key: 'Q',
       icon: '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
       atpCost: 65,
       cooldown: 12.0,
@@ -97,7 +97,7 @@ export const IMMUNE_CELLS = {
     },
     ultimateSkill: {
       name: 'Bom Oksigen Pembasmi',
-      key: 'Q / E',
+      key: 'Q',
       icon: '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9" stroke-dasharray="4 4"/></svg>',
       atpCost: 70,
       cooldown: 14.0,
@@ -149,7 +149,7 @@ export const IMMUNE_CELLS = {
     },
     ultimateSkill: {
       name: 'Gumpalkan & Ledakkan Kuman',
-      key: 'Q / E',
+      key: 'Q',
       icon: '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
       atpCost: 75,
       cooldown: 15.0,
@@ -201,7 +201,7 @@ export const IMMUNE_CELLS = {
     },
     ultimateSkill: {
       name: 'Perintah Hancur Sel Terinfeksi',
-      key: 'Q / E',
+      key: 'Q',
       icon: '<svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
       atpCost: 80,
       cooldown: 16.0,
