@@ -35,13 +35,22 @@ export class CinematicIntro3D {
     this.initThree();
 
     window.addEventListener('resize', () => {
-      if (this.isPlaying) this.handleResize();
+      this.handleResize();
     });
+    // Bilah alamat browser HP muncul/hilang mengubah ukuran layar tanpa selalu memicu 'resize'
+    if (window.ResizeObserver) new ResizeObserver(() => this.handleResize()).observe(this.canvas);
+  }
+
+  // Ukuran canvas yang benar-benar tampil (mengikuti CSS), bukan ukuran saat halaman dimuat
+  viewSize() {
+    return {
+      w: this.canvas.clientWidth || window.innerWidth,
+      h: this.canvas.clientHeight || window.innerHeight
+    };
   }
 
   initThree() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    const { w, h } = this.viewSize();
 
     // 1. Scene with Deep Atmospheric Biological Fluid Fog
     this.scene = new THREE.Scene();
@@ -57,7 +66,7 @@ export class CinematicIntro3D {
       antialias: true,
       powerPreference: 'high-performance'
     });
-    this.renderer.setSize(w, h);
+    this.renderer.setSize(w, h, false);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.15;
@@ -89,11 +98,11 @@ export class CinematicIntro3D {
   }
 
   handleResize() {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
+    if (this.isFinished) return;
+    const { w, h } = this.viewSize();
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h);
+    this.renderer.setSize(w, h, false);
   }
 
   // =========================================================================
@@ -340,6 +349,7 @@ export class CinematicIntro3D {
     this.isPlaying = true;
     this.isFinished = false;
     this.currentTime = 0;
+    this.handleResize();
 
     // Reset Camera & Entities
     this.camera.position.set(0, 0, 40);
